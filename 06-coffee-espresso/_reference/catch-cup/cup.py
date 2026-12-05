@@ -24,17 +24,20 @@ FLANGE_T = 3.2  # E
 BEVEL_BASE_OD = 72.8  # B
 BEVEL_H = H - BODY_H - FLANGE_T - LIP_H  # 24.1; measured C (26) appears to include the lip
 WALL = 2.1  # J: the stock cup is a ~2mm shell that follows the outside shape
-FLOOR = WALL  # George: floor is the same thickness as the walls
-# Measured inside depth K = 60.8 disagrees: H - FLOOR - recess = 63.6. Unresolved; re-measure K.
+K = 60.8  # inside depth, lip to floor (measured)
+FLOOR = round(H - K - 0.4, 1)  # ~4.9; George: the bottom feels thicker than the walls
+BOTTOM_R = 3.0  # outer rounding of the bottom edge; ESTIMATE from photos
+SHOULDER_STRAIGHT = 12.0  # shoulder rises straight from the flange before curving in; ESTIMATE
+SHOULDER_END = (-1, 0.7)  # direction the shoulder meets the lip; must be flatter than the chord to stay convex
 
 # Recessed disc on the underside; because the cup is a shell it shows inside as a raised disc.
-BASE_RECESS_D = 62.0  # ESTIMATE from photo, not measured
+BASE_RECESS_D = 64.0  # ESTIMATE from photos (just inside the bottom rounding), not measured
 BASE_RECESS_DEPTH = 0.4  # George: ~0.2-0.5; 0.4 = two 0.2mm layers
 
 # --- Printability -----------------------------------------------------------------------
 # Printed upright, the flange underside is a flat 5.75mm overhang. A 45-degree support
 # chamfer under it prints without supports. Set to 0 to keep the stock square flange.
-FLANGE_CHAMFER = 4.0
+FLANGE_CHAMFER = 0.0  # stock is square (George's photos); 4.0 prints without supports
 
 OUT = Path(__file__).parent / "out"
 
@@ -52,20 +55,27 @@ def cup():
     r_body, r_fl, r_bev, r_lip = BODY_OD / 2, FLANGE_OD / 2, BEVEL_BASE_OD / 2, LIP_OD / 2
     c = min(FLANGE_CHAMFER, r_fl - r_body)
     d = BASE_RECESS_DEPTH if BASE_RECESS_D > 0 else 0.0
+    k = 0.7071  # sin/cos 45deg for arc midpoints
+    assert d < FLOOR, "recess deeper than the floor"
     r_rec = BASE_RECESS_D / 2 if d else (r_body - 2 * WALL) / 2  # no recess: collinear points
     sk = (
         cq.Workplane("XZ")
         .moveTo(0, d)
         .lineTo(r_rec, d)
         .lineTo(r_rec, 0)
-        .lineTo(r_body, 0)
+        .lineTo(r_body - BOTTOM_R, 0)
+        .threePointArc((r_body - BOTTOM_R * (1 - k), BOTTOM_R * (1 - k)), (r_body, BOTTOM_R))
         .lineTo(r_body, z_fl - c)
-        .lineTo(r_body + c, z_fl)  # support chamfer (vertical line if c == 0)
-        .lineTo(r_fl, z_fl)
+    )
+    if c:  # optional support chamfer under the flange
+        sk = sk.lineTo(r_body + c, z_fl)
+    sk = (
+        sk.lineTo(r_fl, z_fl)
         .lineTo(r_fl, z_bev)
         .lineTo(r_bev, z_bev)
+        .lineTo(r_bev, z_bev + SHOULDER_STRAIGHT)
         # convex shoulder: leaves the flange vertically, turns in toward the lip
-        .spline([(r_lip, z_lip)], tangents=[(0, 1), (-1, 1)], includeCurrent=True)
+        .spline([(r_lip, z_lip)], tangents=[(0, 1), SHOULDER_END], includeCurrent=True)
         .lineTo(r_lip, H)
         .lineTo(0, H)
         .close()
@@ -75,14 +85,17 @@ def cup():
     # thins toward ~WALL*cos(45deg) near the lip). Straight bore through the flange so no
     # pocket forms under it; the base recess shows up as a raised disc on the floor.
     ri_body, ri_lip = r_body - WALL, r_lip - WALL
+    ri_r = max(BOTTOM_R - WALL, 0.5)  # inner floor corner follows the outer rounding
+    assert r_rec < ri_body - ri_r and r_rec < r_body - BOTTOM_R, "recess overlaps the rounding"
     inner = (
         cq.Workplane("XZ")
         .moveTo(0, FLOOR + d)
-        .lineTo(r_rec + WALL, FLOOR + d)  # inner step sits one wall outboard of the outer one
-        .lineTo(r_rec + WALL, FLOOR)
-        .lineTo(ri_body, FLOOR)
-        .lineTo(ri_body, z_bev)
-        .spline([(ri_lip, z_lip)], tangents=[(0, 1), (-1, 1)], includeCurrent=True)
+        .lineTo(r_rec, FLOOR + d)
+        .lineTo(r_rec, FLOOR)
+        .lineTo(ri_body - ri_r, FLOOR)
+        .threePointArc((ri_body - ri_r * (1 - k), FLOOR + ri_r * (1 - k)), (ri_body, FLOOR + ri_r))
+        .lineTo(ri_body, z_bev + SHOULDER_STRAIGHT)
+        .spline([(ri_lip, z_lip)], tangents=[(0, 1), SHOULDER_END], includeCurrent=True)
         .lineTo(ri_lip, H + 1)
         .lineTo(0, H + 1)
         .close()

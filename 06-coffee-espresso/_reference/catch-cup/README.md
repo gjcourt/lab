@@ -34,23 +34,26 @@ Outputs in `out/`:
 | Body diameter          | 72.5  |                                                   |
 | Body height            | 36.6  |                                                   |
 | Wall thickness         | 2.1   | thin shell following the outside                  |
-| Inside depth           | 60.8  | conflicts: a 2.1mm floor gives 63.6; re-measure   |
-| Floor thickness        | 2.1   | same as the walls                                 |
+| Inside depth           | 60.8  | sets the floor at ~4.9                            |
+| Bottom edge rounding   | ~3    | estimate from photos                              |
 | Base recess depth      | ~0.4  | George: 0.2–0.5; flat center disc                 |
-| Base recess diameter   | 62?   | estimate from photo, not measured                 |
+| Base recess diameter   | 64?   | estimate from photos, not measured                |
 | Basket top inside dia. | 53.8  | measured; model fits to the 53.3 standard instead |
 
 ## Choices to know about
 
 - **Fit:** lip OD = 53.3 bore − 2 × 0.3 clearance = 52.7. The test rings settle it.
-- **Flange support chamfer:** printed upright, the flange's underside is a flat 5.75mm overhang. A
-  4mm 45° chamfer under it prints without supports. Set `FLANGE_CHAMFER = 0` for the stock square
-  flange if the underside needs to seat on something.
-- **Thin shell like the stock cup:** 2.1mm walls follow the outside (straight through the flange so
-  nothing pockets under it; on the shoulder the true wall thins toward ~1.5mm near the lip). The
-  floor is the same 2.1mm.
+- **Square flange, like the stock cup.** Printed upright its underside is a flat 5.75mm overhang:
+  use supports under the flange only, or set `FLANGE_CHAMFER = 4.0` for a 45° chamfer that prints
+  without them (changes how the underside looks).
+- **Shoulder:** rises straight ~12mm from the flange, then a rounded knee into a cone to the lip
+  (`SHOULDER_STRAIGHT`, `SHOULDER_END`; both estimated from photos). The cone is ~35° from
+  horizontal, a bit past the usual 45° overhang rule, so slow the outer walls there.
+- **Shell like the stock cup:** 2.1mm walls follow the outside (straight through the flange so
+  nothing pockets under it). The floor is ~4.9mm, from the measured 60.8mm inside depth (George: the
+  bottom feels thicker), with a 3mm rounded bottom edge.
 - **Base recess:** a 0.4mm recessed disc underside that shows inside as a raised disc, like the
-  stock cup. Diameter (62mm) is an estimate from a photo until measured.
+  stock cup. Diameter (64mm) is an estimate from a photo until measured.
 - **Material:** PETG (food-contact friendlier than PLA, holds up to washing). Printed plastic is
   more static-prone than the anodized aluminum original; RDT helps.
-- **Print:** upright on its base, no supports, 0.2mm layers, 4+ perimeters.
+- **Print:** upright on its base, supports under the flange only, 0.2mm layers, 4+ perimeters.
