@@ -53,7 +53,8 @@ means the stock catch cup matches neither dosing workflow cleanly.
       designed to the 53.3 standard.
 - [x] Parametric model: [`_reference/catch-cup/`](_reference/catch-cup/README.md) (CadQuery, exports
       STEP for Onshape + STL). Lip 52.7mm; body and flange unchanged from stock.
-- [ ] Test rings (52.7 / 53.0 / 53.3) printed and fitted
+- [x] ~~Test rings~~ skipped (George, 2026-12-05): order the cup directly with the lip at 52.7 (fits
+      a 53.3 bore). JLC3DP quote 2026-12-05: MJF PA12-HP dyed black $19.86 + $3.30 shipping.
 - [ ] First iteration produced
 
 ## References
