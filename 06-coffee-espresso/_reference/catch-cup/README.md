@@ -16,8 +16,8 @@ Outputs in `out/`:
 - `catch-cup-53.step`: import into the Onshape document linked from `06-019`.
 - `catch-cup-53.stl`: print this one.
 - `test-ring-52.7.stl`, `-53.0`, `-53.3`: three short rings at candidate lip diameters (4, 5 and 6mm
-  tall so you can tell them apart). Print first, try each in the basket, then set `FIT_BORE` /
-  `CLEARANCE` in `cup.py` and rebuild.
+  tall so you can tell them apart). Optional: skipped for the first order (see `06-019`); useful if
+  the 52.7 lip doesn't fit, to pick new `FIT_BORE` / `CLEARANCE` values before rebuilding.
 - `cross-section.png`: half-section for a sanity check.
 
 ## Measurements (stock cup, mm)
@@ -42,7 +42,8 @@ Outputs in `out/`:
 
 ## Choices to know about
 
-- **Fit:** lip OD = 53.3 bore − 2 × 0.3 clearance = 52.7. The test rings settle it.
+- **Fit:** lip OD = 53.3 bore − 2 × 0.3 clearance = 52.7. Ordered directly at 52.7 without test
+  rings; the first cup confirms the fit.
 - **Square flange, like the stock cup.** Printed upright its underside is a flat 5.75mm overhang:
   use supports under the flange only, or set `FLANGE_CHAMFER = 4.0` for a 45° chamfer that prints
   without them (changes how the underside looks).
@@ -54,6 +55,7 @@ Outputs in `out/`:
   bottom feels thicker), with a 3mm rounded bottom edge.
 - **Base recess:** a 0.4mm recessed disc underside that shows inside as a raised disc, like the
   stock cup. Diameter (64mm) is an estimate from a photo until measured.
-- **Material:** PETG (food-contact friendlier than PLA, holds up to washing). Printed plastic is
-  more static-prone than the anodized aluminum original; RDT helps.
-- **Print:** upright on its base, supports under the flange only, 0.2mm layers, 4+ perimeters.
+- **Material:** first order is MJF PA12 (JLC3DP, see `06-019`). For FDM at home: PETG (food-contact
+  friendlier than PLA, holds up to washing). Printed plastic is more static-prone than the anodized
+  aluminum original; RDT helps.
+- **FDM print:** upright on its base, supports under the flange only, 0.2mm layers, 4+ perimeters.

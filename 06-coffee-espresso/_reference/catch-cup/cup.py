@@ -43,7 +43,7 @@ OUT = Path(__file__).parent / "out"
 
 
 def profile_points():
-    """Outer half-profile (r, z), cup upright, base at z=0, opening at the top."""
+    """Key heights (flange underside, shoulder base, lip base); cup upright, base at z=0."""
     z_fl = BODY_H
     z_bev = BODY_H + FLANGE_T
     z_lip = z_bev + BEVEL_H
