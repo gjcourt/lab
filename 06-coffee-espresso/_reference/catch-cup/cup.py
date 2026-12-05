@@ -114,11 +114,9 @@ def main():
     c = cup()
     cq.exporters.export(c, str(OUT / "catch-cup-53.step"))
     cq.exporters.export(c, str(OUT / "catch-cup-53.stl"), tolerance=0.02, angularTolerance=0.1)
-    rings = None
+    # One file per ring: print services reject multi-body files as assemblies.
     for i, od in enumerate((52.7, 53.0, 53.3)):
-        r = test_ring(od, 4 + i).translate((i * 60, 0, 0))
-        rings = r if rings is None else rings.union(r)
-    cq.exporters.export(rings, str(OUT / "test-rings-52.7-53.0-53.3.stl"))
+        cq.exporters.export(test_ring(od, 4 + i), str(OUT / f"test-ring-{od:.1f}.stl"))
     bb = c.val().BoundingBox()
     print(f"lip OD {LIP_OD:.1f}  bevel {BEVEL_H:.1f}  bbox {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f}")
     print(f"volume {c.val().Volume() / 1000:.1f} cm3  (PETG ~{c.val().Volume() / 1000 * 1.27:.0f} g solid)")

@@ -15,8 +15,8 @@ Outputs in `out/`:
 
 - `catch-cup-53.step`: import into the Onshape document linked from `06-019`.
 - `catch-cup-53.stl`: print this one.
-- `test-rings-52.7-53.0-53.3.stl`: three short rings at candidate lip diameters (4, 5 and 6mm tall
-  so you can tell them apart). Print first, try each in the basket, then set `FIT_BORE` /
+- `test-ring-52.7.stl`, `-53.0`, `-53.3`: three short rings at candidate lip diameters (4, 5 and 6mm
+  tall so you can tell them apart). Print first, try each in the basket, then set `FIT_BORE` /
   `CLEARANCE` in `cup.py` and rebuild.
 - `cross-section.png`: half-section for a sanity check.
 
