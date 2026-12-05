@@ -48,7 +48,13 @@ means the stock catch cup matches neither dosing workflow cleanly.
 ## Progress
 
 - [x] Onshape document created (empty — no geometry yet)
-- [ ] Fit reference confirmed
+- [x] Fit reference confirmed: the **basket**. The cup's 2.2mm lip drops into the basket; stock lip
+      is 57.9mm for 58mm baskets. Stock cup measured 2026-12-05; basket top ID measured 53.8,
+      designed to the 53.3 standard.
+- [x] Parametric model: [`_reference/catch-cup/`](_reference/catch-cup/README.md) (CadQuery, exports
+      STEP for Onshape + STL). Lip 52.7mm; body and flange unchanged from stock.
+- [x] ~~Test rings~~ skipped (George, 2026-12-05): order the cup directly with the lip at 52.7 (fits
+      a 53.3 bore). JLC3DP quote 2026-12-05: MJF PA12-HP dyed black $19.86 + $3.30 shipping.
 - [ ] First iteration produced
 
 ## References
