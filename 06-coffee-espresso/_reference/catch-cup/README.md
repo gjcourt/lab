@@ -45,7 +45,7 @@ Outputs in `out/`:
   flange if the underside needs to seat on something.
 - **Thin shell like the stock cup:** 2.1mm walls follow the outside (straight through the flange so
   nothing pockets under it; on the shoulder the true wall thins toward ~1.5mm near the lip). The
-  floor is ~4.9mm, from the measured 60.8mm inside depth.
+  floor is the same 2.1mm.
 - **Base recess:** a 0.4mm recessed disc underside that shows inside as a raised disc, like the
   stock cup. Diameter (62mm) is an estimate from a photo until measured.
 - **Material:** PETG (food-contact friendlier than PLA, holds up to washing). Printed plastic is

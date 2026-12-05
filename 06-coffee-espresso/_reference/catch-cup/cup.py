@@ -24,8 +24,8 @@ FLANGE_T = 3.2  # E
 BEVEL_BASE_OD = 72.8  # B
 BEVEL_H = H - BODY_H - FLANGE_T - LIP_H  # 24.1; measured C (26) appears to include the lip
 WALL = 2.1  # J: the stock cup is a ~2mm shell that follows the outside shape
-K = 60.8  # inside depth, lip to floor (measured)
-FLOOR = H - K - 0.4  # ~4.9: the floor is thicker than the 2mm walls
+FLOOR = WALL  # George: floor is the same thickness as the walls
+# Measured inside depth K = 60.8 disagrees: H - FLOOR - recess = 63.6. Unresolved; re-measure K.
 
 # Recessed disc on the underside; because the cup is a shell it shows inside as a raised disc.
 BASE_RECESS_D = 62.0  # ESTIMATE from photo, not measured
