@@ -33,7 +33,7 @@ Outputs in `out/`:
 | Flange thickness       | 3.2   |                                                   |
 | Body diameter          | 72.5  |                                                   |
 | Body height            | 36.6  |                                                   |
-| Wall thickness         | 2.1   |                                                   |
+| Lip wall thickness     | 2.1   | stock is a straight 54mm bore inside              |
 | Inside depth           | 60.8  | stock floor ~5.3; model uses 3.0                  |
 | Basket top inside dia. | 53.8  | measured; model fits to the 53.3 standard instead |
 
@@ -43,8 +43,8 @@ Outputs in `out/`:
 - **Flange support chamfer:** printed upright, the flange's underside is a flat 5.75mm overhang. A
   4mm 45° chamfer under it prints without supports. Set `FLANGE_CHAMFER = 0` for the stock square
   flange if the underside needs to seat on something.
-- **Inside is smooth** (straight bore, then the shoulder) so nothing under the flange traps grounds.
-  On the shoulder the wall thins toward about 1.5mm near the lip.
+- **Inside is a straight 48.5mm bore**, lip to floor, like the stock cup's 54mm bore, with a 4mm
+  rounded floor corner. Walls around it are thick (up to 12mm); 15–20% infill keeps it light.
 - **Material:** PETG (food-contact friendlier than PLA, holds up to washing). Printed plastic is
   more static-prone than the anodized aluminum original; RDT helps.
 - **Print:** upright on its base, no supports, 0.2mm layers, 4+ perimeters.

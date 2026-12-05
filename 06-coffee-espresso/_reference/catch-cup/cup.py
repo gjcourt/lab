@@ -23,7 +23,8 @@ FLANGE_OD = 84.0  # D
 FLANGE_T = 3.2  # E
 BEVEL_BASE_OD = 72.8  # B
 BEVEL_H = H - BODY_H - FLANGE_T - LIP_H  # 24.1; measured C (26) appears to include the lip
-WALL = 2.1  # J
+WALL = 2.1  # J: lip wall; the stock cup is a straight bore (I = 54) inside
+BORE_FILLET = 4.0  # rounded corner where the bore meets the floor (stock has one)
 FLOOR = 3.0  # stock floor is ~5.3 (H - K); 3 is plenty printed
 
 # Recessed disc on the underside (visible on the stock cup). 0 = off until measured.
@@ -66,20 +67,17 @@ def cup():
         .close()
     )
     outer = sk.revolve(360, (0, 0, 0), (0, 1, 0))
-    # Inside is its own smooth profile (straight bore, then the shoulder), so no pocket
-    # forms under the flange where grounds could collect. Radial wall = WALL; on the
-    # shoulder the true (normal) wall thins toward ~WALL*cos(45deg) near the lip.
-    ri_body, ri_lip = r_body - WALL, r_lip - WALL
+    # Inside matches the stock cup: one straight bore from the lip down to the floor (thick
+    # walls around it), with a rounded floor corner so grounds slide out when inverted.
+    bore_r = r_lip - WALL
     inner = (
-        cq.Workplane("XZ")
-        .moveTo(0, FLOOR)
-        .lineTo(ri_body, FLOOR)
-        .lineTo(ri_body, z_bev)
-        .spline([(ri_lip, z_lip)], tangents=[(0, 1), (-1, 1)], includeCurrent=True)
-        .lineTo(ri_lip, H + 1)
-        .lineTo(0, H + 1)
-        .close()
-        .revolve(360, (0, 0, 0), (0, 1, 0))
+        cq.Workplane("XY")
+        .workplane(offset=FLOOR)
+        .circle(bore_r)
+        .extrude(H + 1 - FLOOR)
+        .faces("<Z")
+        .edges()
+        .fillet(BORE_FILLET)
     )
     result = outer.cut(inner)
     if BASE_RECESS_D > 0 and BASE_RECESS_DEPTH > 0:
