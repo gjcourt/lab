@@ -34,7 +34,10 @@ Outputs in `out/`:
 | Body diameter          | 72.5  |                                                   |
 | Body height            | 36.6  |                                                   |
 | Wall thickness         | 2.1   | thin shell following the outside                  |
-| Inside depth           | 60.8  | stock floor ~5.3; model uses 3.0                  |
+| Inside depth           | 60.8  | conflicts: a 2.1mm floor gives 63.6; re-measure   |
+| Floor thickness        | 2.1   | same as the walls                                 |
+| Base recess depth      | ~0.4  | George: 0.2–0.5; flat center disc                 |
+| Base recess diameter   | 62?   | estimate from photo, not measured                 |
 | Basket top inside dia. | 53.8  | measured; model fits to the 53.3 standard instead |
 
 ## Choices to know about
