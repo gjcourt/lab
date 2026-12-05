@@ -23,13 +23,13 @@ FLANGE_OD = 84.0  # D
 FLANGE_T = 3.2  # E
 BEVEL_BASE_OD = 72.8  # B
 BEVEL_H = H - BODY_H - FLANGE_T - LIP_H  # 24.1; measured C (26) appears to include the lip
-WALL = 2.1  # J: lip wall; the stock cup is a straight bore (I = 54) inside
-BORE_FILLET = 4.0  # rounded corner where the bore meets the floor (stock has one)
-FLOOR = 3.0  # stock floor is ~5.3 (H - K); 3 is plenty printed
+WALL = 2.1  # J: the stock cup is a ~2mm shell that follows the outside shape
+K = 60.8  # inside depth, lip to floor (measured)
+FLOOR = H - K - 0.4  # ~4.9: the floor is thicker than the 2mm walls
 
-# Recessed disc on the underside (visible on the stock cup). 0 = off until measured.
-BASE_RECESS_D = 0.0  # diameter of the recessed disc
-BASE_RECESS_DEPTH = 0.0  # how far it sits up from the bottom rim
+# Recessed disc on the underside; because the cup is a shell it shows inside as a raised disc.
+BASE_RECESS_D = 62.0  # ESTIMATE from photo, not measured
+BASE_RECESS_DEPTH = 0.4  # George: ~0.2-0.5; 0.4 = two 0.2mm layers
 
 # --- Printability -----------------------------------------------------------------------
 # Printed upright, the flange underside is a flat 5.75mm overhang. A 45-degree support
@@ -51,9 +51,13 @@ def cup():
     z_fl, z_bev, z_lip = profile_points()
     r_body, r_fl, r_bev, r_lip = BODY_OD / 2, FLANGE_OD / 2, BEVEL_BASE_OD / 2, LIP_OD / 2
     c = min(FLANGE_CHAMFER, r_fl - r_body)
+    d = BASE_RECESS_DEPTH if BASE_RECESS_D > 0 else 0.0
+    r_rec = BASE_RECESS_D / 2 if d else (r_body - 2 * WALL) / 2  # no recess: collinear points
     sk = (
         cq.Workplane("XZ")
-        .moveTo(0, 0)
+        .moveTo(0, d)
+        .lineTo(r_rec, d)
+        .lineTo(r_rec, 0)
         .lineTo(r_body, 0)
         .lineTo(r_body, z_fl - c)
         .lineTo(r_body + c, z_fl)  # support chamfer (vertical line if c == 0)
@@ -67,24 +71,24 @@ def cup():
         .close()
     )
     outer = sk.revolve(360, (0, 0, 0), (0, 1, 0))
-    # Inside matches the stock cup: one straight bore from the lip down to the floor (thick
-    # walls around it), with a rounded floor corner so grounds slide out when inverted.
-    bore_r = r_lip - WALL
+    # Inside follows the outside at WALL thickness (radial; on the shoulder the true wall
+    # thins toward ~WALL*cos(45deg) near the lip). Straight bore through the flange so no
+    # pocket forms under it; the base recess shows up as a raised disc on the floor.
+    ri_body, ri_lip = r_body - WALL, r_lip - WALL
     inner = (
-        cq.Workplane("XY")
-        .workplane(offset=FLOOR)
-        .circle(bore_r)
-        .extrude(H + 1 - FLOOR)
-        .faces("<Z")
-        .edges()
-        .fillet(BORE_FILLET)
+        cq.Workplane("XZ")
+        .moveTo(0, FLOOR + d)
+        .lineTo(r_rec + WALL, FLOOR + d)  # inner step sits one wall outboard of the outer one
+        .lineTo(r_rec + WALL, FLOOR)
+        .lineTo(ri_body, FLOOR)
+        .lineTo(ri_body, z_bev)
+        .spline([(ri_lip, z_lip)], tangents=[(0, 1), (-1, 1)], includeCurrent=True)
+        .lineTo(ri_lip, H + 1)
+        .lineTo(0, H + 1)
+        .close()
+        .revolve(360, (0, 0, 0), (0, 1, 0))
     )
-    result = outer.cut(inner)
-    if BASE_RECESS_D > 0 and BASE_RECESS_DEPTH > 0:
-        assert FLOOR - BASE_RECESS_DEPTH >= 2.0, "recess leaves under 2mm of floor"
-        recess = cq.Workplane("XY").circle(BASE_RECESS_D / 2).extrude(BASE_RECESS_DEPTH)
-        result = result.cut(recess)
-    return result
+    return outer.cut(inner)
 
 
 def test_ring(lip_od, height):
