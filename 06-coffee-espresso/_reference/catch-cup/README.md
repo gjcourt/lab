@@ -1,0 +1,50 @@
+# 53mm catch cup model (06-019)
+
+Parametric CadQuery model of the Option-O Multi-Purpose Grind Cup for the Lagom P64, with the nose
+resized from 58mm to the Mini Vivaldi II's 53mm basket. Everything except the lip matches the stock
+cup as measured on 2026-12-05, so it still sits in the P64 the same way.
+
+## Build
+
+```bash
+uv venv -p 3.12 ~/.venvs/cadquery && VIRTUAL_ENV=~/.venvs/cadquery uv pip install cadquery
+~/.venvs/cadquery/bin/python cup.py
+```
+
+Outputs in `out/`:
+
+- `catch-cup-53.step`: import into the Onshape document linked from `06-019`.
+- `catch-cup-53.stl`: print this one.
+- `test-rings-52.7-53.0-53.3.stl`: three short rings at candidate lip diameters (4, 5 and 6mm tall
+  so you can tell them apart). Print first, try each in the basket, then set `FIT_BORE` /
+  `CLEARANCE` in `cup.py` and rebuild.
+- `cross-section.png`: half-section for a sanity check.
+
+## Measurements (stock cup, mm)
+
+| Dimension              | Value | Note                                              |
+| ---------------------- | ----- | ------------------------------------------------- |
+| Overall height         | 66.1  | re-measured; trusted over the bevel measurement   |
+| Lip (tip band) height  | 2.2   |                                                   |
+| Lip outside diameter   | 57.9  | stock, for 58mm baskets; this model uses 52.7     |
+| Shoulder height        | 24.1  | from overall height; measured 26 included lip     |
+| Shoulder base diameter | 72.8  |                                                   |
+| Flange diameter        | 84.0  |                                                   |
+| Flange thickness       | 3.2   |                                                   |
+| Body diameter          | 72.5  |                                                   |
+| Body height            | 36.6  |                                                   |
+| Wall thickness         | 2.1   |                                                   |
+| Inside depth           | 60.8  | stock floor ~5.3; model uses 3.0                  |
+| Basket top inside dia. | 53.8  | measured; model fits to the 53.3 standard instead |
+
+## Choices to know about
+
+- **Fit:** lip OD = 53.3 bore − 2 × 0.3 clearance = 52.7. The test rings settle it.
+- **Flange support chamfer:** printed upright, the flange's underside is a flat 5.75mm overhang. A
+  4mm 45° chamfer under it prints without supports. Set `FLANGE_CHAMFER = 0` for the stock square
+  flange if the underside needs to seat on something.
+- **Inside is smooth** (straight bore, then the shoulder) so nothing under the flange traps grounds.
+  On the shoulder the wall thins toward about 1.5mm near the lip.
+- **Material:** PETG (food-contact friendlier than PLA, holds up to washing). Printed plastic is
+  more static-prone than the anodized aluminum original; RDT helps.
+- **Print:** upright on its base, no supports, 0.2mm layers, 4+ perimeters.

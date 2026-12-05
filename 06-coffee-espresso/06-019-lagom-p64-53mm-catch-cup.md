@@ -48,7 +48,12 @@ means the stock catch cup matches neither dosing workflow cleanly.
 ## Progress
 
 - [x] Onshape document created (empty — no geometry yet)
-- [ ] Fit reference confirmed
+- [x] Fit reference confirmed: the **basket**. The cup's 2.2mm lip drops into the basket; stock lip
+      is 57.9mm for 58mm baskets. Stock cup measured 2026-12-05; basket top ID measured 53.8,
+      designed to the 53.3 standard.
+- [x] Parametric model: [`_reference/catch-cup/`](_reference/catch-cup/README.md) (CadQuery, exports
+      STEP for Onshape + STL). Lip 52.7mm; body and flange unchanged from stock.
+- [ ] Test rings (52.7 / 53.0 / 53.3) printed and fitted
 - [ ] First iteration produced
 
 ## References
