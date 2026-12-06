@@ -155,9 +155,9 @@ Packaging prototype (battery layouts, mass, weight distribution):
   assembly.
 
 Motor/controller options and recommendation: [motor-options.md](motor-options.md) (2026-12-05).
-Other component write-ups (2026-12-05/06): [aero-options.md](aero-options.md),
-[drivetrain-options.md](drivetrain-options.md), [uprights-options.md](uprights-options.md),
-[chassis-parts-options.md](chassis-parts-options.md),
+Other component write-ups (2026-12-05/06): [venues.md](venues.md),
+[aero-options.md](aero-options.md), [drivetrain-options.md](drivetrain-options.md),
+[uprights-options.md](uprights-options.md), [chassis-parts-options.md](chassis-parts-options.md),
 [hv-systems-options.md](hv-systems-options.md). Battery options and recommendation:
 [battery-options.md](battery-options.md) (2026-12-05).
 
