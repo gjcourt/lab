@@ -33,17 +33,17 @@ multi-motor, driverless, and competing in an FSAE event (that needs a university
 
 ## 2. Top-level requirements
 
-| ID  | Requirement                                                                                  | Target / note                                                    |
-| --- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| R1  | Fits one driver of George's size, with helmet clearance to the roll-hoop line per FSAE rules | Driver measurements needed (Open decision D6)                    |
-| R2  | Runs a ~20 min track session or a full autocross day on one charge                           | Sets pack energy (§7); _(target)_ 5–7 kWh                        |
-| R3  | Wheelbase and track in FSAE range                                                            | _(target)_ wheelbase ~1550 mm (FSAE min 1525 mm), track ~1200 mm |
-| R4  | Vehicle mass without driver                                                                  | _(target)_ ≤ 250 kg                                              |
-| R5  | Four-wheel hydraulic brakes, two independent circuits, able to lock all four wheels          | FSAE brake test                                                  |
-| R6  | Every HV safety function in §8 implemented and tested before first power-up                  | Hard gate                                                        |
-| R7  | Logs all vehicle signals to onboard storage and streams a live subset                        | George's strength; see §9                                        |
-| R8  | Transportable on a small trailer; two people can push it                                     |                                                                  |
-| R9  | Maintainable at home: no exotic tooling for routine work                                     |                                                                  |
+| ID  | Requirement                                                                                             | Target / note                                                         |
+| --- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| R1  | Fits one driver of George's size, with helmet clearance to the roll-hoop line per FSAE rules            | Driver measurements needed (Open decision D6)                         |
+| R2  | 30 min of continuous track driving at pace on one charge; 60 min is a stretch goal (see §7.1)           | Sets pack energy; _(estimate)_ ~10 kWh for 30 min, ~19 kWh for 60 min |
+| R3  | Wheelbase longer than a typical FSAE car (George, 2026-12-05), for stability and room for a bigger pack | _(target)_ ~1650–1750 mm (FSAE min 1525 mm); track ~1200–1250 mm      |
+| R4  | Vehicle mass without driver                                                                             | _(target)_ ≤ 280 kg at 30 min of energy; depends on D9                |
+| R5  | Four-wheel hydraulic brakes, two independent circuits, able to lock all four wheels                     | FSAE brake test                                                       |
+| R6  | Every HV safety function in §8 implemented and tested before first power-up                             | Hard gate                                                             |
+| R7  | Logs all vehicle signals to onboard storage and streams a live subset                                   | George's strength; see §9                                             |
+| R8  | Transportable on a small trailer; two people can push it                                                |                                                                       |
+| R9  | Maintainable at home: no exotic tooling for routine work                                                |                                                                       |
 
 ## 3. Vehicle architecture
 
@@ -107,9 +107,34 @@ is simple, cheap and has the most prior art to learn from.
 - **Accumulator voltage:** the big safety choice (Open decision D1). Higher voltage (300–600 V)
   means lower current and lighter cabling, but anything over 60 V DC is lethal-class HV and needs
   the full §8 safety system regardless.
-- **Energy:** _(target)_ 5–7 kWh, sized from R2. Pouch or cylindrical lithium cells in segments,
-  each segment within the FSAE per-segment voltage and energy limits so the pack can be handled
-  safely during assembly.
+- **Energy:** sized from R2 (see §7.1). Pouch or cylindrical lithium cells in segments, each segment
+  within the FSAE per-segment voltage and energy limits so the pack can be handled safely during
+  assembly.
+
+### 7.1 How much battery is 30–60 minutes? _(estimates, to be replaced with logged data)_
+
+| Assumption                                            | Value (estimate)                                        |
+| ----------------------------------------------------- | ------------------------------------------------------- |
+| Average power while lapping at pace                   | ~15 kW (FSAE endurance teams use ~5–7 kWh over ~25 min) |
+| Usable share of pack (no 0–100% cycling, cold, aging) | ~80%                                                    |
+| Pack-level energy density (cells + structure)         | ~150–180 Wh/kg                                          |
+
+| Run time | Energy used | Pack size | Pack mass   |
+| -------- | ----------- | --------- | ----------- |
+| 20 min   | ~5 kWh      | ~6–7 kWh  | ~35–45 kg   |
+| 30 min   | ~7.5 kWh    | ~9–10 kWh | ~55–65 kg   |
+| 60 min   | ~15 kWh     | ~19 kWh   | ~105–125 kg |
+
+- **30 min is realistic.** It is a bigger pack than most FSAE cars carry, but the longer wheelbase
+  gives it room.
+- **60 min is possible but costly.** The pack becomes ~40% of the car's mass, which hurts handling,
+  braking and tire wear, and the extra mass itself raises energy use. It also turns cooling into a
+  design driver: motor, inverter and cells must shed heat continuously for an hour.
+- **Most driving doesn't need 60 min continuous.** Track-day sessions are commonly 20–30 min with
+  breaks, and autocross runs are about a minute. Charging between sessions covers a full day.
+- Real average power depends on the track, the driver and the power limit set in the VCU, so the
+  first track day's logs replace these estimates.
+
 - **Accumulator build:** cell segments, fused, in a fire-retardant enclosure behind the firewall,
   with temperature sensing on a defined share of cells, maintenance plugs between segments, and two
   AIRs (accumulator isolation relays) plus precharge.
@@ -170,8 +195,9 @@ III or better); fire extinguisher suited to lithium batteries; a trailer.
 
 ## 12. Budget
 
-Not costed yet. To be built bottom-up in Phase 0 from real quotes. Expect the accumulator cells and
-the motor/inverter pair to be the largest lines. The used-car survey sets the comparison point.
+Not costed yet. George has raised the budget above a typical FSAE build (2026-12-05); the figure is
+D10. To be built bottom-up in Phase 0 from real quotes. Expect the accumulator cells and the
+motor/inverter pair to be the largest lines. The used-car survey sets the comparison point.
 
 ## 13. Risks
 
@@ -196,6 +222,8 @@ George decides these; the spec does not assume an answer.
 - **D6. Driver fit:** George's measurements for the driver model (height, seated height, leg length,
   shoulder width).
 - **D7. Workspace and tools:** where is it built, and which tools already exist?
+- **D9. Run time:** 30 min (recommended) or 60 min, which roughly doubles the pack (§7.1).
+- **D10. Budget:** the target figure.
 - **D8. Buy vs build:** decided after the price survey. A used car could also be a reference to
   study, or a donor for parts.
 
