@@ -24,7 +24,7 @@ kinematics).
 | Motor            | Motenergy ME1616: 280 mm × 178 mm, 24 kg                                               | Electric MotorSport page |
 | Controller       | Sevcon Gen4 Size 6 on 330 × 280 mm heatsink, ~6.6 kg                                   | Sevcon manual + estimate |
 | Driver           | Range 5'7"–6'2" (1702–1880 mm), up to 100 kg; body dimensions **derived from stature** | George, 2026-12-05       |
-| Frame            | 1.0" tube, ~36 kg incl. 25% for nodes and brackets                                     | Estimate                 |
+| Frame            | FEA-sized tube, ~60 kg incl. 25% for nodes and brackets                                | Estimate                 |
 | Misc             | BMS, wiring, seat, brakes: 20 kg                                                       | Estimate                 |
 
 ## What draft 1 adds
@@ -51,13 +51,13 @@ x = 1950 mm, which made the rear section tall and long and was not required.
 
 ## Results (draft 2, side pods)
 
-The rear-stack battery layout is dropped: it was 40/60 against 48/52 for side pods. With-driver
+The rear-stack battery layout is dropped: it was 40/60 against 50/50 for side pods. With-driver
 figures use the largest driver (6'2", 100 kg).
 
 | Aero package                                            | Car mass | With driver | Front/rear (with driver) | CG height |
 | ------------------------------------------------------- | -------- | ----------- | ------------------------ | --------- |
-| **floor**: nose, side-pod fairings, undertray, diffuser | ~315 kg  | ~415 kg     | **51/49**                | ~308 mm   |
-| **full**: floor + optional front and rear wings         | ~327 kg  | ~427 kg     | **51/49**                | ~315 mm   |
+| **floor**: nose, side-pod fairings, undertray, diffuser | ~338 kg  | ~438 kg     | **50/50**                | ~308 mm   |
+| **full**: floor + optional front and rear wings         | ~350 kg  | ~450 kg     | **50/50**                | ~315 mm   |
 
 Every aero device sits inside the FS 2026 T 8 envelope (checked from the model's bounding boxes):
 front wing 610 mm ahead of the front tires (limit 700) and under 250 mm; rear wing top at 1095 mm
@@ -66,11 +66,12 @@ ground (limit 30).
 
 ## What it shows
 
-- **Side pods still win on balance:** 48/52 with the driver, against 40/60 for the rear stack.
-- **Car mass is ~315 kg with the floor package, over the R4 target (≤ 300 kg).** Draft 1 was ~304 kg
-  before bodywork and undertray. Draft 0's ~268 kg left out brakes, dampers, steering, pedals, seat,
-  firewalls and the HV and cooling parts. The frame (~36 kg) and the wheel and tire masses (~9 kg
-  per corner) are estimates; FEA-sized tubes are the place to win the last few kilograms.
+- **Side pods still win on balance:** 50/50 with the driver, against 40/60 for the rear stack.
+- **Car mass is ~338 kg with the floor package, over the R4 target (≤ 300 kg).** Draft 1 was ~304 kg
+  before bodywork, undertray and the stress-analysis frame. Draft 0's ~268 kg left out brakes,
+  dampers, steering, pedals, seat, firewalls and the HV and cooling parts. The frame (~60 kg, from
+  the stress analysis) and the wheel and tire masses (~9 kg per corner) are estimates; FEA-sized
+  tubes are the place to win the last few kilograms.
 - **The #520 72T sprocket clears the ground by ~118 mm** with the diff raised 40 mm.
 - **Side pods cost cockpit width** (frame half-width ~416 mm at the hoops) and put HV beside the
   driver: they need fire-retardant containers, firewalls and side-impact structure designed around
