@@ -89,6 +89,9 @@ longer wheelbase and raised budget absorb some of it. Voltage (D1) follows from 
 controller chosen here: the conversion market clusters around roughly 100–150 V systems, OEM modules
 around higher-voltage packs.
 
+Packaging prototype (battery layouts, mass, weight distribution):
+[proto-chassis/](proto-chassis/README.md).
+
 ## 4. Chassis
 
 - **Type:** steel tube space frame. Material and minimum tube sizes per FSAE rules (4130 chromoly or
