@@ -47,7 +47,7 @@ multi-motor, driverless, and competing in an FSAE event (that needs a university
 | R6  | Every HV safety function in §8 implemented and tested before first power-up                                                          | Hard gate                                                                                  |
 | R7  | Logs all vehicle signals to onboard storage and streams a live subset                                                                | George's strength; see §9                                                                  |
 | R8  | Transportable on a small trailer; two people can push it                                                                             |                                                                                            |
-| R10 | Total build budget **up to $20,000** (George, 2026-12-05; raised from $10,000)                                                       | §12                                                                                        |
+| R10 | Total build budget **up to $42,000** (George, 2026-12-06; raised from $10,000, then $20,000)                                         | §12                                                                                        |
 | R9  | Maintainable at home: no exotic tooling for routine work                                                                             |                                                                                            |
 
 ## 3. Vehicle architecture
@@ -244,9 +244,10 @@ III or better); fire extinguisher suited to lithium batteries; a trailer.
 
 ## 12. Budget
 
-**Up to $20,000 total** (George, 2026-12-05; first stated as $10,000, then raised). Every figure
-below is a rough first-pass estimate to be replaced with real quotes in Phase 0. It exists to show
-whether the budget closes, not to price parts.
+**Up to $42,000 total** (George, 2026-12-06; first stated as $10,000, then $20,000). The first-pass
+table below was written against $20,000; §12.1 supersedes it. Every figure below is a rough
+first-pass estimate to be replaced with real quotes in Phase 0. It exists to show whether the budget
+closes, not to price parts.
 
 | Line                                                       | New / mainstream parts _(est.)_ | Salvage-EV route _(est.)_ |
 | ---------------------------------------------------------- | ------------------------------- | ------------------------- |
@@ -284,8 +285,9 @@ quotes. **The recommended picks total well over $20k; only the budget picks clos
   for hubs, uprights, rack, brakes and dampers (D8; see the
   [price survey](used-car-price-survey.md): used ICE cars were seen at ~$500–7,000, often less than
   these parts cost new).
-- **Decision for George:** raise the ceiling (~$30k with contingency for budget picks), or plan
-  around a donor car (D8).
+- **Decided 2026-12-06: ceiling raised to $42,000** (George). That covers the recommended picks
+  (~$36k) plus 15% contingency (~$41k). The budget picks and a donor car (D8) remain ways to come in
+  under it.
 
 - **At $20k, the new-mainstream route fits** in the middle of its range. Recommended: it buys a
   supported motor/controller pair with a vendor, documentation and spares, which serves principle 5
@@ -338,8 +340,8 @@ George decides these; the spec does not assume an answer.
 - **D8. Buy vs build:** decided after the price survey. A used car could also be a reference to
   study, or a donor for parts.
 - **D9. Run time:** decided: 30 min floor, 60 min nice to have (R2).
-- **D10. Budget:** decided: up to $20,000 (R10). Open: new mainstream vs salvage-EV route (§12; new
-  recommended).
+- **D10. Budget:** decided 2026-12-06: up to $42,000 (R10), enough for the recommended picks plus
+  contingency (§12.1).
 
 ## References to gather (Phase 0)
 
