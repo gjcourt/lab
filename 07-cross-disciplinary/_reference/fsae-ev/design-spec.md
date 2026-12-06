@@ -151,6 +151,8 @@ around higher-voltage packs.
   within the FSAE per-segment voltage and energy limits so the pack can be handled safely during
   assembly.
 
+Battery options and recommendation: [battery-options.md](battery-options.md) (2026-12-05).
+
 ### 7.1 How much battery is 30–60 minutes? _(estimates, to be replaced with logged data)_
 
 | Assumption                                            | Value (estimate)                                        |
