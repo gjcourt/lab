@@ -9,30 +9,31 @@ Companion: [used-car price survey](used-car-price-survey.md) (buy vs build).
 
 ## 1. Purpose and scope
 
-A single-seat, open-wheel electric racer with real suspension (unequal-length double wishbones),
-sized like a Formula SAE car, for **track days, autocross, and closed courses**. Not road-legal and
-not intended to be.
+**Revised 2026-12-06 (George):** a **two-seat electric road car** with real suspension
+(unequal-length double wishbones) and a steel space frame, registered in California as a specially
+constructed vehicle, for **commuting and school runs**; autocross is secondary. In George's words:
+"I guess the more realistic usage for me is in public roads vs as a pure race car", "I think I would
+prefer a road car with centered batteries", "I could drive my kid to school and potentially to
+work", and "Realistically that's the most practical option - everything else holds - ease of
+maintenance and repair."
 
-> **Under revision (George, 2026-12-06):** "I guess the more realistic usage for me is in public
-> roads vs as a pure race car." Road use would mean registering it in California as a specially
-> constructed vehicle (windshield, bumpers, fenders, lights, road tires); see
-> [venues.md](venues.md). The requirements below still describe the track car until this is settled.
->
-> George, same day: "I think I would prefer a road car with centered batteries," and "I could drive
-> my kid to school and potentially to work." That makes it a **road car with a passenger seat** and
-> the battery on the centreline (D11, D12).
+Drafts 0–3 (and [proto-chassis/](proto-chassis/)) describe a single-seat, open-wheel track car.
+Their methods carry over (kinematics, frame FEA, packaging, Onshape export); the geometry gets
+reworked for two seats, a centred battery and road equipment.
 
 **In scope:** chassis, suspension, steering, brakes, electric powertrain, accumulator (battery),
 vehicle control and data logging, safety systems, a build plan, and verification.
 
-**Out of scope for v1:** aerodynamics (wings, undertray), carbon monocoque, torque vectoring /
-multi-motor, driverless, and competing in an FSAE event (that needs a university team).
+**Out of scope for v1:** aerodynamic downforce (wings, ground-effect floor), carbon monocoque,
+torque vectoring / multi-motor, driverless, competing in an FSAE event, and certified crash testing
+(federal crash standards bind manufacturers, not a car built for the builder's own use).
 
 ### Design philosophy
 
-1. **The FSAE EV rulebook is the safety baseline.** Not because the car will compete, but because
-   the rules encode decades of lessons on roll structure, impact protection, brakes and high-voltage
-   (HV) safety. Deviate only deliberately, and write down why.
+1. **The California Vehicle Code and the specially-constructed-vehicle inspection are binding; the
+   FSAE EV rulebook is the reference** _(proposed, 2026-12-06)_ for roll structure, brakes and
+   high-voltage (HV) safety, where nothing written for road cars applies to a homebuilt EV. Road
+   crashes need more than FSAE asks for (R15). Deviate only deliberately, and write down why.
 2. **Buy the hard-to-validate parts, build the rest.** Motor, inverter, BMS, insulation monitor,
    differential and rod ends are bought. Frame, suspension, uprights, accumulator enclosure, wiring
    and control software are built.
@@ -46,18 +47,27 @@ multi-motor, driverless, and competing in an FSAE event (that needs a university
 
 ## 2. Top-level requirements
 
-| ID  | Requirement                                                                                                                          | Target / note                                                                              |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| R1  | Fits drivers 5'7"–6'2" (1702–1880 mm), up to 220 lb, with helmet clearance to the roll-hoop line per FSAE rules (George, 2026-12-05) | Adjustable pedal box (~100 mm); frame sized for the largest driver (D6)                    |
-| R2  | **30 min** of continuous driving at pace on one charge is the floor; 60 min is nice to have (George, 2026-12-05; §7.1)               | _(estimate)_ ≥ ~10 kWh; ~19 kWh for 60 min                                                 |
-| R3  | Wheelbase longer than a typical FSAE car (George, 2026-12-05), for stability and room for a bigger pack                              | **1750 mm** (2026-12-06; longer OK'd by George); FSAE min 1525 mm; track ~1200–1250 mm     |
-| R4  | Vehicle mass without driver                                                                                                          | _(target)_ ≤ 300 kg with the 30-min pack; economy parts make this heavier than FSAE (§3.1) |
-| R5  | Four-wheel hydraulic brakes, two independent circuits, able to lock all four wheels                                                  | FSAE brake test                                                                            |
-| R6  | Every HV safety function in §8 implemented and tested before first power-up                                                          | Hard gate                                                                                  |
-| R7  | Logs all vehicle signals to onboard storage and streams a live subset                                                                | George's strength; see §9                                                                  |
-| R8  | Transportable on a small trailer; two people can push it                                                                             |                                                                                            |
-| R10 | Total build budget **up to $42,000** (George, 2026-12-06; raised from $10,000, then $20,000)                                         | §12                                                                                        |
-| R9  | Maintainable at home: no exotic tooling for routine work                                                                             |                                                                                            |
+| ID  | Requirement                                                                                                                          | Target / note                                                                                                      |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| R1  | Fits drivers 5'7"–6'2" (1702–1880 mm), up to 220 lb, with helmet clearance to the roll-hoop line per FSAE rules (George, 2026-12-05) | Adjustable pedal box (~100 mm); frame sized for the largest driver (D6)                                            |
+| R2  | **30 min** of continuous driving at pace on one charge is the floor; 60 min is nice to have (George, 2026-12-05; §7.1)               | _(estimate)_ ≥ ~10 kWh; ~19 kWh for 60 min                                                                         |
+| R3  | Wheelbase longer than a typical FSAE car (George, 2026-12-05), for stability and room for a bigger pack                              | **1750 mm** (2026-12-06; longer OK'd by George); FSAE min 1525 mm; track ~1200–1250 mm                             |
+| R4  | Vehicle mass without driver                                                                                                          | _(target)_ ≤ 300 kg with the 30-min pack; economy parts make this heavier than FSAE (§3.1)                         |
+| R5  | Four-wheel hydraulic brakes, two independent circuits, able to lock all four wheels                                                  | FSAE brake test                                                                                                    |
+| R6  | Every HV safety function in §8 implemented and tested before first power-up                                                          | Hard gate                                                                                                          |
+| R7  | Logs all vehicle signals to onboard storage and streams a live subset                                                                | George's strength; see §9                                                                                          |
+| R8  | Transportable on a small trailer; two people can push it                                                                             |                                                                                                                    |
+| R10 | Total build budget **up to $42,000** (George, 2026-12-06; raised from $10,000, then $20,000)                                         | §12                                                                                                                |
+| R9  | Maintainable at home: no exotic tooling for routine work                                                                             |                                                                                                                    |
+| R11 | Registrable in California as a specially constructed vehicle (George, 2026-12-06)                                                    | Windshield, bumpers, fenders, lights, horn, mirrors, parking brake, speedometer, belts, DOT road tires (venues.md) |
+| R12 | Two seats; the passenger seat carries George's child (George, 2026-12-06)                                                            | 3-point belts; child-seat anchors if a car seat is used (open, D11)                                                |
+| R13 | Battery on the centreline, not in the side pods (George, 2026-12-06)                                                                 | D12                                                                                                                |
+| R14 | Ground clearance for public roads                                                                                                    | _(proposed)_ ≥ 100 mm loaded, nothing below the wheel rims                                                         |
+| R15 | Crash protection for road traffic beyond FSAE: front and rear crush structure, side structure for car-to-car impacts                 | _(proposed)_ no test standard applies; set by calculation (principle 4)                                            |
+
+R1 (helmet clearance), R2 (run time at pace), R3 (wheelbase), R4 (300 kg) and R8 (trailer) were
+written for the track car; they hold until reviewed for the road car. Expect R4 to rise with a
+second seat and road equipment.
 
 ## 3. Vehicle architecture
 

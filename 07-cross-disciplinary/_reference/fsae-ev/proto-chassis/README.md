@@ -1,5 +1,9 @@
 # Rolling-chassis packaging prototype (draft 3)
 
+> **2026-12-06: this model is the single-seat track car (drafts 1–3).** The project has moved to a
+> two-seat road car with a centred battery ([design-spec.md §1](../design-spec.md)). The methods and
+> tools here carry over; the geometry will be reworked.
+
 A **layout model**, not an engineered frame. Draft 1 (2026-12-06) placed the chosen parts from the
 component write-ups; draft 2 adds aero ([aero-options.md](../aero-options.md)) and a 1750 mm
 wheelbase; draft 3 (2026-12-06) adds suspension kinematics and re-sizes the frame for the real
