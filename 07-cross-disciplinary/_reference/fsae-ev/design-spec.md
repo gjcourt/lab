@@ -154,6 +154,7 @@ Packaging prototype (battery layouts, mass, weight distribution):
   within the FSAE per-segment voltage and energy limits so the pack can be handled safely during
   assembly.
 
+Motor/controller options and recommendation: [motor-options.md](motor-options.md) (2026-12-05).
 Battery options and recommendation: [battery-options.md](battery-options.md) (2026-12-05).
 
 ### 7.1 How much battery is 30–60 minutes? _(estimates, to be replaced with logged data)_
@@ -294,7 +295,8 @@ George decides these; the spec does not assume an answer.
 
 - **D1. Accumulator voltage:** low HV (~100–150 V, higher current) or high HV (300–600 V, FSAE
   norm)?
-- **D2. Motor/controller:** which family, scored against §3.1 (economy, availability, maintenance).
+- **D2. Motor/controller:** recommended Motenergy ME1616 + Sevcon Gen4 Size 6 (motor-options.md);
+  George to confirm.
 - **D3. Wheel size:** 10" or 13"?
 - **D4. Rules posture:** follow the FSAE EV rules wherever they apply, or treat them as guidance?
 - **D5. Venues:** which autocross / track-day organizations, and do they accept a homebuilt EV?

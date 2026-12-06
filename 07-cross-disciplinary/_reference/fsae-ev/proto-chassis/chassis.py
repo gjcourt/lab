@@ -33,9 +33,14 @@ MOD_L, MOD_W, MOD_T = 665.5, 302.3, 78.7  # 26.2 x 11.9 x 3.1 in
 MOD_MASS = 25.0  # 55 lb
 N_MOD = 4
 
-# --- Placeholders (NOT sourced; replace once D2 / D6 are decided) ----------
-MOTOR_D, MOTOR_L, MOTOR_MASS = 230.0, 300.0, 50.0  # conversion-class motor
-CTRL_DIMS, CTRL_MASS = (300.0, 200.0, 100.0), 10.0  # controller/inverter
+# --- Motor/controller: Motenergy ME1616 + Sevcon Gen4 Size 6 (motor-options.md)
+# ME1616: 11 x 11 in face, 7.0 in long, 53 lb (Electric MotorSport page).
+# Modelled as a 280 mm cylinder; Sevcon Gen4 Size 6 = 4.6 kg (Gen4 manual) on a
+# 330 x 280 mm finned heatsink (manual's long-term rating note); +2 kg heatsink est.
+MOTOR_D, MOTOR_L, MOTOR_MASS = 280.0, 178.0, 24.0
+CTRL_DIMS, CTRL_MASS = (330.0, 280.0, 90.0), 6.6
+
+# --- Placeholders (NOT sourced; replace once D6 is decided) ----------------
 DRIVER_MASS = 80.0  # D6: driver measurements not yet given
 
 LAYOUTS = ("rear_stack", "side_pods")
@@ -182,12 +187,12 @@ def battery() -> list[Part]:
 def drivetrain() -> list[Part]:
     bat_x1 = X_MH + 40 + (MOD_W if LAYOUT == "rear_stack" else 0)
     motor_x = bat_x1 + 30 + MOTOR_D / 2
-    motor = Part("motor (placeholder)", cyl_y(motor_x, 0, 300, MOTOR_D / 2, MOTOR_L), MOTOR_MASS, "#2c3e50")
+    motor = Part("motor ME1616", cyl_y(motor_x, 0, 300, MOTOR_D / 2, MOTOR_L), MOTOR_MASS, "#2c3e50")
     diff = Part("diff + sprocket", cyl_y(WHEELBASE, 0, WHEEL_R, 90, 160), 8.0, "#7f8c8d")
     cx, cy, cz = CTRL_DIMS
     bat_top = FLOOR_Z + 20 + N_MOD * (MOD_T + 6) if LAYOUT == "rear_stack" else 330
     ctrl = Part(
-        "controller (placeholder)",
+        "controller Sevcon Gen4 S6",
         box(X_MH + 60, X_MH + 60 + cx, -cy / 2, cy / 2, bat_top + 10, bat_top + 10 + cz),
         CTRL_MASS,
         "#8e44ad",

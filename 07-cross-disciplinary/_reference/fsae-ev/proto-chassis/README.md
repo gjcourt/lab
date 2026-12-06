@@ -26,8 +26,8 @@ nodes and suspension points are placeholders for spec Phase 2 (frame FEA, kinema
 
 | Layout                                                       | Car mass | With driver | Front/rear (with driver) | CG height |
 | ------------------------------------------------------------ | -------- | ----------- | ------------------------ | --------- |
-| **rear_stack**: 4 modules flat, stacked behind the main hoop | ~296 kg  | ~376 kg     | **37/63**                | ~314 mm   |
-| **side_pods**: 2 modules on edge each side of the driver     | ~297 kg  | ~377 kg     | **48/52**                | ~306 mm   |
+| **rear_stack**: 4 modules flat, stacked behind the main hoop | ~267 kg  | ~347 kg     | **39/61**                | ~313 mm   |
+| **side_pods**: 2 modules on edge each side of the driver     | ~267 kg  | ~347 kg     | **50/50**                | ~305 mm   |
 
 ![side_pods](out/proto-chassis-side_pods.png)
 
@@ -35,9 +35,9 @@ nodes and suspension points are placeholders for spec Phase 2 (frame FEA, kinema
 
 ## What it shows
 
-- **Side pods win on balance.** 48/52 is in the usual range for a rear-drive racer; 37/63 is very
+- **Side pods win on balance.** 50/50 is in the usual range for a rear-drive racer; 39/61 is very
   tail-heavy (oversteer-prone, light steering). It also lowers the CG slightly.
-- **Car mass lands at ~300 kg**, right at the R4 target, before the real motor is chosen.
+- **Car mass lands at ~267 kg** with the ME1616, under the R4 target (≤ 300 kg).
 - **Side pods cost cockpit width** (frame half-width ~390 mm at the hoops) and put HV beside the
   driver: they need their own fire-retardant containers, a firewall to the driver, and the side
   impact structure designed around them.
