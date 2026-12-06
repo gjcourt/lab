@@ -11,16 +11,16 @@ nodes and suspension points are placeholders for spec Phase 2 (frame FEA, kinema
 
 ## Inputs
 
-| Item             | Value                                              | Source                    |
-| ---------------- | -------------------------------------------------- | ------------------------- |
-| Wheelbase, track | 1700 mm; 1250 front / 1200 rear                    | Spec R3                   |
-| Wheels           | 13" with 20.5 × 7 tire (521 mm OD)                 | Assumed for D3            |
-| Battery          | 4 × Tesla Model S module, 665 × 302 × 79 mm, 25 kg | EV West listing           |
-| Motor            | 230 mm dia × 300 mm, 50 kg                         | **Placeholder** (D2 open) |
-| Controller       | 300 × 200 × 100 mm, 10 kg                          | **Placeholder**           |
-| Driver           | 80 kg seated envelope                              | **Placeholder** (D6 open) |
-| Frame            | 1.0" tube, ~36 kg incl. 25% for nodes and brackets | Estimate                  |
-| Misc             | BMS, wiring, seat, brakes: 20 kg                   | Estimate                  |
+| Item             | Value                                                | Source                    |
+| ---------------- | ---------------------------------------------------- | ------------------------- |
+| Wheelbase, track | 1700 mm; 1250 front / 1200 rear                      | Spec R3                   |
+| Wheels           | 13" with 20.5 × 7 tire (521 mm OD)                   | Assumed for D3            |
+| Battery          | 4 × Tesla Model S module, 665 × 302 × 79 mm, 25 kg   | EV West listing           |
+| Motor            | Motenergy ME1616: 280 mm × 178 mm, 24 kg             | Electric MotorSport page  |
+| Controller       | Sevcon Gen4 Size 6 on 330 × 280 mm heatsink, ~6.6 kg | Sevcon manual + estimate  |
+| Driver           | 80 kg seated envelope                                | **Placeholder** (D6 open) |
+| Frame            | 1.0" tube, ~36 kg incl. 25% for nodes and brackets   | Estimate                  |
+| Misc             | BMS, wiring, seat, brakes: 20 kg                     | Estimate                  |
 
 ## Two battery layouts
 
