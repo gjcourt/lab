@@ -22,6 +22,29 @@ listings.
 **Range the data supports:** about $500–7,000 for complete or near-complete combustion cars, mostly
 2005–2021 prices. **No EV data point exists.**
 
+## Donor search (2026-12-06)
+
+A second, wider search for a parts donor (uprights, hubs, diff, rack, brakes, dampers, 13" wheels)
+found **no confirmed live listing**. Live eBay, Craigslist, Facebook Marketplace, Reddit and
+GovDeals could not be searched by the tool, and fsae.com, Apexspeed and Grassroots Motorsports
+blocked fetching, so the absence is not evidence.
+
+- **Unconfirmed:** an Apexspeed listing for an FSAE car with spares at **$18,500** near Hanford, CA
+  (undated; page blocked) ([thread](https://apexspeed.com/forums/showthread.php?p=666100)).
+- **Old precedents:** university cars sold through surplus (MSU Surplus Store timed bids; University
+  of Missouri on GovDeals; Missouri S&T on eBay in 2005), and forum asks of ~$4k–15k for older cars.
+- **Best West Coast lead:** Cal Poly Racing retired its combustion car after the 2024 event and went
+  electric-only
+  ([Cal Poly](https://ceng.calpoly.edu/news/end-of-an-era-cal-poly-racings-combustion-car-delivers-stellar-performance-in-final-sae-event)).
+  No sale is known.
+- **Demand signal:** teams moving from 13" to 10" wheels look for 10" sets, which suggests 13" sets
+  turn up secondhand.
+- **How it's done:** email the team captain or faculty advisor; watch university surplus sites.
+  Forum reports say some schools scrap old cars rather than sell them.
+
+**Read:** a ready donor is uncommon; direct outreach to teams for retired parts is likelier than a
+listing.
+
 ## Gotchas (forum reports, not official)
 
 - Some schools' legal departments have cars destroyed rather than sold; old chassis often get

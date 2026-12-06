@@ -1,4 +1,4 @@
-"""Packaging prototype of the 07-011 rolling chassis (draft 0).
+"""Packaging prototype of the 07-011 rolling chassis (draft 1, chosen parts).
 
 This is a LAYOUT model, not an engineered frame: it checks that the driver,
 4 Tesla Model S modules, motor, controller and wheels fit inside the spec's
@@ -92,7 +92,7 @@ def mirror(pts):
 
 # --- Frame: node list (half-width y) and members ---------------------------
 # Stations along x: front bulkhead, front hoop, main hoop, rear bulkhead.
-X_BH, X_FH, X_MH, X_RB = -380.0, 420.0, 1060.0, 1900.0
+X_BH, X_FH, X_MH, X_RB = -450.0, 420.0, 1160.0, 1900.0
 NODES = {
     # front bulkhead
     "bh_lo": (X_BH, 160, FLOOR_Z),
@@ -104,7 +104,7 @@ NODES = {
     # main hoop
     "mh_lo": (X_MH, 380, FLOOR_Z),
     "mh_mid": (X_MH, 380, 330),
-    "mh_top": (X_MH, 260, 1140),
+    "mh_top": (X_MH, 260, 1210),
     # rear frame (around battery and motor)
     "rb_lo": (X_RB, 330, FLOOR_Z + 60),
     "rb_hi": (X_RB, 330, 480),
@@ -122,7 +122,6 @@ MEMBERS = [
     ("fh_lo", "mh_lo"),  # lower side rail
     ("fh_mid", "mh_mid"),  # side impact upper
     ("fh_lo", "mh_mid"),  # side impact diagonal
-    ("fh_top", "mh_top"),  # top rail (placeholder; real cars use hoop braces)
     ("mh_lo", "mh_mid"),
     ("mh_mid", "mh_top"),
     ("mh_top", "rb_hi"),  # main hoop brace
@@ -194,50 +193,125 @@ def battery() -> list[Part]:
     return parts
 
 
+# --- Chosen parts (draft 1, 2026-12-06) -------------------------------------
+# Final drive (drivetrain-options.md): #520 chain, 12T:72T (6.0:1); Taylor MK4
+# diff raised DIFF_RAISE above the hub line. Pitch dia = p / sin(180/N).
+CHAIN_P = 15.875
+SPROCKET_F = CHAIN_P / math.sin(math.pi / 12)  # ~61 mm
+SPROCKET_R = CHAIN_P / math.sin(math.pi / 72)  # ~364 mm
+DIFF_RAISE = 40.0
+DIFF_Z = WHEEL_R + DIFF_RAISE
+CHAIN_Y = 95.0  # chain plane, left of centre
+CHAIN_C = 360.0  # motor-to-diff centre distance (est.); motor clears the firewall
+# Brakes (chassis-parts-options.md): Wilwood GP200 on a ~230 mm rotor (est. to clear a 13" rim)
+ROTOR_D = 230.0
+RIM_R = 168.0  # 13" bead seat radius
+# Dampers: Ohlins TTX25 FSAE, 200 mm eye to eye, ~50 mm body
+DAMPER_L, DAMPER_D = 200.0, 50.0
+
+
+def frame_y(x: float, lo: bool = True) -> float:
+    """Frame half-width at station x on the lower (or mid) rail, interpolated between nodes."""
+    n = nodes()
+    pts = [("bh_lo" if lo else "bh_hi"), ("fh_lo" if lo else "fh_mid"), ("mh_lo" if lo else "mh_mid"),
+           ("ra_lo" if lo else "ra_hi"), ("rb_lo" if lo else "rb_hi")]
+    xs = [(n[k][0], n[k][1]) for k in pts]
+    for (x0, y0), (x1, y1) in zip(xs, xs[1:]):
+        if x0 <= x <= x1:
+            return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+    return xs[0][1] if x < xs[0][0] else xs[-1][1]
+
+
+def motor_x() -> float:
+    return WHEELBASE - CHAIN_C
+
+
 def drivetrain() -> list[Part]:
-    bat_x1 = X_MH + 40 + (MOD_W if LAYOUT == "rear_stack" else 0)
-    motor_x = bat_x1 + 30 + MOTOR_D / 2
-    motor = Part("motor ME1616", cyl_y(motor_x, 0, 300, MOTOR_D / 2, MOTOR_L), MOTOR_MASS, "#2c3e50")
-    diff = Part("diff + sprocket", cyl_y(WHEELBASE, 0, WHEEL_R, 90, 160), 8.0, "#7f8c8d")
+    mx = motor_x()
+    # ME1616: shaft on y, body to the right of the chain plane
+    motor = Part("motor ME1616", cyl_y(mx, CHAIN_Y - 25 - MOTOR_L / 2, DIFF_Z, MOTOR_D / 2, MOTOR_L), MOTOR_MASS, "#2c3e50")
+    diff_body = cyl_y(WHEELBASE, 0, DIFF_Z, 65, 150)
+    sprocket_r = cyl_y(WHEELBASE, CHAIN_Y, DIFF_Z, SPROCKET_R / 2, 6)
+    sprocket_f = cyl_y(mx, CHAIN_Y, DIFF_Z, SPROCKET_F / 2, 6)
+    diff = Part("diff Taylor MK4 + 72T sprocket", cq.Compound.makeCompound([diff_body, sprocket_r]), 6.0, "#7f8c8d")
+    # chain: two straight runs tangent to both sprockets (same height centres)
+    rf, rr = SPROCKET_F / 2, SPROCKET_R / 2
+    a = math.asin((rr - rf) / CHAIN_C)
+    runs = []
+    for s in (1, -1):
+        p = (mx - rf * math.sin(a), CHAIN_Y, DIFF_Z + s * rf * math.cos(a))
+        q = (WHEELBASE - rr * math.sin(a), CHAIN_Y, DIFF_Z + s * rr * math.cos(a))
+        runs.append(tube(p, q, 9))
+    chain = Part("#520 chain + 12T sprocket", cq.Compound.makeCompound(runs + [sprocket_f]), 1.5, "#555555")
+    # halfshafts with tripod housings, diff to hub (hubs sit on the wheel centre line)
+    hub_y = TRACK_R / 2 - 110
+    shafts = []
+    for s in (1, -1):
+        shafts.append(tube((WHEELBASE, s * 75, DIFF_Z), (WHEELBASE, s * hub_y, WHEEL_R), 28))
+        shafts.append(cyl_y(WHEELBASE, s * 95, DIFF_Z, 45, 50))
+    axles = Part("halfshafts + tripods", cq.Compound.makeCompound(shafts), 7.0, "#95a5a6")
     cx, cy, cz = CTRL_DIMS
-    bat_top = FLOOR_Z + 20 + N_MOD * (MOD_T + 6) if LAYOUT == "rear_stack" else 330
+    ctrl_z = DIFF_Z + MOTOR_D / 2 + 25
     ctrl = Part(
         "controller Sevcon Gen4 S6",
-        box(X_MH + 60, X_MH + 60 + cx, -cy / 2, cy / 2, bat_top + 10, bat_top + 10 + cz),
+        box(max(mx - cx / 2, X_MH + 40), max(mx - cx / 2, X_MH + 40) + cx, -cy / 2, cy / 2, ctrl_z, ctrl_z + cz),
         CTRL_MASS,
         "#8e44ad",
     )
-    shafts = Part(
-        "halfshafts",
-        cq.Compound.makeCompound(
-            [tube((WHEELBASE, s * 80, WHEEL_R), (WHEELBASE, s * (TRACK_R / 2 - 60), WHEEL_R), 30) for s in (1, -1)]
-        ),
-        6.0,
-        "#7f8c8d",
-    )
-    return [motor, diff, ctrl, shafts]
+    return [motor, diff, chain, axles, ctrl]
 
 
 def corners() -> list[Part]:
     parts = []
     for x, track, tag in ((0.0, TRACK_F, "front"), (WHEELBASE, TRACK_R, "rear")):
+        y_lo, y_hi = frame_y(x, True), frame_y(x, False)
         for s in (1, -1):
+            side = "L" if s > 0 else "R"
             yc = s * track / 2
-            parts.append(Part(f"{tag} wheel", cyl_y(x, yc, WHEEL_R, WHEEL_R, TIRE_W), 9.0, "#1b1b1b"))
-            # upright + hub + brake (placeholder mass)
-            parts.append(Part(f"{tag} upright", box(x - 40, x + 40, yc - s * 120 - 20, yc - s * 120 + 20, 120, 400), 4.0, "#95a5a6"))
-            # wishbones: from frame pickups to upright
-            y_in = s * NODES["bh_lo"][1] if tag == "front" else s * NODES["ra_lo"][1]
+            tire = cyl_y(x, yc, WHEEL_R, WHEEL_R, TIRE_W).cut(cyl_y(x, yc, WHEEL_R, RIM_R, TIRE_W + 2))
+            rim = cyl_y(x, yc, WHEEL_R, RIM_R, TIRE_W - 10).cut(cyl_y(x, yc, WHEEL_R, RIM_R - 6, TIRE_W))
+            face = cyl_y(x, yc + s * 50, WHEEL_R, RIM_R - 6, 6)
+            parts.append(Part(f"{tag} tire {side}", tire, 5.5,  # 20.5x7-13 slick ~12 lb (est.)
+                               "#1b1b1b"))
+            parts.append(Part(f"{tag} wheel {side}", cq.Compound.makeCompound([rim, face]), 3.6,  # 13x7 aluminium ~8 lb (est.)
+                               "#b0b6ba"))
+            # upright (outsourced/Pegasus), hub, rotor, caliper
+            uy = yc - s * 70
+            upright = box(x - 35, x + 35, uy - 18, uy + 18, WHEEL_R - 125, WHEEL_R + 125)
+            hub = cyl_y(x, yc - s * 30, WHEEL_R, 45, 60)
+            rotor = cyl_y(x, yc - s * 15, WHEEL_R, ROTOR_D / 2, 7)
+            caliper = box(x + 60, x + 110, yc - s * 15 - 30, yc - s * 15 + 30, WHEEL_R + 50, WHEEL_R + 105)
+            parts.append(Part(f"{tag} upright+hub {side}", cq.Compound.makeCompound([upright, hub]), 3.5, "#95a5a6"))
+            parts.append(Part(f"{tag} brake {side}", cq.Compound.makeCompound([rotor, caliper]), 1.7, "#d35400"))
+            # wishbones: A-arms from frame rails to ball joints in the upright
+            lo_bj = (x, uy, WHEEL_R - 115)
+            up_bj = (x, uy, WHEEL_R + 115)
             arms = []
-            for z_in, z_out in ((FLOOR_Z + 40, 150), (330, 370)):
-                for dx in (-160, 160):
-                    arms.append(tube((x + dx, y_in, z_in), (x, yc - s * 120, z_out), 19))
-            parts.append(Part(f"{tag} wishbones", cq.Compound.makeCompound(arms), 3.0, "#bdc3c7"))
+            for dx in (-180, 180):
+                arms.append(tube((x + dx, s * y_lo, FLOOR_Z + 40), lo_bj, 19))
+                arms.append(tube((x + dx, s * y_hi, 330), up_bj, 19))
+            # pushrod to a rocker on the upper rail; damper lies along x on the frame
+            rocker = (x + 40, s * (y_hi - 10), 420)
+            push = tube((x, uy - s * 40, WHEEL_R - 105), rocker, 16)
+            parts.append(Part(f"{tag} wishbones+pushrod {side}", cq.Compound.makeCompound(arms + [push]), 3.0, "#bdc3c7"))
+            dx0 = rocker[0] + (30 if tag == "front" else -30)
+            dx1 = dx0 + (DAMPER_L if tag == "front" else -DAMPER_L)
+            damper = tube((dx0, rocker[1], rocker[2] + 10), (dx1, rocker[1], rocker[2] + 10), DAMPER_D)
+            rk = box(rocker[0] - 30, rocker[0] + 30, rocker[1] - 6, rocker[1] + 6, rocker[2] - 30, rocker[2] + 30)
+            parts.append(Part(f"{tag} damper+rocker {side}", cq.Compound.makeCompound([damper, rk]), 0.9, "#f1c40f"))
+    # steering: Kaz rack ahead of the front axle, under the legs; tie rods to the uprights
+    rack_x, rack_z = -70.0, 170.0
+    rack = tube((rack_x, -200, rack_z), (rack_x, 200, rack_z), 40)
+    tie = [tube((rack_x, s * 200, rack_z), (rack_x, s * (TRACK_F / 2 - 90), WHEEL_R - 60), 16) for s in (1, -1)]
+    parts.append(Part("steering rack (Kaz) + tie rods", cq.Compound.makeCompound([rack] + tie), 3.0, "#16a085"))
     return parts
 
 
 TORSO_DIR = cq.Vector(0.25, 0, 1).normalized()  # ~14 deg recline
-HIP = (X_MH - 180, 0, FLOOR_Z + 120)
+HIP = (X_MH - 330, 0, FLOOR_Z + 120)
+CHEST_D = 260.0  # torso depth front-to-back (est.)
+LEG_DIR = cq.Vector(-1, 0, 0.18).normalized()
+WHEEL_C = cq.Vector(X_FH + 140, 0, 560)
 
 
 def set_driver(key: str) -> None:
@@ -257,19 +331,56 @@ def head_center() -> cq.Vector:
     return cq.Vector(*HIP) + TORSO_DIR * (seated_height() - 2 * HELMET_R + 40)
 
 
+def feet_x() -> float:
+    return HIP[0] + LEG_DIR.x * leg_len()
+
+
 def driver_and_controls() -> list[Part]:
-    # Seated envelope from STATURE (D6): hips at the main-hoop side, legs toward the bulkhead.
-    torso = cq.Solid.makeCylinder(HIP_HALF - 15, seated_height() - 2 * HELMET_R, cq.Vector(*HIP), TORSO_DIR)
+    # Seated envelope from STATURE (D6), two legs so the steering column passes between them.
+    th = seated_height() - 2 * HELMET_R
+    torso = cq.Solid.makeBox(CHEST_D, 2 * (HIP_HALF - 15), th, cq.Vector(HIP[0] - CHEST_D / 2, -(HIP_HALF - 15), HIP[2]))
+    torso = torso.rotate(cq.Vector(*HIP), cq.Vector(HIP[0], 1, HIP[2]), math.degrees(math.atan2(TORSO_DIR.x, TORSO_DIR.z)))
     head = cq.Solid.makeSphere(HELMET_R, head_center(), angleDegrees1=-90, angleDegrees2=90)
-    legs = cq.Solid.makeCylinder(110, leg_len(), cq.Vector(*HIP), cq.Vector(-1, 0, 0.18).normalized())
-    driver = Part("driver envelope (derived)", cq.Compound.makeCompound([torso, head, legs]), DRIVER_MASS, "#2980b9")
-    wheel = Part(
-        "steering wheel",
-        cq.Solid.makeCylinder(130, 25, cq.Vector(X_FH + 140, 0, 520), cq.Vector(1, 0, 0.3).normalized()),
-        2.0,
-        "#34495e",
-    )
-    return [driver, wheel]
+    legs = [cq.Solid.makeCylinder(75, leg_len(), cq.Vector(HIP[0], s * 105, HIP[2]), LEG_DIR) for s in (1, -1)]
+    driver = Part("driver envelope (derived)", cq.Compound.makeCompound([torso, head] + legs), DRIVER_MASS, "#2980b9")
+    wheel = cq.Solid.makeCylinder(130, 25, WHEEL_C, cq.Vector(1, 0, 0.3).normalized())
+    column = tube(tuple(WHEEL_C), (-70, 0, 190), 20)
+    qr = cyl_x(WHEEL_C.x - 30, 0, WHEEL_C.z - 10, 30, 40)
+    steer = Part("steering wheel + QR + column", cq.Compound.makeCompound([wheel, column, qr]), 3.5, "#34495e")
+    # pedal box on a plate that bolts to the floor rails at several stations (~100 mm travel)
+    fx = feet_x()
+    plate = box(fx - 210, fx + 20, -150, 150, FLOOR_Z + 12, FLOOR_Z + 22)
+    pedals = [box(fx - 40, fx - 15, y - 30, y + 30, FLOOR_Z + 22, FLOOR_Z + 300) for y in (-60, 70)]
+    mcs = [cyl_x(fx - 120, y, FLOOR_Z + 120, 18, 120) for y in (-90, -30)]
+    pedal = Part("pedal box (GP200 MCs, balance bar)", cq.Compound.makeCompound([plate] + pedals + mcs), 5.0, "#e74c3c")
+    # seat: base and reclined back panel
+    base = box(HIP[0] - 150, HIP[0] + 120, -(HIP_HALF - 10), HIP_HALF - 10, FLOOR_Z + 15, FLOOR_Z + 60)
+    bx = HIP[0] + CHEST_D / 2 + 5
+    back = cq.Solid.makeBox(25, 2 * (HIP_HALF - 10), 600, cq.Vector(bx, -(HIP_HALF - 10), FLOOR_Z + 60))
+    back = back.rotate(cq.Vector(bx, 0, FLOOR_Z + 60), cq.Vector(bx, 1, FLOOR_Z + 60), 14)
+    seat = Part("seat + harness", cq.Compound.makeCompound([base, back]), 6.0, "#7f8c8d")
+    return [driver, steer, pedal, seat]
+
+
+def systems() -> list[Part]:
+    """HV and support systems (hv-systems-options.md). Positions are packaging guesses."""
+    mx = motor_x()
+    parts = []
+    # firewalls: behind the driver at the main hoop, and between the driver and each side pod
+    walls = [box(X_MH + 15, X_MH + 18, -frame_y(X_MH), frame_y(X_MH), FLOOR_Z, 760)]
+    if LAYOUT == "side_pods":
+        for s in (1, -1):
+            y = s * (FRAME_HIP_HALF - 5)
+            walls.append(box(X_MH - 20 - MOD_L, X_MH - 20, min(y, y + s * 3), max(y, y + s * 3), FLOOR_Z, FLOOR_Z + 15 + MOD_W + 20))
+    parts.append(Part("firewalls", cq.Compound.makeCompound(walls), 4.0, "#ecf0f1"))
+    # HV box: contactors (EV200 x2), main fuse, IMD, BMS -- right side behind the hoop
+    parts.append(Part("HV box (EV200s, fuse, IMD, Orion)", box(X_MH + 40, X_MH + 260, -340, -200, FLOOR_Z + 20, FLOOR_Z + 200), 6.0, "#c0392b"))
+    # cooling: radiator in the left pod flow behind the hoop, pump below
+    parts.append(Part("radiator + fan", box(X_MH + 60, X_MH + 340, 300, 340, FLOOR_Z + 80, FLOOR_Z + 330), 4.0, "#3498db"))
+    parts.append(Part("coolant pump EBP40", cyl_x(X_MH + 200, 240, FLOOR_Z + 50, 35, 120), 1.2, "#3498db"))
+    # LV: DC-DC and 12 V LiFePO4, low on the right behind the motor
+    parts.append(Part("DC-DC + 12 V battery", box(mx + 170, mx + 330, -330, -190, FLOOR_Z + 20, FLOOR_Z + 130), 3.5, "#27ae60"))
+    return parts
 
 
 def mass_props(parts: list[Part]) -> dict:
@@ -283,9 +394,9 @@ def mass_props(parts: list[Part]) -> dict:
 def build() -> list[Part]:
     fr, fr_mass = frame()
     parts = [Part("frame (placeholder tubes)", fr, fr_mass, "#e67e22")]
-    parts += battery() + drivetrain() + corners() + driver_and_controls()
-    # Not modelled but counted: BMS, HV/LV wiring, brakes lines, seat, body
-    parts.append(Part("misc (BMS, wiring, seat, brakes)", cq.Solid.makeSphere(1, cq.Vector(X_MH, 0, 250)), 20.0, "#ffffff"))
+    parts += battery() + drivetrain() + corners() + driver_and_controls() + systems()
+    # Not modelled but counted: HV/LV wiring, brake lines, coolant, body panels, fasteners
+    parts.append(Part("misc (wiring, lines, coolant, body)", cq.Solid.makeSphere(1, cq.Vector(X_MH, 0, 250)), 14.0, "#ffffff"))
     return parts
 
 
@@ -296,26 +407,36 @@ def render(parts: list[Part], path: Path) -> None:
     import matplotlib.pyplot as plt
     from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
-    views = [("Iso", 22, -125), ("Side", 0, -90), ("Top", 90, -90)]
-    fig = plt.figure(figsize=(18, 6.5))
+    views = [("Iso (rear left)", 22, -125), ("Iso (front right)", 18, 40), ("Side", 0, -90), ("Top", 90, -90)]
+    fig = plt.figure(figsize=(16, 13))
     for i, (title, elev, azim) in enumerate(views):
-        ax = fig.add_subplot(1, 3, i + 1, projection="3d")
+        ax = fig.add_subplot(2, 2, i + 1, projection="3d")
         for p in parts:
             if p.name.startswith("misc"):
                 continue
-            verts, tris = p.solid.tessellate(2.0, 0.5)
+            verts, tris = p.solid.tessellate(1.5, 0.4)
             pts = [(v.x, v.y, v.z) for v in verts]
             ax.add_collection3d(
-                Poly3DCollection([[pts[a], pts[b], pts[c]] for a, b, c in tris], facecolor=p.color, edgecolor="none", alpha=0.9)
+                Poly3DCollection([[pts[a], pts[b], pts[c]] for a, b, c in tris], facecolor=p.color, edgecolor="none", alpha=0.92)
             )
-        ax.set_xlim(-450, 2000)
-        ax.set_ylim(-1225, 1225)
-        ax.set_zlim(0, 1225)
-        ax.set_box_aspect((2450, 2450, 1225))
+        ax.set_xlim(-600, 2000)
+        ax.set_ylim(-1300, 1300)
+        ax.set_zlim(0, 1300)
+        ax.set_box_aspect((2600, 2600, 1300), zoom=1.45)
         ax.view_init(elev=elev, azim=azim)
         ax.set_title(title)
         ax.set_axis_off()
-    fig.tight_layout()
+    from matplotlib.patches import Patch
+
+    seen = {}
+    for p in parts:
+        if not p.name.startswith("misc"):
+            label = p.name.split(" L")[0].split(" R")[0].replace("front ", "").replace("rear ", "")
+            label = "battery modules" if label.startswith("module") else label
+            seen.setdefault(p.color, label)
+    fig.legend(handles=[Patch(color=c, label=l) for c, l in seen.items()], loc="lower center", ncol=5, fontsize=9, frameon=False)
+    fig.suptitle(f"07-011 proto chassis, draft 1 ({LAYOUT}); 6'2\" driver envelope shown", fontsize=13)
+    fig.tight_layout(rect=(0, 0.06, 1, 0.97))
     fig.savefig(path, dpi=110)
 
 
@@ -354,7 +475,7 @@ def fit_check(n: dict) -> None:
         set_driver(key)
         hc = head_center()
         line_z = z1 + (z2 - z1) * (hc.x - x1) / (x2 - x1)
-        feet[key] = HIP[0] - leg_len() * 0.984
+        feet[key] = feet_x()
         print(
             f"  {key:22s} helmet clearance {line_z - hc.z - HELMET_R:4.0f} mm to hoop line,"
             f" {z2 - hc.z - HELMET_R:4.0f} mm below main hoop top;"
