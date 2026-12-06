@@ -62,7 +62,7 @@ figures use the largest driver (6'2", 100 kg).
 
 | Aero package                                            | Car mass | With driver | Front/rear (with driver) | CG height |
 | ------------------------------------------------------- | -------- | ----------- | ------------------------ | --------- |
-| **floor**: nose, side-pod fairings, undertray, diffuser | ~342 kg  | ~442 kg     | **51/49**                | ~319 mm   |
+| **floor**: nose, side-pod fairings, undertray, diffuser | ~342 kg  | ~442 kg     | **51/49**                | ~318 mm   |
 | **full**: floor + optional front and rear wings         | ~354 kg  | ~454 kg     | **51/49**                | ~325 mm   |
 
 Every aero device sits inside the FS 2026 T 8 envelope (checked from the model's bounding boxes):
@@ -168,12 +168,12 @@ sprung mass (inertia relief; a 3-2-1 support takes only a residual of < 1 kN·m)
 
 | Case                                                            | Worst joint |
 | --------------------------------------------------------------- | ----------- |
-| Harness: 13 kN forward per shoulder mount, 0–20° down (T 4.5.3) | 177 MPa     |
-| Torsion: 1000 Nm, rear pickups fixed                            | ~3,850 Nm/° |
+| Harness: 13 kN forward per shoulder mount, 0–20° down (T 4.5.3) | 176 MPa     |
+| Torsion: 1000 Nm, rear pickups fixed                            | ~3,870 Nm/° |
 | 3 g bump                                                        | 173 MPa     |
-| 1.5 g cornering                                                 | 112 MPa     |
+| 1.5 g cornering                                                 | 110 MPa     |
 | 1.5 g braking                                                   | 112 MPa     |
-| 1.2 g braking + 1.2 g cornering                                 | 156 MPa     |
+| 1.2 g braking + 1.2 g cornering                                 | 155 MPa     |
 | 0.8 g drive                                                     | 134 MPa     |
 
 All under the 180 MPa welded yield.
@@ -200,7 +200,7 @@ All under the 180 MPa welded yield.
   side-pod modules and the shoulder-harness bar go up 10 mm (`SEAT_RAISE`) so the seat and module
   trays clear the tubes; the side firewalls need a notch where the diagonals cross.
 
-**Mass:** 50.4 kg of tube, **~63 kg** with 25% for nodes, gussets and brackets (first pass ~60 kg on
+**Mass:** 50.0 kg of tube, **~63 kg** with 25% for nodes, gussets and brackets (first pass ~60 kg on
 placeholder loads). Sizing adds only ~1 kg over the rule minimums; the rest is tube length (~51 m).
 
 **Limits:** linear, rigid welded joints, no buckling check, pickup-bracket offsets and the rocker
@@ -222,20 +222,23 @@ instead (`COOLING = "scoop"` in chassis.py; `"pod"` restores the old layout).
   duct clears the frame by 31 mm and the helmet by 57 mm; the radiator sits 14 mm off the frame
   (mounting) and 68 mm above the motor.
 - **Mass and CG:** +1.2 kg (composite scoop and duct); the 4 kg radiator moves up ~380 mm. The car
-  goes to 342 kg / 442 kg with driver, CG 319 mm with driver (from 314).
+  goes to 342 kg / 442 kg with driver, CG ~318 mm with driver (from 314).
 - **Airflow (est.):** ~2 kW to reject (hv-systems-options.md) needs ~86 L/s of air at a 20 K rise.
   At 50 km/h the mouth delivers ~74–124 L/s for an inlet velocity ratio of 0.3–0.5, so ram air is
   about enough at autocross speed in clean air; the mouth sits partly in the helmet's wake, so the
   radiator **keeps its fan**, which also covers the grid queue. Ram pressure at 50 km/h is ~116 Pa.
 
-## Hoops: at the rule minimum
+## Hoops
 
-The tubes over the driver's head are already the lightest legal hoop tube. FS 2026 Table 4 sets hoop
-tubing by **area (≥ 173 mm²) and second moment (≥ 11,320 mm⁴)** with a 2.0 mm minimum wall, and
-steel mass per metre is set by area, so no legal hoop tube is lighter than 25.4 × 2.41 mm (174 mm²,
-1.37 kg/m). A larger, thinner tube (28.6 × 2.11, 176 mm²) is legal and ~33% stiffer but weighs the
-same. The hoop top carries only ~36–39 MPa; it's sized by the rule, not the loads. The heavier hoop
-sections (31.75 and 28.6 mm) are the legs below the shoulder-harness bar, sized by the harness case.
+**Main hoop top narrowed** from 520 to 300 mm across (George, 2026-12-06). The legs now lean in
+above the shoulder-harness bar; at helmet height they sit 96 mm outside the 6'2" helmet (was 166).
+Every case still passes; tube mass 50.0 kg (−0.35), torsion 3,874 Nm/° (+1%). The front hoop stays
+440 mm across: narrowing it to 300 mm put its braces from the bulkhead into the driver's legs.
+
+**Tube size is already the lightest legal.** FS 2026 Table 4 sets hoop tubing by area (≥ 173 mm²)
+and second moment (≥ 11,320 mm⁴) with a 2.0 mm minimum wall; steel mass per metre follows area, so
+nothing legal is lighter than 25.4 × 2.41 mm (1.37 kg/m). The hoop top sees only ~36–39 MPa: the
+rule sizes it, not the loads.
 
 ## Onshape
 

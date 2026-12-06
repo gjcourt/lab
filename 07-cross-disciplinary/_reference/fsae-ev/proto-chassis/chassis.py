@@ -57,7 +57,7 @@ HELMET_R = 150.0
 LAYOUTS = ("rear_stack", "side_pods")
 LAYOUT = "rear_stack"  # set by main()
 TUBE_D = 25.4  # 1.0 in OD; walls per FS T 3.2 by member role (frame_fea.py)
-FRAME_MASS_KG = 63.0  # frame_fea.py sized result (50.4 kg tube, after lighten.py) incl. 25% for nodes and brackets
+FRAME_MASS_KG = 62.5  # frame_fea.py sized result (50.0 kg tube, after lighten.py) incl. 25% for nodes and brackets
 FLOOR_Z = 60.0  # frame bottom rail height (ground clearance placeholder)
 SEAT_RAISE = 10.0  # seat and side-pod modules lifted to clear the floor diagonals (DIAG) with a tray under them
 
@@ -112,11 +112,11 @@ NODES = {
     # front hoop
     "fh_lo": (X_FH, 300, FLOOR_Z),
     "fh_mid": (X_FH, 300, 330),
-    "fh_top": (X_FH, 220, 700),  # at or above the steering-wheel top
+    "fh_top": (X_FH, 220, 700),  # at or above the steering-wheel top; narrower puts the hoop braces into the legs
     # main hoop
     "mh_lo": (X_MH, 380, FLOOR_Z),
     "mh_mid": (X_MH, 380, 330),
-    "mh_top": (X_MH, 260, MH_TOP_Z),
+    "mh_top": (X_MH, 150, MH_TOP_Z),  # narrowed 260 -> 150 (George, 2026-12-06): -0.35 kg, +1% torsion, legs 96 mm off the helmet
     # rear frame (around battery and motor)
     "rb_lo": (X_RB, 330, 135.0),
     "rb_hi": (X_RB, 330, 480),
