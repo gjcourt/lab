@@ -37,17 +37,18 @@ multi-motor, driverless, and competing in an FSAE event (that needs a university
 
 ## 2. Top-level requirements
 
-| ID  | Requirement                                                                                             | Target / note                                                         |
-| --- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| R1  | Fits one driver of George's size, with helmet clearance to the roll-hoop line per FSAE rules            | Driver measurements needed (Open decision D6)                         |
-| R2  | 30 min of continuous track driving at pace on one charge; 60 min is a stretch goal (see §7.1)           | Sets pack energy; _(estimate)_ ~10 kWh for 30 min, ~19 kWh for 60 min |
-| R3  | Wheelbase longer than a typical FSAE car (George, 2026-12-05), for stability and room for a bigger pack | _(target)_ ~1650–1750 mm (FSAE min 1525 mm); track ~1200–1250 mm      |
-| R4  | Vehicle mass without driver                                                                             | _(target)_ ≤ 280 kg at 30 min of energy; depends on D9                |
-| R5  | Four-wheel hydraulic brakes, two independent circuits, able to lock all four wheels                     | FSAE brake test                                                       |
-| R6  | Every HV safety function in §8 implemented and tested before first power-up                             | Hard gate                                                             |
-| R7  | Logs all vehicle signals to onboard storage and streams a live subset                                   | George's strength; see §9                                             |
-| R8  | Transportable on a small trailer; two people can push it                                                |                                                                       |
-| R9  | Maintainable at home: no exotic tooling for routine work                                                |                                                                       |
+| ID  | Requirement                                                                                                            | Target / note                                                                              |
+| --- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| R1  | Fits one driver of George's size, with helmet clearance to the roll-hoop line per FSAE rules                           | Driver measurements needed (Open decision D6)                                              |
+| R2  | **30 min** of continuous driving at pace on one charge is the floor; 60 min is nice to have (George, 2026-12-05; §7.1) | _(estimate)_ ≥ ~10 kWh; ~19 kWh for 60 min                                                 |
+| R3  | Wheelbase longer than a typical FSAE car (George, 2026-12-05), for stability and room for a bigger pack                | _(target)_ ~1650–1750 mm (FSAE min 1525 mm); track ~1200–1250 mm                           |
+| R4  | Vehicle mass without driver                                                                                            | _(target)_ ≤ 300 kg with the 30-min pack; economy parts make this heavier than FSAE (§3.1) |
+| R5  | Four-wheel hydraulic brakes, two independent circuits, able to lock all four wheels                                    | FSAE brake test                                                                            |
+| R6  | Every HV safety function in §8 implemented and tested before first power-up                                            | Hard gate                                                                                  |
+| R7  | Logs all vehicle signals to onboard storage and streams a live subset                                                  | George's strength; see §9                                                                  |
+| R8  | Transportable on a small trailer; two people can push it                                                               |                                                                                            |
+| R10 | Total build budget **$10,000** (George, 2026-12-05)                                                                    | §12                                                                                        |
+| R9  | Maintainable at home: no exotic tooling for routine work                                                               |                                                                                            |
 
 ## 3. Vehicle architecture
 
@@ -224,9 +225,34 @@ III or better); fire extinguisher suited to lithium batteries; a trailer.
 
 ## 12. Budget
 
-Not costed yet. George has raised the budget above a typical FSAE build (2026-12-05); the figure is
-D10. To be built bottom-up in Phase 0 from real quotes. Expect the accumulator cells and the
-motor/inverter pair to be the largest lines. The used-car survey sets the comparison point.
+**$10,000 total** (George, 2026-12-05). Every figure below is a rough first-pass estimate to be
+replaced with real quotes in Phase 0. It exists to show whether the budget closes, not to price
+parts.
+
+| Line                                                       | New / mainstream parts _(est.)_ | Salvage-EV route _(est.)_ |
+| ---------------------------------------------------------- | ------------------------------- | ------------------------- |
+| Motor + controller                                         | $3,000–5,000                    | $500–2,000                |
+| Battery (≥ 10 kWh) + BMS                                   | $2,500–4,500                    | $1,500–3,000              |
+| HV safety (IMD, contactors, fuses, precharge) + charger    | $1,000–1,500                    | $1,000–1,500              |
+| Frame tube + fabrication consumables                       | $500–1,000                      | $500–1,000                |
+| Suspension (rod ends, coilovers, uprights/hubs) + steering | $1,500–2,500                    | $1,000–2,000              |
+| Brakes                                                     | $600–1,000                      | $400–800                  |
+| Wheels + tires                                             | $800–1,500                      | $800–1,500                |
+| Diff, chain, sprockets, halfshafts                         | $500–1,500                      | $500–1,500                |
+| Seat, harness, safety gear, LV electronics and logging     | $800–1,200                      | $800–1,200                |
+| **Total (excluding tools)**                                | **~$11,000–19,000**             | **~$7,000–14,500**        |
+
+- **New mainstream parts don't fit $10k.** The motor/controller and battery alone take most of it.
+- **The salvage-EV route can.** A crashed production EV's motor, inverter and battery modules are
+  cheap per kW and per kWh, sold by many salvage yards, and supported by an open-source community
+  (e.g. openinverter.org) that publishes control boards and firmware for them. That matches
+  principle 5. The costs: heavier parts, reverse-engineered control, and used cells whose health
+  must be tested module by module.
+- **Tools are not in the total.** A TIG welder and tube notcher alone could take $1,500–3,000 of the
+  budget if George doesn't own them (D7).
+- **60 min is not affordable at this budget with low mass.** The cells may be cheap on the salvage
+  route, but ~19 kWh of salvage modules is a very heavy pack (§7.1). Design for 30 min; keep space
+  for more modules if testing shows the car carries the weight well.
 
 ## 13. Risks
 
@@ -253,8 +279,8 @@ George decides these; the spec does not assume an answer.
 - **D7. Workspace and tools:** where is it built, and which tools already exist?
 - **D8. Buy vs build:** decided after the price survey. A used car could also be a reference to
   study, or a donor for parts.
-- **D9. Run time:** 30 min (recommended) or 60 min, which roughly doubles the pack (§7.1).
-- **D10. Budget:** the target figure.
+- **D9. Run time:** decided: 30 min floor, 60 min nice to have (R2).
+- **D10. Budget:** decided: $10,000 (R10). Open: new parts vs salvage-EV route (§12).
 
 ## References to gather (Phase 0)
 
