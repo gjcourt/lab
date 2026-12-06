@@ -12,7 +12,8 @@ $PY suspension.py        # hard points, kinematics, link loads -> out/suspension
 $PY frame_fea.py         # frame stress analysis and tube sizing
 $PY lighten.py           # greedy removal of optional members (slow, ~7 min)
 $PY chassis.py           # writes out/*.step, *.png (and *.stl, not committed)
-$PY onshape_export.py    # out/onshape/: FeatureScript centrelines, cut list, nodes, frame STEP
+$PY onshape_export.py    # out/onshape/: FeatureScript frame feature, cut list, nodes, frame STEP
+$PY onshape_push.py      # creates the Onshape document (7 API calls; see Onshape below)
 ```
 
 ![side_pods, floor aero](out/proto-chassis-side_pods-floor.png)
@@ -206,19 +207,24 @@ placeholder loads). Sizing adds only ~1 kg over the rule minimums; the rest is t
 pivot geometry simplified (the pushrod force goes into the tower node), drivetrain mounting loads
 not modelled, lumped masses. Not an SES.
 
-## Onshape kit (`out/onshape/`)
+## Onshape
 
-The Onshape API keys in `~/.config/onshape` were rejected (401), so nothing was created in Onshape.
-[onshape_export.py](onshape_export.py) writes what's needed to rebuild the frame there by hand:
+**Document:**
+[07-011 FSAE EV frame](https://cad.onshape.com/documents/d43d36bdb5fcf6640bcc3741/w/725c106a287ad1d324f4eb82/e/700c2dada11d1ceb0bb003ce)
+(public: the free plan makes every document public).
 
-1. Create a Part Studio and a Feature Studio; paste `frame_centrelines.fs` into the Feature Studio.
-2. Add the **07-011 frame centrelines** feature once per tube size (e.g. `25.40x1.65`), then a
-   **Frame** feature per size with a round-tube profile of that OD and wall, selecting that
-   feature's curves. Frame trims and caps the joints and produces the cut list.
-3. `frame.step` imports as a reference; `cut_list.csv` lists every tube with its centreline length.
+[onshape_export.py](onshape_export.py) writes `out/onshape/`: `frame_centrelines.fs`, a
+FeatureScript feature **07-011 frame tubes** that builds every tube as a hollow cylinder at its
+sized OD and wall (or only the centrelines, optionally one tube size), plus `nodes.csv`,
+`cut_list.csv` and `frame.step`. [onshape_push.py](onshape_push.py) creates the document from it.
 
-The FeatureScript is generated; change the Python model and re-export rather than editing it. The
-Onshape free plan makes documents public.
+**API budget:** the free plan allows 2,500 API requests a year, shared by every key on the account.
+The push makes 7 calls (create the document, list elements, create the Feature Studio, read its
+version header, write the feature, read its microversion, add the feature) and logs each one to
+`~/.config/onshape/usage.log`. After a model change, update the Feature Studio by hand (paste the
+new `frame_centrelines.fs`) rather than re-pushing, which would create a second document.
+
+The FeatureScript is generated; change the Python model and re-export rather than editing it.
 
 ## Not modelled yet
 
