@@ -465,6 +465,40 @@ def driver_and_controls() -> list[Part]:
     return [driver, steer, pedal, seat]
 
 
+# --- Cooling (hv-systems-options.md: ~2 kW to reject at a ~15 kW lapping average, est.) --------
+# "scoop": an inlet behind the head restraint feeds a duct down the centre of the harness truss to a
+# radiator laid over the motor (George asked for an F1-style roll-hoop scoop, 2026-12-06).
+# "pod": the draft-2 radiator in the left side-pod flow (the pods are now full of modules).
+COOLING = "scoop"
+SCOOP_W = 170.0  # mouth width; the harness truss planes are at y = +-102..150, so <= ~190
+SCOOP_Z = (975.0, 1080.0)  # mouth bottom/top: above the 6'2" helmet top (~974), under the main-hoop
+#                            top tube (bottom ~1087) and under 1.1 m (T 8.2.1 limit behind the head
+#                            restraint, if tech treats a cooling scoop as an aero device)
+SCOOP_X = X_MH + 40.0  # mouth plane: clear of the helmet (back ~X_MH + 22) and the hoop tube
+RAD_L, RAD_T, RAD_TILT = 300.0, 40.0, 35.0  # radiator core length along the slope, thickness, tilt (deg)
+RAD_C = (X_MH + 210.0, 0.0, 590.0)  # radiator centre: over the motor (top ~440), inside the truss
+
+
+def cooling_scoop() -> list[Part]:
+    """Roll-hoop scoop + duct (composite shell, solid here for packaging) and the relocated radiator."""
+    hw = SCOOP_W / 2
+    z0, z1 = SCOOP_Z
+    mouth = cq.Wire.makePolygon([cq.Vector(SCOOP_X, y, z) for y, z in ((-hw, z0), (hw, z0), (hw, z1), (-hw, z1))], close=True)
+    # radiator: a slab sloping down toward the rear, its top face fed by the duct
+    rad = box(RAD_C[0] - RAD_L / 2, RAD_C[0] + RAD_L / 2, -hw, hw, RAD_C[2] - RAD_T / 2, RAD_C[2] + RAD_T / 2)
+    rad = rad.rotate(cq.Vector(*RAD_C), cq.Vector(RAD_C[0], 1, RAD_C[2]), RAD_TILT)
+    a = math.radians(RAD_TILT)
+    top = [cq.Vector(RAD_C[0] + u * math.cos(a) + (RAD_T / 2 + 5) * math.sin(a), y, RAD_C[2] - u * math.sin(a) + (RAD_T / 2 + 5) * math.cos(a))
+           for u, y in ((-RAD_L / 2, -hw), (-RAD_L / 2, hw), (RAD_L / 2, hw), (RAD_L / 2, -hw))]
+    # match the mouth's corner order: bottom-left, bottom-right, top-right, top-left -> rear-low edge is "bottom"
+    face = cq.Wire.makePolygon([top[3], top[2], top[1], top[0]], close=True)
+    duct = cq.Solid.makeLoft([mouth, face], True)
+    return [
+        Part("cooling scoop + duct (composite)", duct, 1.2, "#95a5a6"),
+        Part("radiator + fan (scoop-fed)", rad, 4.0, "#3498db"),
+    ]
+
+
 def systems() -> list[Part]:
     """HV and support systems (hv-systems-options.md). Positions are packaging guesses."""
     mx = motor_x()
@@ -478,8 +512,11 @@ def systems() -> list[Part]:
     parts.append(Part("firewalls", cq.Compound.makeCompound(walls), 4.0, "#ecf0f1"))
     # HV box: contactors (EV200 x2), main fuse, IMD, BMS -- right side behind the hoop
     parts.append(Part("HV box (EV200s, fuse, IMD, Orion)", box(X_MH + 40, X_MH + 260, 165, 290, FLOOR_Z + 40, FLOOR_Z + 200), 6.0, "#c0392b"))
-    # cooling: radiator in the left pod flow behind the hoop, pump below
-    parts.append(Part("radiator + fan", box(X_MH + 60, X_MH + 340, 300, 340, FLOOR_Z + 60, FLOOR_Z + 240), 4.0, "#3498db"))
+    if COOLING == "scoop":
+        parts += cooling_scoop()
+    else:
+        # cooling: radiator in the left pod flow behind the hoop, pump below
+        parts.append(Part("radiator + fan", box(X_MH + 60, X_MH + 340, 300, 340, FLOOR_Z + 60, FLOOR_Z + 240), 4.0, "#3498db"))
     parts.append(Part("coolant pump EBP40", cyl_x(X_MH + 140, -260, FLOOR_Z + 100, 35, 120), 1.2, "#3498db"))
     # LV: DC-DC and 12 V LiFePO4, low on the right behind the motor
     parts.append(Part("DC-DC + 12 V battery", box(BRACE_X + 40, BRACE_X + 160, 160, 215, FLOOR_Z + 60, FLOOR_Z + 200), 3.5, "#27ae60"))

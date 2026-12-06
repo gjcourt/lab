@@ -62,8 +62,8 @@ figures use the largest driver (6'2", 100 kg).
 
 | Aero package                                            | Car mass | With driver | Front/rear (with driver) | CG height |
 | ------------------------------------------------------- | -------- | ----------- | ------------------------ | --------- |
-| **floor**: nose, side-pod fairings, undertray, diffuser | ~341 kg  | ~441 kg     | **51/49**                | ~314 mm   |
-| **full**: floor + optional front and rear wings         | ~353 kg  | ~453 kg     | **51/49**                | ~317 mm   |
+| **floor**: nose, side-pod fairings, undertray, diffuser | ~342 kg  | ~442 kg     | **51/49**                | ~319 mm   |
+| **full**: floor + optional front and rear wings         | ~354 kg  | ~454 kg     | **51/49**                | ~325 mm   |
 
 Every aero device sits inside the FS 2026 T 8 envelope (checked from the model's bounding boxes):
 front wing 610 mm ahead of the front tires (limit 700) and under 250 mm; rear wing top at 1095 mm
@@ -206,6 +206,36 @@ placeholder loads). Sizing adds only ~1 kg over the rule minimums; the rest is t
 **Limits:** linear, rigid welded joints, no buckling check, pickup-bracket offsets and the rocker
 pivot geometry simplified (the pushrod force goes into the tower node), drivetrain mounting loads
 not modelled, lumped masses. Not an SES.
+
+## Cooling scoop (draft 3)
+
+George asked for an F1-style roll-hoop scoop (2026-12-06). The side pods are full of battery
+modules, so a side-pod radiator duct competes with them; the scoop feeds the radiator from above
+instead (`COOLING = "scoop"` in chassis.py; `"pod"` restores the old layout).
+
+- **Mouth** 170 × 105 mm (~0.018 m²), 40 mm behind the main hoop, from 975 to 1080 mm: above the
+  6'2" helmet top (~974 mm), below the hoop's top tube, and under 1.1 m. FS 2026 T 8.2.1 limits aero
+  devices behind the head restraint to 1.1 m; whether tech treats a cooling scoop as one is
+  unconfirmed, so it's kept under the limit.
+- **Duct** down the centre of the harness truss (the truss planes are at y = ±102–150 mm, which caps
+  the mouth width at ~190 mm) to a **radiator laid over the motor** at 35°, 300 × 170 mm core. The
+  duct clears the frame by 31 mm and the helmet by 57 mm; the radiator sits 14 mm off the frame
+  (mounting) and 68 mm above the motor.
+- **Mass and CG:** +1.2 kg (composite scoop and duct); the 4 kg radiator moves up ~380 mm. The car
+  goes to 342 kg / 442 kg with driver, CG 319 mm with driver (from 314).
+- **Airflow (est.):** ~2 kW to reject (hv-systems-options.md) needs ~86 L/s of air at a 20 K rise.
+  At 50 km/h the mouth delivers ~74–124 L/s for an inlet velocity ratio of 0.3–0.5, so ram air is
+  about enough at autocross speed in clean air; the mouth sits partly in the helmet's wake, so the
+  radiator **keeps its fan**, which also covers the grid queue. Ram pressure at 50 km/h is ~116 Pa.
+
+## Hoops: at the rule minimum
+
+The tubes over the driver's head are already the lightest legal hoop tube. FS 2026 Table 4 sets hoop
+tubing by **area (≥ 173 mm²) and second moment (≥ 11,320 mm⁴)** with a 2.0 mm minimum wall, and
+steel mass per metre is set by area, so no legal hoop tube is lighter than 25.4 × 2.41 mm (174 mm²,
+1.37 kg/m). A larger, thinner tube (28.6 × 2.11, 176 mm²) is legal and ~33% stiffer but weighs the
+same. The hoop top carries only ~36–39 MPa; it's sized by the rule, not the loads. The heavier hoop
+sections (31.75 and 28.6 mm) are the legs below the shoulder-harness bar, sized by the harness case.
 
 ## Onshape
 
