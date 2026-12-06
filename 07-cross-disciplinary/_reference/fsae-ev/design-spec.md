@@ -79,7 +79,7 @@ Candidate families to evaluate in Phase 0 (none chosen yet):
 | Uprights, hubs     | Production-car donor parts (as Locost / Seven-style builders do), or machined uprights on standard bearings    | FSAE-only hub kits                                 |
 | Brakes             | Widely sold hobby-racing calipers and master cylinders with off-the-shelf pads                                 | Bespoke lightweight FSAE brakes                    |
 | Dampers            | Common circle-track / club-racing coilovers with standard spring sizes                                         | FSAE-specific high-end dampers                     |
-| Wheels, tires      | Sizes with several tire makers and a used market (decide with D3)                                              | A size only one tire maker serves                  |
+| Wheels, tires      | Sizes with several tire makers and a used market (13", D3)                                                     | A size only one tire maker serves                  |
 | Differential       | A common LSD with a rebuild service and parts supply                                                           | A single-source FSAE diff, unless nothing fits     |
 | Electronics        | Mainstream MCU, CAN parts, connectors with multiple suppliers (JLC/LCSC stock)                                 | Single-source modules                              |
 
@@ -120,8 +120,8 @@ Packaging prototype (battery layouts, mass, weight distribution):
 
 - **Type:** unequal-length double wishbone, pushrod-actuated bellcranks to coilovers, all four
   corners. Pullrod at the rear is an option for packaging; decide in CAD.
-- **Wheels and tires:** 10" or 13" (Open decision D3). 10" saves mass and suits tight autocross; 13"
-  gives more brake packaging room and tire choice.
+- **Wheels and tires:** 13" (D3, decided 2026-12-05). More brake packaging room and tire choice than
+  10"; 10" would save mass and suit tight autocross.
 - **Geometry targets** _(starting points, to be set in a kinematics tool)_: roll center slightly
   above ground at front and rear, static camber about −1° to −2°, camber gain to keep the tire flat
   in roll, minimal bump steer, Ackermann somewhere between parallel and full.
@@ -155,7 +155,10 @@ Packaging prototype (battery layouts, mass, weight distribution):
   assembly.
 
 Motor/controller options and recommendation: [motor-options.md](motor-options.md) (2026-12-05).
-Battery options and recommendation: [battery-options.md](battery-options.md) (2026-12-05).
+Other component write-ups (2026-12-05): [drivetrain-options.md](drivetrain-options.md),
+[uprights-options.md](uprights-options.md), [chassis-parts-options.md](chassis-parts-options.md),
+[hv-systems-options.md](hv-systems-options.md). Battery options and recommendation:
+[battery-options.md](battery-options.md) (2026-12-05).
 
 ### 7.1 How much battery is 30–60 minutes? _(estimates, to be replaced with logged data)_
 
@@ -258,6 +261,32 @@ whether the budget closes, not to price parts.
 | Seat, harness, safety gear, LV electronics and logging     | $800–1,200                      | $800–1,200                |
 | **Total (excluding tools)**                                | **~$12,000–21,000**             | **~$8,000–16,500**        |
 
+### 12.1 Budget v2: from the component write-ups (2026-12-05)
+
+Built from the option write-ups instead of the first-pass guesses above. Still listing prices, not
+quotes. **The recommended picks total well over $20k; only the budget picks close.**
+
+| Line                                             | Recommended pick                             | Price         | Budget pick                     | Price        | Source                                               |
+| ------------------------------------------------ | -------------------------------------------- | ------------- | ------------------------------- | ------------ | ---------------------------------------------------- |
+| Motor + controller                               | ME1616 + Sevcon Gen4 S6                      | ~$2,500–3,800 | Same                            | ~$2,500      | [motor-options.md](motor-options.md)                 |
+| Battery (4 Tesla modules)                        | New-warranty modules                         | ~$5,200       | Reclaimed modules               | ~$2,800      | [battery-options.md](battery-options.md)             |
+| BMS, HV safety, charger, DC-DC, cooling          | Orion, Bender, EV200s, 6.6 kW charger        | ~$6,300       | Same parts, 3.3 kW charger      | ~$4,000      | [hv-systems-options.md](hv-systems-options.md)       |
+| Hubs, uprights, wheels                           | RCV hubs, Pegasus/outsourced uprights, Braid | ~$6,500       | RCV hubs, quad knuckles, Keizer | ~$4,000      | [uprights-options.md](uprights-options.md)           |
+| Tires (4) _(est.)_                               | 20.5×7-13                                    | ~$900         | Same                            | ~$900        | —                                                    |
+| Diff, chain, axles                               | Taylor MK4 + RCV/Taylor axles                | ~$4,500       | Spool + RZR axles               | ~$1,000      | [drivetrain-options.md](drivetrain-options.md)       |
+| Brakes, dampers, steering, pedals, harness, seat | GP200, Öhlins, Kaz                           | ~$6,900       | PS-1, Öhlins, Kaz               | ~$5,500      | [chassis-parts-options.md](chassis-parts-options.md) |
+| Frame tube, rod ends, wishbone tube _(est.)_     |                                              | ~$2,000       |                                 | ~$1,000      | —                                                    |
+| LV electronics, dash, logging, wiring _(est.)_   |                                              | ~$1,500       |                                 | ~$800        | —                                                    |
+| **Total (excluding tools and contingency)**      |                                              | **~$36,000**  |                                 | **~$22,500** |                                                      |
+
+- **The gap is ~$2,500 even on budget picks, before the 15% contingency.** The biggest levers: used
+  Öhlins or used dampers from a retired FSAE car (~$1,500), and buying a used FSAE car as a donor
+  for hubs, uprights, rack, brakes and dampers (D8; see the
+  [price survey](used-car-price-survey.md): used ICE cars were seen at ~$500–7,000, often less than
+  these parts cost new).
+- **Decision for George:** raise the ceiling (~$30k with contingency for budget picks), or plan
+  around a donor car (D8).
+
 - **At $20k, the new-mainstream route fits** in the middle of its range. Recommended: it buys a
   supported motor/controller pair with a vendor, documentation and spares, which serves principle 5
   (maintainability) better than reverse-engineered salvage parts.
@@ -297,7 +326,7 @@ George decides these; the spec does not assume an answer.
   norm)?
 - **D2. Motor/controller:** recommended Motenergy ME1616 + Sevcon Gen4 Size 6 (motor-options.md);
   George to confirm.
-- **D3. Wheel size:** 10" or 13"?
+- **D3. Wheel size:** decided 2026-12-05: 13".
 - **D4. Rules posture:** follow the FSAE EV rules wherever they apply, or treat them as guidance?
 - **D5. Venues:** which autocross / track-day organizations, and do they accept a homebuilt EV?
 - **D6. Driver fit:** decided 2026-12-05: fit drivers 5'7"–6'2" (1702–1880 mm), up to 220 lb. George

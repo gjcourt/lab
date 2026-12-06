@@ -1,0 +1,103 @@
+# BMS, shutdown circuit, charging, LV power and cooling
+
+Research from 2026-12-05 for [design-spec.md](design-spec.md) §7–8. Prices come from search-result
+summaries, not opened pages; treat all as indicative. Inputs: 4 Tesla Model S modules in series
+(24S, ~91 V nominal, charged to 96 V, ~21 kWh; [battery-options.md](battery-options.md)), Sevcon
+Gen4 Size 6 and ME1616 ([motor-options.md](motor-options.md)). _est._ marks our own arithmetic.
+
+## BMS
+
+| Option                   | Price                          | How it connects to the Tesla modules                                                                                                                                   |
+| ------------------------ | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Orion BMS 2, 24-cell** | $820 MSRP ($968 at a reseller) | Wire to each module's per-cell reference taps and thermistors; ignores the Tesla boards ([Orion Tesla manual](https://www.orionbms.com/manuals/pdf/tesla_modules.pdf)) |
+| SimpBMS                  | Not found                      | Reads the stock Tesla module boards over their daisy-chain                                                                                                             |
+
+**Recommendation: Orion BMS 2 (24-cell).** It sends charge and discharge current limits over CAN
+([Orion](https://www.orionbms.com/?p=108)), the Sevcon Gen4 has a "battery current limit controlled
+by compatible BMS" mode
+([Sevcon manual](https://www.manualslib.com/manual/1546040/Sevcon-Gen4.html?page=109)), and Orion
+controls Elcon chargers natively. It is the most-documented route. Open item: no Orion→Sevcon
+message mapping was found; expect to configure it by hand.
+
+## Shutdown circuit
+
+| Item                               | Pick                                 | Price seen     | Notes                                                                        |
+| ---------------------------------- | ------------------------------------ | -------------- | ---------------------------------------------------------------------------- |
+| Insulation monitor (IMD)           | Bender IR155-3204                    | Quote only     | The standard FSAE part                                                       |
+| Isolation contactors (×2, + and −) | TE Kilovac EV200 (500 A, 900 V)      | ~$220–260 each | Budget: Gigavac GV200PA-1, ~$156. GX14 (350 A) is too small                  |
+| Main fuse                          | Bussmann FWH-600A (500 V)            | ~$310–454      | Check its time-current curve against the 550 A Sevcon peak                   |
+| Precharge                          | **Sevcon internal**                  | $0             | Manual: no external inrush limiting needed if Gen4 drives the line contactor |
+| Service disconnect, BSPD, TSAL     | Build (BSPD/TSAL are small circuits) | Not priced     | Teams build BSPDs ([example](https://github.com/aditeyadc/bspd))             |
+
+## Charger
+
+| Option                                     | Price                      | Charge time for ~21 kWh _(est.)_ |
+| ------------------------------------------ | -------------------------- | -------------------------------- |
+| Elcon/TC HK-J 3.3 kW, 96 V (34–132 V), CAN | ~€650 (out of stock, EU)   | ~7 h                             |
+| Elcon/TC HK-J 6.6 kW, 96 V, CAN            | ~€1,190 EU; from $1,820 US | ~3.5 h                           |
+
+**Recommendation: offboard Elcon/TC with the CAN option, 96 V range.** Orion has built-in Elcon
+support, and the charger stops if CAN goes quiet for 5 s
+([Orion](https://www.orionbms.com/charger-integration/interfacing-elcon/)). 3.3 kW runs on a 120 V
+or 240 V circuit and charges overnight; 6.6 kW needs a 240 V / 40 A circuit and allows a mid-day
+recharge at the track. Choice depends on where it charges (Open decision D7).
+
+## LV power
+
+- **DC-DC: Mean Well SD-500H-12** (72–144 V in, 500 W), ~£133. Preferred over the Elcon 48–96 V unit
+  ($260) because the Elcon's input tops out at the pack's 96 V full charge, leaving no margin.
+- **12 V battery:** small LiFePO4 (eg 10–20 Ah); not priced.
+
+## Cooling
+
+- **ME1616:** 4–10 L/min coolant flow per Thunderstruck
+  ([page](https://www.thunderstruck-ev.com/me1616.html)); no official Motenergy datasheet found.
+- **Heat load _(est.)_:** ~88% motor + controller efficiency at ~15 kW average → ~2 kW to reject,
+  peaking higher on long straights.
+- **Pump:** Davies Craig EBP40 (~35 L/min), ~$245 for the 24 V US version; check 12 V availability.
+- **Radiator and fan:** a motorcycle-size radiator (eg from a 600 cc sportbike) with a 12 V fan; not
+  priced.
+
+## Package
+
+| Item                                | Price                    |
+| ----------------------------------- | ------------------------ |
+| Orion BMS 2 (24-cell)               | ~$820–970                |
+| Bender IR155 IMD                    | Quote (_est._ ~$300–500) |
+| 2 × Kilovac EV200                   | ~$480                    |
+| Main fuse + holder                  | ~$350–500                |
+| Charger, 3.3 or 6.6 kW              | ~$700–1,800              |
+| DC-DC + 12 V LiFePO4                | ~$300 (_est._)           |
+| Pump, radiator, fan, hoses          | ~$500–700 (_est._)       |
+| BSPD, TSAL, MSD, wiring, connectors | ~$500–1,000 (_est._)     |
+| **Total**                           | **~$4,000–6,300**        |
+
+## Next steps
+
+- Quote: Bender IR155-3204 (US distributor), Elcon 96 V CAN charger in US stock.
+- Confirm a 12 V coil option for the EV200 and the FWH-600A curve at 550 A.
+- Map Orion's CAN current-limit messages to the Sevcon's BMS-limit objects.
+- Decide where it charges (120 V or 240 V) to choose the charger size.
+
+## Sources
+
+- [Orion BMS 2](https://www.orionbms.com/?p=11),
+  [specifications](https://www.orionbms.com/downloads/documents/orionbms2_specifications.pdf),
+  [Tesla module manual](https://www.orionbms.com/manuals/pdf/tesla_modules.pdf),
+  [current limits](https://www.orionbms.com/?p=108),
+  [Elcon integration](https://www.orionbms.com/charger-integration/interfacing-elcon/)
+- [EVShop: SimpBMS](https://evshop.eu/en/bms/280-simp-bms-battery-management-system.html)
+- [Sevcon Gen4 manual (ManualsLib)](https://www.manualslib.com/manual/1546040/Sevcon-Gen4.html)
+- [Bender IR155-3204](https://www.bender.de/en/products/insulation-monitoring/isometer-ir155-3203-ir155-3204/)
+- [DigiKey: TE Kilovac EV200](https://www.digikey.sg/en/product-highlight/t/te-connectivity-aerospace-defense-and-marine/kilovac-lightweight-dc-contactors),
+  [Gigavac GV200PA-1](https://www.digikey.com.br/en/products/detail/sensata-gigavac-clean-energy/GV200PA-1/17867417)
+- [Standard Electric: Bussmann FWH-600A](https://www.standardelectricsupply.com/Bussmann-FWH-600A-High-Speed-Fuse)
+- [EVShop: TC charger 3.3 kW 96 V CAN](https://evshop.eu/en/home/222-tc-charger-33kw-can-96v-34-132v-32a.html),
+  [6.6 kW](https://evshop.eu/en/chargers/226-tc-charger-66kw-can-96v-34-132v-64a.html),
+  [Electric Motorsport chargers](https://www.electricmotorsport.com/ev-parts/chargers?cat=128)
+- [Electric Motorsport: Elcon DC-DC](https://electricmotorsport.com/elcon-48-96v-to-12v-500w-dc-dc-converters.html),
+  [RS: Mean Well SD-500H-12](https://uk.rs-online.com/web/p/dc-dc-converters/6783666)
+- [Thunderstruck: ME1616](https://www.thunderstruck-ev.com/me1616.html)
+- [Davies Craig pumps](https://daviescraig.com.au/electric-booster-pumps),
+  [American Muscle: EBP40 24 V](https://www.americanmuscle.com/challenger-ebp40-electric-booster-pump-24-volt-dc-9041.html)
+- [GitHub: BSPD example](https://github.com/aditeyadc/bspd)

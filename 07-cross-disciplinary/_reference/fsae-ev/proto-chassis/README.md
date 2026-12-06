@@ -14,7 +14,7 @@ nodes and suspension points are placeholders for spec Phase 2 (frame FEA, kinema
 | Item             | Value                                                                                  | Source                   |
 | ---------------- | -------------------------------------------------------------------------------------- | ------------------------ |
 | Wheelbase, track | 1700 mm; 1250 front / 1200 rear                                                        | Spec R3                  |
-| Wheels           | 13" with 20.5 × 7 tire (521 mm OD)                                                     | Assumed for D3           |
+| Wheels           | 13" with 20.5 × 7 tire (521 mm OD)                                                     | D3 (decided)             |
 | Battery          | 4 × Tesla Model S module, 665 × 302 × 79 mm, 25 kg                                     | EV West listing          |
 | Motor            | Motenergy ME1616: 280 mm × 178 mm, 24 kg                                               | Electric MotorSport page |
 | Controller       | Sevcon Gen4 Size 6 on 330 × 280 mm heatsink, ~6.6 kg                                   | Sevcon manual + estimate |
