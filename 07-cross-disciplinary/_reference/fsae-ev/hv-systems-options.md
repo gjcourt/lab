@@ -70,7 +70,7 @@ charge current to ~24 A input (~5.5 kW, ~4 h).
 | Bender IR155 IMD                    | Quote (_est._ ~$300–500) |
 | 2 × Kilovac EV200                   | ~$480                    |
 | Main fuse + holder                  | ~$350–500                |
-| Charger, 3.3 or 6.6 kW              | ~$700–1,800              |
+| Charger, 6.6 kW                     | ~$1,300–1,800            |
 | DC-DC + 12 V LiFePO4                | ~$300 (_est._)           |
 | Pump, radiator, fan, hoses          | ~$500–700 (_est._)       |
 | BSPD, TSAL, MSD, wiring, connectors | ~$500–1,000 (_est._)     |
