@@ -47,23 +47,23 @@ torque vectoring / multi-motor, driverless, competing in an FSAE event, and cert
 
 ## 2. Top-level requirements
 
-| ID  | Requirement                                                                                                                          | Target / note                                                                                                      |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| R1  | Fits drivers 5'7"–6'2" (1702–1880 mm), up to 220 lb, with helmet clearance to the roll-hoop line per FSAE rules (George, 2026-12-05) | Adjustable pedal box (~100 mm); frame sized for the largest driver (D6)                                            |
-| R2  | **30 min** of continuous driving at pace on one charge is the floor; 60 min is nice to have (George, 2026-12-05; §7.1)               | _(estimate)_ ≥ ~10 kWh; ~19 kWh for 60 min                                                                         |
-| R3  | Wheelbase longer than a typical FSAE car (George, 2026-12-05), for stability and room for a bigger pack                              | **1750 mm** (2026-12-06; longer OK'd by George); FSAE min 1525 mm; track ~1200–1250 mm                             |
-| R4  | Vehicle mass without driver                                                                                                          | _(target)_ ≤ 300 kg with the 30-min pack; economy parts make this heavier than FSAE (§3.1)                         |
-| R5  | Four-wheel hydraulic brakes, two independent circuits, able to lock all four wheels                                                  | FSAE brake test                                                                                                    |
-| R6  | Every HV safety function in §8 implemented and tested before first power-up                                                          | Hard gate                                                                                                          |
-| R7  | Logs all vehicle signals to onboard storage and streams a live subset                                                                | George's strength; see §9                                                                                          |
-| R8  | Transportable on a small trailer; two people can push it                                                                             |                                                                                                                    |
-| R10 | Total build budget **up to $42,000** (George, 2026-12-06; raised from $10,000, then $20,000)                                         | §12                                                                                                                |
-| R9  | Maintainable at home: no exotic tooling for routine work                                                                             |                                                                                                                    |
-| R11 | Registrable in California as a specially constructed vehicle (George, 2026-12-06)                                                    | Windshield, bumpers, fenders, lights, horn, mirrors, parking brake, speedometer, belts, DOT road tires (venues.md) |
-| R12 | Two seats; the passenger seat carries George's child (George, 2026-12-06)                                                            | 3-point belts; child-seat anchors if a car seat is used (open, D11)                                                |
-| R13 | Battery on the centreline, not in the side pods (George, 2026-12-06)                                                                 | D12                                                                                                                |
-| R14 | Ground clearance for public roads                                                                                                    | _(proposed)_ ≥ 100 mm loaded, nothing below the wheel rims                                                         |
-| R15 | Crash protection for road traffic beyond FSAE: front and rear crush structure, side structure for car-to-car impacts                 | _(proposed)_ no test standard applies; set by calculation (principle 4)                                            |
+| ID  | Requirement                                                                                                                           | Target / note                                                                                                      |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| R1  | Fits drivers 5'7"–6'2" (1702–1880 mm), up to 220 lb, with helmet clearance to the roll-hoop line per FSAE rules (George, 2026-12-05)  | Adjustable pedal box (~100 mm); frame sized for the largest driver (D6)                                            |
+| R2  | **30 min** of continuous driving at pace on one charge is the floor; 60 min is nice to have (George, 2026-12-05; §7.1)                | _(estimate)_ ≥ ~10 kWh; ~19 kWh for 60 min                                                                         |
+| R3  | Wheelbase longer than a typical FSAE car (George, 2026-12-05), for stability and room for a bigger pack                               | **1750 mm** (2026-12-06; longer OK'd by George); FSAE min 1525 mm; track ~1200–1250 mm                             |
+| R4  | Vehicle mass without driver                                                                                                           | _(target)_ ≤ 300 kg with the 30-min pack; economy parts make this heavier than FSAE (§3.1)                         |
+| R5  | Four-wheel hydraulic brakes, two independent circuits, able to lock all four wheels                                                   | FSAE brake test                                                                                                    |
+| R6  | Every HV safety function in §8 implemented and tested before first power-up                                                           | Hard gate                                                                                                          |
+| R7  | Logs all vehicle signals to onboard storage and streams a live subset                                                                 | George's strength; see §9                                                                                          |
+| R8  | Transportable on a small trailer; two people can push it                                                                              |                                                                                                                    |
+| R10 | Total build budget **up to $42,000** (George, 2026-12-06; raised from $10,000, then $20,000)                                          | §12                                                                                                                |
+| R9  | Maintainable at home: no exotic tooling for routine work                                                                              |                                                                                                                    |
+| R11 | Registrable in California as a specially constructed vehicle (George, 2026-12-06)                                                     | Windshield, bumpers, fenders, lights, horn, mirrors, parking brake, speedometer, belts, DOT road tires (venues.md) |
+| R12 | Two adult-size seats (George, 2026-12-06): "The two seats should be for adults, when my kid is old enough they would be in a booster" | 3-point lap/shoulder belt at each seat, anchor geometry suitable for a booster seat; no car-seat anchors needed    |
+| R13 | Battery on the centreline, not in the side pods (George, 2026-12-06)                                                                  | D12                                                                                                                |
+| R14 | Ground clearance for public roads                                                                                                     | _(proposed)_ ≥ 100 mm loaded, nothing below the wheel rims                                                         |
+| R15 | Crash protection for road traffic beyond FSAE: front and rear crush structure, side structure for car-to-car impacts                  | _(proposed)_ no test standard applies; set by calculation (principle 4)                                            |
 
 R1 (helmet clearance), R2 (run time at pace), R3 (wheelbase), R4 (300 kg) and R8 (trailer) were
 written for the track car; they hold until reviewed for the road car. Expect R4 to rise with a
@@ -370,9 +370,9 @@ George decides these; the spec does not assume an answer.
 - **D10. Budget:** decided 2026-12-06: up to $42,000 (R10), enough for the recommended picks plus
   contingency (§12.1).
 - **D11. Use:** decided 2026-12-06: a road car (California specially constructed vehicle), used for
-  commuting and school runs with a child passenger; autocross secondary. Open: the child's age and
-  seat (car seat, booster or adult belt), side-by-side or tandem seating, open or enclosed cockpit,
-  commute distance and whether it includes freeway.
+  commuting and school runs; autocross secondary. Two adult-size seats; George's child rides in a
+  booster on the passenger seat once old enough (R12). Open: side-by-side or tandem seating, open or
+  enclosed cockpit, commute distance and whether it includes freeway.
 - **D12. Battery position:** decided 2026-12-06: on the centreline (not side pods). Exact location
   (behind the seats, under the floor, or a central tunnel) depends on the seating layout (D11).
 
