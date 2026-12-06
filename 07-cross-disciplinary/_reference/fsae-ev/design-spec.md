@@ -17,6 +17,10 @@ not intended to be.
 > roads vs as a pure race car." Road use would mean registering it in California as a specially
 > constructed vehicle (windshield, bumpers, fenders, lights, road tires); see
 > [venues.md](venues.md). The requirements below still describe the track car until this is settled.
+>
+> George, same day: "I think I would prefer a road car with centered batteries," and "I could drive
+> my kid to school and potentially to work." That makes it a **road car with a passenger seat** and
+> the battery on the centreline (D11, D12).
 
 **In scope:** chassis, suspension, steering, brakes, electric powertrain, accumulator (battery),
 vehicle control and data logging, safety systems, a build plan, and verification.
@@ -355,6 +359,12 @@ George decides these; the spec does not assume an answer.
 - **D9. Run time:** decided: 30 min floor, 60 min nice to have (R2).
 - **D10. Budget:** decided 2026-12-06: up to $42,000 (R10), enough for the recommended picks plus
   contingency (§12.1).
+- **D11. Use:** decided 2026-12-06: a road car (California specially constructed vehicle), used for
+  commuting and school runs with a child passenger; autocross secondary. Open: the child's age and
+  seat (car seat, booster or adult belt), side-by-side or tandem seating, open or enclosed cockpit,
+  commute distance and whether it includes freeway.
+- **D12. Battery position:** decided 2026-12-06: on the centreline (not side pods). Exact location
+  (behind the seats, under the floor, or a central tunnel) depends on the seating layout (D11).
 
 ## References to gather (Phase 0)
 
