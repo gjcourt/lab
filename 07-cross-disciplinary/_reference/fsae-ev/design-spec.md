@@ -258,8 +258,17 @@ whether the budget closes, not to price parts.
 - **The salvage route stays as the lever** if quotes come in high: swapping in salvage battery
   modules alone saves roughly $1,000–1,500.
 - **Hold ~15% contingency** (~$2,500–3,000). First builds always find unplanned parts.
-- **Tools are not in the total.** With laser-cut tubes and MIG (§4), the main tool buys are a MIG
-  welder, fixture table and HV-rated tools, roughly $1,000–2,500 if George owns none of them (D7).
+- **Tools are not in the table total.** Budgeted so far:
+
+  | Tool                                                                                  | Estimate   |
+  | ------------------------------------------------------------------------------------- | ---------- |
+  | MIG setup: ~$1,000 welder (George's price, 2026-12-05) + 75/25 gas bottle, wire, tips | ~$1,400    |
+  | Fixture table                                                                         | not costed |
+  | HV-rated insulated tools, gloves, CAT III meter                                       | not costed |
+
+  George already owns a welding helmet, gloves and jacket. Laser welding was compared and not chosen
+  for the car: it costs ~$3,300–8,500 and is least proven on T and cluster joints.
+
 - **60 min is limited by mass, not money, at $20k.** ~19 kWh is affordable but makes a very heavy
   pack (§7.1). Design for 30 min; keep space for more modules if testing shows the car carries the
   weight well.
