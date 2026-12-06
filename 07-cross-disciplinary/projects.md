@@ -1,4 +1,4 @@
-# Cross-Disciplinary Projects (10)
+# Cross-Disciplinary Projects (11)
 
 This category focuses on projects that blend multiple disciplines, such as woodworking, audio,
 software, and hardware.
@@ -17,3 +17,4 @@ software, and hardware.
 | 07-008 | [MIDI-Controlled Espresso Machine (Joke/Fun)](07-008-midi-controlled-espresso-machine-joke-fun.md)                         | Not Started | Hard       | Months          |
 | 07-009 | [Homelab Server Rack Acoustic Enclosure](07-009-homelab-server-rack-acoustic-enclosure.md)                                 | Not Started | Hard       | Months          |
 | 07-010 | [Interactive Wooden Piano Practice Tracker](07-010-interactive-wooden-piano-practice-tracker.md)                           | Not Started | Medium     | 1-4 weeks       |
+| 07-011 | [Scratch-Built Electric FSAE-Style Car](07-011-scratch-built-electric-fsae-car.md)                                         | Not Started | Hard       | Months          |
