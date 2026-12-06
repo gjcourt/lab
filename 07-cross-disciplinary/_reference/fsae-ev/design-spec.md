@@ -222,10 +222,10 @@ George decides these; the spec does not assume an answer.
 - **D6. Driver fit:** George's measurements for the driver model (height, seated height, leg length,
   shoulder width).
 - **D7. Workspace and tools:** where is it built, and which tools already exist?
-- **D9. Run time:** 30 min (recommended) or 60 min, which roughly doubles the pack (§7.1).
-- **D10. Budget:** the target figure.
 - **D8. Buy vs build:** decided after the price survey. A used car could also be a reference to
   study, or a donor for parts.
+- **D9. Run time:** 30 min (recommended) or 60 min, which roughly doubles the pack (§7.1).
+- **D10. Budget:** the target figure.
 
 ## References to gather (Phase 0)
 
