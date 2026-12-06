@@ -98,8 +98,18 @@ around higher-voltage packs.
 - **Design method:** CAD the frame as a node/tube model, run a torsional-stiffness FEA (target
   _(target)_ 1500–3000 N·m/deg, typical for FSAE steel frames), and check that suspension pickup
   points land on nodes.
-- **Fabrication:** fishmouth-notched tubes, tacked on a flat fixture table, then TIG welded. Welding
-  skill is the critical path: learn and practice on coupons first (Phase 1).
+- **Fabrication (George is not an experienced welder, 2026-12-05):** the plan avoids depending on
+  expert welding:
+  - **Mild steel (DOM/ERW) at the rule-allowed sizes rather than 4130.** It is cheaper, more
+    forgiving and can be MIG welded, which is far quicker to learn than TIG.
+  - **Tubes laser-cut and notched by a tube-laser service** from the CAD, so fit-up is accurate
+    without hand notching skill.
+  - **George builds the fixture, fits and tacks the frame; a professional welder finishes or
+    inspects the roll structure** (main hoop, front hoop, bracing, harness mounts). George welds the
+    non-structural parts himself after practice.
+  - **Training first:** a welding class at a community college or makerspace before Phase 4, with
+    cut-and-inspect practice coupons.
+  - Fallback: outsource the whole frame to a chassis shop (costly), or buy a used FSAE frame (D8).
 - **Impact attenuator:** buy a standard FSAE attenuator design or use a rules-approved standard part
   rather than designing and crash-testing one.
 
@@ -209,7 +219,7 @@ This is the part that plays to George's strengths and that a bought used car wou
 | Phase | Work                                                                                                  | Exit                                                    |
 | ----- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
 | 0     | Read the FSAE rulebook and team design reports; decide D1–D7; buy-vs-build decision with price survey | Decisions recorded; budget v1                           |
-| 1     | Learn TIG welding and tube notching; set up workspace and fixture table                               | Passing practice welds (cut and inspected)              |
+| 1     | Welding class (MIG); set up workspace and fixture table; find a pro welder for the roll structure     | Passing practice welds (cut and inspected)              |
 | 2     | Full CAD: frame, suspension kinematics, packaging with driver model                                   | Kinematics report; frame FEA; design review             |
 | 3     | Bench powertrain: motor + inverter + VCU + logging on a test stand at low voltage, then HV            | Motor spins under VCU control; all §8 faults tested     |
 | 4     | Frame, suspension and steering fabrication; rolling chassis                                           | Rolling chassis on its wheels, alignment set            |
@@ -276,7 +286,8 @@ George decides these; the spec does not assume an answer.
 - **D5. Venues:** which autocross / track-day organizations, and do they accept a homebuilt EV?
 - **D6. Driver fit:** George's measurements for the driver model (height, seated height, leg length,
   shoulder width).
-- **D7. Workspace and tools:** where is it built, and which tools already exist?
+- **D7. Workspace, tools, welding:** where is it built, which tools exist, and how much welding is
+  outsourced (§4)?
 - **D8. Buy vs build:** decided after the price survey. A used car could also be a reference to
   study, or a donor for parts.
 - **D9. Run time:** decided: 30 min floor, 60 min nice to have (R2).
