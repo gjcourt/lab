@@ -30,6 +30,10 @@ multi-motor, driverless, and competing in an FSAE event (that needs a university
 3. **Simple first, fast later.** Steel space frame, one motor, chain drive, no aero. Each can be
    upgraded once the car runs.
 4. **Every safety-critical part gets a calculation or a test before the car moves.**
+5. **Economy, availability and maintainability pick the parts** (George, 2026-12-05). Prefer parts
+   that are sold by several vendors, in stock in the US, standard in size, and replaceable from a
+   catalog in days. Avoid FSAE-only and single-source parts unless nothing common fits. Peak
+   performance and minimum mass come second.
 
 ## 2. Top-level requirements
 
@@ -58,6 +62,31 @@ multi-motor, driverless, and competing in an FSAE event (that needs a university
 
 Single rear motor with a chain to a limited-slip differential is the most common FSAE EV layout. It
 is simple, cheap and has the most prior art to learn from.
+
+## 3.1 Component selection criteria (principle 5)
+
+Each bought part is scored on: price; **availability** (several vendors, US stock, not
+discontinued); **maintainability** (standard fasteners, bolt-on, rebuildable or swappable, service
+data published); support community (other builders using it); and only then mass and peak output.
+
+Candidate families to evaluate in Phase 0 (none chosen yet):
+
+| Subsystem          | Lean (economy / availability / maintenance)                                                                    | Instead of                                         |
+| ------------------ | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Motor + controller | EV-conversion-market parts with paired, supported controllers (e.g. HyPer 9 or Motenergy-class motors)         | FSAE-specific axial-flux motors and race inverters |
+| Battery            | Bolt-together modules or large prismatic cells (used OEM EV modules, or new LFP prismatic) with bolted busbars | Hundreds of spot-welded cylindrical cells          |
+| Uprights, hubs     | Production-car donor parts (as Locost / Seven-style builders do), or machined uprights on standard bearings    | FSAE-only hub kits                                 |
+| Brakes             | Widely sold hobby-racing calipers and master cylinders with off-the-shelf pads                                 | Bespoke lightweight FSAE brakes                    |
+| Dampers            | Common circle-track / club-racing coilovers with standard spring sizes                                         | FSAE-specific high-end dampers                     |
+| Wheels, tires      | Sizes with several tire makers and a used market (decide with D3)                                              | A size only one tire maker serves                  |
+| Differential       | A common LSD with a rebuild service and parts supply                                                           | A single-source FSAE diff, unless nothing fits     |
+| Electronics        | Mainstream MCU, CAN parts, connectors with multiple suppliers (JLC/LCSC stock)                                 | Single-source modules                              |
+
+Trade-offs this accepts: more mass (bigger brakes and modules, donor uprights), lower peak power
+density, and lower pack-level energy density (§7.1's mass column becomes an optimistic bound). The
+longer wheelbase and raised budget absorb some of it. Voltage (D1) follows from the motor and
+controller chosen here: the conversion market clusters around roughly 100–150 V systems, OEM modules
+around higher-voltage packs.
 
 ## 4. Chassis
 
@@ -215,7 +244,7 @@ George decides these; the spec does not assume an answer.
 
 - **D1. Accumulator voltage:** low HV (~100–150 V, higher current) or high HV (300–600 V, FSAE
   norm)?
-- **D2. Motor/inverter:** new FSAE-class axial-flux pair, or used EV parts?
+- **D2. Motor/controller:** which family, scored against §3.1 (economy, availability, maintenance).
 - **D3. Wheel size:** 10" or 13"?
 - **D4. Rules posture:** follow the FSAE EV rules wherever they apply, or treat them as guidance?
 - **D5. Venues:** which autocross / track-day organizations, and do they accept a homebuilt EV?
