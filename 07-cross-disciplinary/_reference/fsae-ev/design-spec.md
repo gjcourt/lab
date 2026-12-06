@@ -300,8 +300,8 @@ George decides these; the spec does not assume an answer.
 - **D3. Wheel size:** 10" or 13"?
 - **D4. Rules posture:** follow the FSAE EV rules wherever they apply, or treat them as guidance?
 - **D5. Venues:** which autocross / track-day organizations, and do they accept a homebuilt EV?
-- **D6. Driver fit:** George's measurements for the driver model (height, seated height, leg length,
-  shoulder width).
+- **D6. Driver fit:** George is 5'7" (1702 mm), ~200 lb (2026-12-05). Still needed: seated height,
+  leg length (hip to heel), shoulder and hip width, to replace the stature-derived estimates.
 - **D7. Workspace, tools, welding:** where is it built, which tools exist, and how much welding is
   outsourced (§4)?
 - **D8. Buy vs build:** decided after the price survey. A used car could also be a reference to
