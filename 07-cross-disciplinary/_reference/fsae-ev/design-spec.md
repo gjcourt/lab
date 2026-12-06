@@ -13,6 +13,11 @@ A single-seat, open-wheel electric racer with real suspension (unequal-length do
 sized like a Formula SAE car, for **track days, autocross, and closed courses**. Not road-legal and
 not intended to be.
 
+> **Under revision (George, 2026-12-06):** "I guess the more realistic usage for me is in public
+> roads vs as a pure race car." Road use would mean registering it in California as a specially
+> constructed vehicle (windshield, bumpers, fenders, lights, road tires); see
+> [venues.md](venues.md). The requirements below still describe the track car until this is settled.
+
 **In scope:** chassis, suspension, steering, brakes, electric powertrain, accumulator (battery),
 vehicle control and data logging, safety systems, a build plan, and verification.
 
