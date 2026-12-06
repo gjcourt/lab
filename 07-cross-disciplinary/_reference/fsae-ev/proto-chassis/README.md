@@ -44,6 +44,11 @@ room, and the torso envelope is a 260 mm-deep box rather than a 420 mm cylinder.
 over the driver's head:** the hoops are braced fore and aft, and the FSAE helmet line between their
 tops is a rule, not a member.
 
+**Main hoop braces (draft 2):** attached 100 mm below the hoop top and landing on the upper rear
+rail at x = 1560 mm, 704 mm long at 35° to the hoop (FS 2026 T 3.11: attach within 160 mm of the
+top, ≥ 30°, straight, foot triangulated back to the hoop). Draft 1 ran them to the rear bulkhead at
+x = 1950 mm, which made the rear section tall and long and was not required.
+
 ## Results (draft 2, side pods)
 
 The rear-stack battery layout is dropped: it was 40/60 against 48/52 for side pods. With-driver
@@ -51,8 +56,8 @@ figures use the largest driver (6'2", 100 kg).
 
 | Aero package                                            | Car mass | With driver | Front/rear (with driver) | CG height |
 | ------------------------------------------------------- | -------- | ----------- | ------------------------ | --------- |
-| **floor**: nose, side-pod fairings, undertray, diffuser | ~314 kg  | ~414 kg     | **50/50**                | ~316 mm   |
-| **full**: floor + optional front and rear wings         | ~326 kg  | ~426 kg     | **50/50**                | ~323 mm   |
+| **floor**: nose, side-pod fairings, undertray, diffuser | ~315 kg  | ~415 kg     | **51/49**                | ~308 mm   |
+| **full**: floor + optional front and rear wings         | ~327 kg  | ~427 kg     | **51/49**                | ~315 mm   |
 
 Every aero device sits inside the FS 2026 T 8 envelope (checked from the model's bounding boxes):
 front wing 610 mm ahead of the front tires (limit 700) and under 250 mm; rear wing top at 1095 mm
@@ -62,7 +67,7 @@ ground (limit 30).
 ## What it shows
 
 - **Side pods still win on balance:** 48/52 with the driver, against 40/60 for the rear stack.
-- **Car mass is ~314 kg with the floor package, over the R4 target (≤ 300 kg).** Draft 1 was ~304 kg
+- **Car mass is ~315 kg with the floor package, over the R4 target (≤ 300 kg).** Draft 1 was ~304 kg
   before bodywork and undertray. Draft 0's ~268 kg left out brakes, dampers, steering, pedals, seat,
   firewalls and the HV and cooling parts. The frame (~36 kg) and the wheel and tire masses (~9 kg
   per corner) are estimates; FEA-sized tubes are the place to win the last few kilograms.
@@ -79,12 +84,17 @@ for the largest; the model checks both ends.
 
 | Driver                 | Helmet to hoop line (FSAE ≥ 50 mm) | Helmet below main hoop top | Feet short of bulkhead |
 | ---------------------- | ---------------------------------- | -------------------------- | ---------------------- |
-| 5'7" (1702 mm), 91 kg  | ~136 mm                            | ~274 mm                    | ~292 mm                |
-| 6'2" (1880 mm), 100 kg | ~64 mm                             | ~184 mm                    | ~188 mm                |
+| 5'7" (1702 mm), 91 kg  | ~125 mm                            | ~218 mm                    | ~292 mm                |
+| 6'2" (1880 mm), 100 kg | ~67 mm                             | ~136 mm                    | ~188 mm                |
 
-- **The 6'2" driver now clears the helmet line by ~64 mm** (FSAE ≥ 50). Moving the seat forward of
-  the main hoop cost headroom, so the main hoop rose to 1210 mm. There is no room left to lower the
-  hoops.
+- **The 6'2" driver clears the helmet line by ~67 mm** (FSAE ≥ 50). The hoop line is the rollover
+  "roof": upside down, the hoops touch the ground, so the helmet must sit under the line joining
+  their tops.
+- **Seat reclined to 28°** (was 14°) and moved 135 mm forward; the front bulkhead moved forward to
+  match. This lowered the helmet enough for the **main hoop to drop 110 mm to 1100 mm** (1080 mm is
+  the minimum for the 6'2" driver; 20 mm is kept as margin for the stature-based estimates).
+- **Front hoop top raised to 700 mm** so it is at least as high as the steering-wheel top (it was
+  ~45 mm short).
 - **Pedal box slides ~100 mm** on a floor plate to cover the leg-length range; swappable seat foam
   covers torso height and width.
 - **Cockpit width:** sized for a ~450 mm hip space (the 220 lb driver); side pods need a ~830 mm

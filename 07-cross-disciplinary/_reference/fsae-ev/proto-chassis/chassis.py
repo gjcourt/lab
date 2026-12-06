@@ -92,7 +92,11 @@ def mirror(pts):
 
 # --- Frame: node list (half-width y) and members ---------------------------
 # Stations along x: front bulkhead, front hoop, main hoop, rear bulkhead.
-X_BH, X_FH, X_MH, X_RB = -450.0, 420.0, 1160.0, WHEELBASE + 200
+X_BH, X_FH, X_MH, X_RB = -585.0, 420.0, 1160.0, WHEELBASE + 200
+RECLINE_DEG = 28.0  # seat-back recline from vertical (FSAE cars are often 30+)
+MH_TOP_Z = 1100.0  # main hoop top; set from the 6'2" helmet line (FS T 3.x, >= 50 mm)
+BRACE_X = 1560.0  # where the main hoop braces land on the upper rear rail
+BRACE_DROP = 100.0  # brace attaches this far below the hoop top (FS T 3.11.3: <= 160 mm)
 NODES = {
     # front bulkhead
     "bh_lo": (X_BH, 160, FLOOR_Z),
@@ -100,11 +104,11 @@ NODES = {
     # front hoop
     "fh_lo": (X_FH, 300, FLOOR_Z),
     "fh_mid": (X_FH, 300, 330),
-    "fh_top": (X_FH, 220, 640),
+    "fh_top": (X_FH, 220, 700),  # at or above the steering-wheel top
     # main hoop
     "mh_lo": (X_MH, 380, FLOOR_Z),
     "mh_mid": (X_MH, 380, 330),
-    "mh_top": (X_MH, 260, 1210),
+    "mh_top": (X_MH, 260, MH_TOP_Z),
     # rear frame (around battery and motor)
     "rb_lo": (X_RB, 330, FLOOR_Z + 60),
     "rb_hi": (X_RB, 330, 480),
@@ -123,15 +127,18 @@ MEMBERS = [
     ("fh_mid", "mh_mid"),  # side impact upper
     ("fh_lo", "mh_mid"),  # side impact diagonal
     ("mh_lo", "mh_mid"),
-    ("mh_mid", "mh_top"),
-    ("mh_top", "rb_hi"),  # main hoop brace
+    ("mh_mid", "mh_br"),
+    ("mh_br", "mh_top"),
+    ("mh_br", "rbr"),  # main hoop brace (FS T 3.11)
     ("mh_lo", "ra_lo"),
-    ("mh_mid", "ra_hi"),
+    ("mh_mid", "rbr"),
+    ("rbr", "ra_hi"),
     ("ra_lo", "ra_hi"),
     ("ra_lo", "rb_lo"),
     ("ra_hi", "rb_hi"),
     ("rb_lo", "rb_hi"),
-    ("mh_lo", "ra_hi"),  # rear diagonal
+    ("mh_lo", "rbr"),  # triangulates the brace foot back to the hoop (T 3.11.5)
+    ("rbr", "ra_lo"),
 ]
 CROSS = ["bh_lo", "bh_hi", "fh_lo", "fh_top", "mh_lo", "mh_top", "ra_lo", "ra_hi", "rb_lo", "rb_hi"]
 
@@ -144,6 +151,13 @@ def nodes() -> dict:
         for k in ("fh_lo", "fh_mid", "mh_lo", "mh_mid"):
             x, _, z = n[k]
             n[k] = (x, w, z)
+    # main hoop brace: attach point on the hoop leg, foot on the upper rear rail
+    (xm, ym, zm), (_, yt, zt) = n["mh_mid"], n["mh_top"]
+    zb = zt - BRACE_DROP
+    n["mh_br"] = (xm, ym + (yt - ym) * (zb - zm) / (zt - zm), zb)
+    (_, ya, za), (xr, yr, zr) = n["mh_mid"], n["ra_hi"]
+    f = (BRACE_X - xm) / (xr - xm)
+    n["rbr"] = (BRACE_X, ya + (yr - ya) * f, za + (zr - za) * f)
     return n
 
 
@@ -307,8 +321,8 @@ def corners() -> list[Part]:
     return parts
 
 
-TORSO_DIR = cq.Vector(0.25, 0, 1).normalized()  # ~14 deg recline
-HIP = (X_MH - 330, 0, FLOOR_Z + 120)
+TORSO_DIR = cq.Vector(math.sin(math.radians(RECLINE_DEG)), 0, math.cos(math.radians(RECLINE_DEG)))
+HIP = (X_MH - 465, 0, FLOOR_Z + 120)  # shoulders stay ahead of the main hoop at this recline
 CHEST_D = 260.0  # torso depth front-to-back (est.)
 LEG_DIR = cq.Vector(-1, 0, 0.18).normalized()
 WHEEL_C = cq.Vector(X_FH + 140, 0, 560)
@@ -349,7 +363,7 @@ def driver_and_controls() -> list[Part]:
     steer = Part("steering wheel + QR + column", cq.Compound.makeCompound([wheel, column, qr]), 3.5, "#34495e")
     # pedal box on a plate that bolts to the floor rails at several stations (~100 mm travel)
     fx = feet_x()
-    plate = box(fx - 210, fx + 20, -150, 150, FLOOR_Z + 12, FLOOR_Z + 22)
+    plate = box(fx - 170, fx + 20, -150, 150, FLOOR_Z + 12, FLOOR_Z + 22)
     pedals = [box(fx - 40, fx - 15, y - 30, y + 30, FLOOR_Z + 22, FLOOR_Z + 300) for y in (-60, 70)]
     mcs = [cyl_x(fx - 120, y, FLOOR_Z + 120, 18, 120) for y in (-90, -30)]
     pedal = Part("pedal box (GP200 MCs, balance bar)", cq.Compound.makeCompound([plate] + pedals + mcs), 5.0, "#e74c3c")
@@ -357,7 +371,7 @@ def driver_and_controls() -> list[Part]:
     base = box(HIP[0] - 150, HIP[0] + 120, -(HIP_HALF - 10), HIP_HALF - 10, FLOOR_Z + 15, FLOOR_Z + 60)
     bx = HIP[0] + CHEST_D / 2 + 5
     back = cq.Solid.makeBox(25, 2 * (HIP_HALF - 10), 600, cq.Vector(bx, -(HIP_HALF - 10), FLOOR_Z + 60))
-    back = back.rotate(cq.Vector(bx, 0, FLOOR_Z + 60), cq.Vector(bx, 1, FLOOR_Z + 60), 14)
+    back = back.rotate(cq.Vector(bx, 0, FLOOR_Z + 60), cq.Vector(bx, 1, FLOOR_Z + 60), RECLINE_DEG)
     seat = Part("seat + harness", cq.Compound.makeCompound([base, back]), 6.0, "#7f8c8d")
     return [driver, steer, pedal, seat]
 
@@ -374,7 +388,7 @@ def systems() -> list[Part]:
             walls.append(box(X_MH - 20 - MOD_L, X_MH - 20, min(y, y + s * 3), max(y, y + s * 3), FLOOR_Z, FLOOR_Z + 15 + MOD_W + 20))
     parts.append(Part("firewalls", cq.Compound.makeCompound(walls), 4.0, "#ecf0f1"))
     # HV box: contactors (EV200 x2), main fuse, IMD, BMS -- right side behind the hoop
-    parts.append(Part("HV box (EV200s, fuse, IMD, Orion)", box(X_MH + 40, X_MH + 260, -340, -200, FLOOR_Z + 20, FLOOR_Z + 200), 6.0, "#c0392b"))
+    parts.append(Part("HV box (EV200s, fuse, IMD, Orion)", box(X_MH + 40, X_MH + 260, -370, -240, FLOOR_Z + 50, FLOOR_Z + 230), 6.0, "#c0392b"))
     # cooling: radiator in the left pod flow behind the hoop, pump below
     parts.append(Part("radiator + fan", box(X_MH + 60, X_MH + 340, 300, 340, FLOOR_Z + 80, FLOOR_Z + 330), 4.0, "#3498db"))
     parts.append(Part("coolant pump EBP40", cyl_x(X_MH + 200, 240, FLOOR_Z + 50, 35, 120), 1.2, "#3498db"))
@@ -403,7 +417,7 @@ def aero() -> list[Part]:
     tire_rear = WHEELBASE + WHEEL_R
     # nose cone: loft from the bulkhead box to a rounded tip ahead of it
     nose = (
-        cq.Workplane("YZ", origin=(X_BH, 0, 0))
+        cq.Workplane("YZ", origin=(X_BH - TUBE_D, 0, 0))
         .center(0, 220)
         .rect(360, 340)
         .workplane(offset=-260)
@@ -417,8 +431,8 @@ def aero() -> list[Part]:
     w_out = frame_y(X_MH) + 40
     for s in (1, -1):
         y0, y1 = sorted((s * (FRAME_HIP_HALF - 10), s * w_out))
-        outer = box(X_FH + 40, X_MH + 120, y0, y1, RIDE_H + 10, FLOOR_Z + MOD_W + 60)
-        pods.append(outer.cut(box(X_FH + 37, X_MH + 117, y0 + 3, y1 - 3, RIDE_H + 13, FLOOR_Z + MOD_W + 57)))
+        outer = box(X_FH + 40, X_MH + 20, y0, y1, RIDE_H + 10, FLOOR_Z + MOD_W + 60)
+        pods.append(outer.cut(box(X_FH + 37, X_MH + 17, y0 + 3, y1 - 3, RIDE_H + 13, FLOOR_Z + MOD_W + 57)))
     body = cq.Compound.makeCompound([nose] + pods)
     parts.append(Part("bodywork (nose, side pods)", body, 7.0, "#dfe6e9"))
     # undertray: flat floor between the wheels, then diffuser tunnels rising behind the side pods
@@ -532,6 +546,9 @@ def run(layout: str, aero_mode: str = "floor") -> None:
     print(f"overall: L {bb.xlen:.0f} x W {bb.ylen:.0f} x H {bb.zlen:.0f} mm")
     n = nodes()
     print(f"cockpit frame half-width at main hoop: {n['mh_lo'][1]:.0f} mm")
+    (bx, _, bz), (fx, _, fz) = n["mh_br"], n["rbr"]
+    ang = math.degrees(math.atan2(fx - bx, bz - fz))
+    print(f"main hoop top z={n['mh_top'][2]:.0f}; brace {math.dist(n['mh_br'], n['rbr']):.0f} mm long at {ang:.0f} deg to the hoop (FS >= 30)")
     fit_check(n)
 
 
