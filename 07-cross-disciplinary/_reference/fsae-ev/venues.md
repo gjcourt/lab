@@ -13,6 +13,7 @@ and "Unclear" below rests on listings and search snippets. Nobody was contacted.
 | Davis Motorsports Club                        | Autocross | ~1.5 h   | Unclear                  | Wiki describes classes from "bone stock to formula racers and karts" (secondary source)                |
 | Golden Gate Lotus Club                        | Autocross | —        | Unclear                  | Lotus-focused; open-wheel policy unknown                                                               |
 | Other Thunderhill/Sonoma track-day organizers | Track day | —        | Often no                 | Typical listings: "no open-wheel 'formula' cars", "Fenders required"                                   |
+| Laguna Seca track-day organizers              | Track day | ~2 h     | No                       | Speed SF, Nor Cal Shelby, Exclusive Track Days: "open wheels not allowed"; 90–105 dB limits by day     |
 | PCA Zone 7                                    | Autocross | —        | No                       | Porsche only                                                                                           |
 
 - **SCCA SF Region 2026 Solo dates** at Crows Landing: Mar 14–15, Apr 11–12, May 15–16, Jul 18–19,
@@ -24,6 +25,11 @@ and "Unclear" below rests on listings and search snippets. Nobody was contacted.
 - **Insurance:** track policies generally cover your own car, not liability; Hagerty's HPDE cover is
   for driver-education events. Nothing found on homebuilt or EV eligibility.
 - **Precedent:** none found of a homebuilt or ex-FSAE EV at a NorCal public event.
+
+**George, 2026-12-06: autocross and private tracks are the main options.** Laguna Seca and Sonoma
+are out for now: Laguna organizers bar open-wheel cars, and Sonoma open testing needs a competition
+licence and a car built to SCCA Pro Racing rules. Neither track lists anything EV-specific; SCCA's
+common EV ruleset (SCREV) is the nearest written standard.
 
 ## Approach first
 

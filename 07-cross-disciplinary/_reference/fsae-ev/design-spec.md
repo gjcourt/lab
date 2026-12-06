@@ -336,6 +336,8 @@ George decides these; the spec does not assume an answer.
 - **D3. Wheel size:** decided 2026-12-05: 13".
 - **D4. Rules posture:** follow the FSAE EV rules wherever they apply, or treat them as guidance?
 - **D5. Venues:** which autocross / track-day organizations, and do they accept a homebuilt EV?
+  **George, 2026-12-06: autocross and private tracks are the main options**; Laguna Seca and Sonoma
+  open days are out (open-wheel bans, competition licence). See [venues.md](venues.md).
 - **D6. Driver fit:** decided 2026-12-05: fit drivers 5'7"–6'2" (1702–1880 mm), up to 220 lb. George
   is 5'7", ~200 lb. The prototype model shows the 6'2" driver clears the hoop line by ~57 mm (FSAE
   ≥ 50) and the range needs ~100 mm of pedal-box adjustment. Still needed: measurements from a tall
