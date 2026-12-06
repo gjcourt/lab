@@ -40,7 +40,11 @@ message mapping was found; expect to configure it by hand.
 support, and the charger stops if CAN goes quiet for 5 s
 ([Orion](https://www.orionbms.com/charger-integration/interfacing-elcon/)). 3.3 kW runs on a 120 V
 or 240 V circuit and charges overnight; 6.6 kW needs a 240 V / 40 A circuit and allows a mid-day
-recharge at the track. Choice depends on where it charges (Open decision D7).
+recharge at the track.
+
+**Decided 2026-12-06: 6.6 kW, charging on 240 V** (George). At 240 V it draws ~28–30 A, so it wants
+a 40 A circuit (continuous load ≤ 80% of the breaker). On a 30 A circuit, have the Orion cap the
+charge current to ~24 A input (~5.5 kW, ~4 h).
 
 ## LV power
 
@@ -77,7 +81,7 @@ recharge at the track. Choice depends on where it charges (Open decision D7).
 - Quote: Bender IR155-3204 (US distributor), Elcon 96 V CAN charger in US stock.
 - Confirm a 12 V coil option for the EV200 and the FWH-600A curve at 550 A.
 - Map Orion's CAN current-limit messages to the Sevcon's BMS-limit objects.
-- Decide where it charges (120 V or 240 V) to choose the charger size.
+- Confirm the 240 V circuit's breaker size (40 A for full 6.6 kW).
 
 ## Sources
 

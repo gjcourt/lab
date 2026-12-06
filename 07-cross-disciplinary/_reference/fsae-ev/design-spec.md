@@ -270,16 +270,16 @@ quotes. **The recommended picks total well over $20k; only the budget picks clos
 | ------------------------------------------------ | -------------------------------------------- | ------------- | ------------------------------- | ------------ | ---------------------------------------------------- |
 | Motor + controller                               | ME1616 + Sevcon Gen4 S6                      | ~$2,500–3,800 | Same                            | ~$2,500      | [motor-options.md](motor-options.md)                 |
 | Battery (4 Tesla modules)                        | New-warranty modules                         | ~$5,200       | Reclaimed modules               | ~$2,800      | [battery-options.md](battery-options.md)             |
-| BMS, HV safety, charger, DC-DC, cooling          | Orion, Bender, EV200s, 6.6 kW charger        | ~$6,300       | Same parts, 3.3 kW charger      | ~$4,000      | [hv-systems-options.md](hv-systems-options.md)       |
+| BMS, HV safety, charger, DC-DC, cooling          | Orion, Bender, EV200s, 6.6 kW charger        | ~$6,300       | Same parts (6.6 kW charger)     | ~$5,100      | [hv-systems-options.md](hv-systems-options.md)       |
 | Hubs, uprights, wheels                           | RCV hubs, Pegasus/outsourced uprights, Braid | ~$6,500       | RCV hubs, quad knuckles, Keizer | ~$4,000      | [uprights-options.md](uprights-options.md)           |
 | Tires (4) _(est.)_                               | 20.5×7-13                                    | ~$900         | Same                            | ~$900        | —                                                    |
 | Diff, chain, axles                               | Taylor MK4 + RCV/Taylor axles                | ~$4,500       | Spool + RZR axles               | ~$1,000      | [drivetrain-options.md](drivetrain-options.md)       |
 | Brakes, dampers, steering, pedals, harness, seat | GP200, Öhlins, Kaz                           | ~$6,900       | PS-1, Öhlins, Kaz               | ~$5,500      | [chassis-parts-options.md](chassis-parts-options.md) |
 | Frame tube, rod ends, wishbone tube _(est.)_     |                                              | ~$2,000       |                                 | ~$1,000      | —                                                    |
 | LV electronics, dash, logging, wiring _(est.)_   |                                              | ~$1,500       |                                 | ~$800        | —                                                    |
-| **Total (excluding tools and contingency)**      |                                              | **~$36,000**  |                                 | **~$22,500** |                                                      |
+| **Total (excluding tools and contingency)**      |                                              | **~$36,000**  |                                 | **~$23,600** |                                                      |
 
-- **The gap is ~$2,500 even on budget picks, before the 15% contingency.** The biggest levers: used
+- **The gap is ~$3,600 even on budget picks, before the 15% contingency.** The biggest levers: used
   Öhlins or used dampers from a retired FSAE car (~$1,500), and buying a used FSAE car as a donor
   for hubs, uprights, rack, brakes and dampers (D8; see the
   [price survey](used-car-price-survey.md): used ICE cars were seen at ~$500–7,000, often less than
