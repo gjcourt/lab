@@ -41,18 +41,21 @@ MOTOR_D, MOTOR_L, MOTOR_MASS = 280.0, 178.0, 24.0
 CTRL_DIMS, CTRL_MASS = (330.0, 280.0, 90.0), 6.6
 
 # --- Placeholders (NOT sourced; replace once D6 is decided) ----------------
-# Driver (D6): George, 5'7" (1702 mm), ~200 lb (91 kg), 2026-12-05.
-# Seated height, leg length and hip width are DERIVED from stature with typical
-# adult proportions, not measured. Replace with measurements when available.
-DRIVER_MASS = 91.0
-STATURE = 1702.0
-SEATED_HEIGHT = 0.52 * STATURE  # seat surface to top of head (est.)
-LEG_LEN = 0.59 * STATURE  # hip joint to sole, legs extended (est.)
+# Driver (D6): the car must fit drivers 5'7" to 6'2" (1702-1880 mm), up to
+# 220 lb (100 kg) (George, 2026-12-05). Seated height, leg length and hip width
+# are DERIVED from stature with typical adult proportions, not measured.
+# The frame is sized for the largest driver; the fit check runs both ends.
+DRIVERS = {
+    "small (5'7\", 200 lb)": (1702.0, 91.0, 215.0),  # stature mm, mass kg, seated hip half-width mm (est.)
+    "large (6'2\", 220 lb)": (1880.0, 100.0, 225.0),
+}
+STATURE, DRIVER_MASS, HIP_HALF = DRIVERS["large (6'2\", 220 lb)"]  # set per driver by set_driver()
+FRAME_HIP_HALF = max(h for _, _, h in DRIVERS.values())  # cockpit width uses the widest driver
+SEATED_FRAC, LEG_FRAC = 0.52, 0.59  # seat-to-head-top and hip-to-sole as fractions of stature (est.)
 HELMET_R = 150.0
 
 LAYOUTS = ("rear_stack", "side_pods")
 LAYOUT = "rear_stack"  # set by main()
-HIP_HALF = 215.0  # half of an estimated ~430 mm seated hip width at 200 lb (est.)
 TUBE_D = 25.4  # 1.0 in placeholder; FSAE minimums vary by member
 FLOOR_Z = 60.0  # frame bottom rail height (ground clearance placeholder)
 
@@ -138,7 +141,7 @@ def nodes() -> dict:
     n = dict(NODES)
     if LAYOUT == "side_pods":
         # widen the cockpit so two edge-on modules fit each side of the driver
-        w = HIP_HALF + 2 * MOD_T + 6 + TUBE_D / 2 + 15
+        w = FRAME_HIP_HALF + 2 * MOD_T + 6 + TUBE_D / 2 + 15
         for k in ("fh_lo", "fh_mid", "mh_lo", "mh_mid"):
             x, _, z = n[k]
             n[k] = (x, w, z)
@@ -176,7 +179,7 @@ def battery() -> list[Part]:
         i = 0
         for s in (1, -1):
             for k in range(2):
-                y_in = HIP_HALF + k * (MOD_T + 6)
+                y_in = FRAME_HIP_HALF + k * (MOD_T + 6)
                 y0, y1 = sorted((s * y_in, s * (y_in + MOD_T)))
                 i += 1
                 parts.append(Part(f"module {i}", box(x0, x1, y0, y1, z0, z0 + MOD_W), MOD_MASS, "#c0392b"))
@@ -237,16 +240,29 @@ TORSO_DIR = cq.Vector(0.25, 0, 1).normalized()  # ~14 deg recline
 HIP = (X_MH - 180, 0, FLOOR_Z + 120)
 
 
+def set_driver(key: str) -> None:
+    global STATURE, DRIVER_MASS, HIP_HALF
+    STATURE, DRIVER_MASS, HIP_HALF = DRIVERS[key]
+
+
+def seated_height() -> float:
+    return SEATED_FRAC * STATURE
+
+
+def leg_len() -> float:
+    return LEG_FRAC * STATURE
+
+
 def head_center() -> cq.Vector:
-    return cq.Vector(*HIP) + TORSO_DIR * (SEATED_HEIGHT - 2 * HELMET_R + 40)
+    return cq.Vector(*HIP) + TORSO_DIR * (seated_height() - 2 * HELMET_R + 40)
 
 
 def driver_and_controls() -> list[Part]:
     # Seated envelope from STATURE (D6): hips at the main-hoop side, legs toward the bulkhead.
-    torso = cq.Solid.makeCylinder(HIP_HALF - 15, SEATED_HEIGHT - 2 * HELMET_R, cq.Vector(*HIP), TORSO_DIR)
+    torso = cq.Solid.makeCylinder(HIP_HALF - 15, seated_height() - 2 * HELMET_R, cq.Vector(*HIP), TORSO_DIR)
     head = cq.Solid.makeSphere(HELMET_R, head_center(), angleDegrees1=-90, angleDegrees2=90)
-    legs = cq.Solid.makeCylinder(110, LEG_LEN, cq.Vector(*HIP), cq.Vector(-1, 0, 0.18).normalized())
-    driver = Part("driver envelope (George, derived)", cq.Compound.makeCompound([torso, head, legs]), DRIVER_MASS, "#2980b9")
+    legs = cq.Solid.makeCylinder(110, leg_len(), cq.Vector(*HIP), cq.Vector(-1, 0, 0.18).normalized())
+    driver = Part("driver envelope (derived)", cq.Compound.makeCompound([torso, head, legs]), DRIVER_MASS, "#2980b9")
     wheel = Part(
         "steering wheel",
         cq.Solid.makeCylinder(130, 25, cq.Vector(X_FH + 140, 0, 520), cq.Vector(1, 0, 0.3).normalized()),
@@ -326,14 +342,26 @@ def run(layout: str) -> None:
     print(f"overall: L {bb.xlen:.0f} x W {bb.ylen:.0f} x H {bb.zlen:.0f} mm")
     n = nodes()
     print(f"cockpit frame half-width at main hoop: {n['mh_lo'][1]:.0f} mm")
-    # Helmet clearance to the line joining the front- and main-hoop tops (FSAE asks >= 50 mm)
+    fit_check(n)
+
+
+def fit_check(n: dict) -> None:
+    """Helmet clearance to the line joining the front- and main-hoop tops (FSAE asks >= 50 mm)
+    and pedal room, for each end of the driver range."""
     (x1, _, z1), (x2, _, z2) = n["fh_top"], n["mh_top"]
-    hc = head_center()
-    line_z = z1 + (z2 - z1) * (hc.x - x1) / (x2 - x1)
-    print(f"helmet top z={hc.z + HELMET_R:.0f}; hoop line at helmet x z={line_z:.0f}; clearance {line_z - hc.z - HELMET_R:.0f} mm")
-    print(f"helmet top below main hoop top by {z2 - hc.z - HELMET_R:.0f} mm")
-    legs_end_x = HIP[0] - LEG_LEN * 0.984
-    print(f"feet reach x={legs_end_x:.0f}; front bulkhead at x={X_BH:.0f} ({legs_end_x - X_BH:.0f} mm spare for pedals)")
+    feet = {}
+    for key in DRIVERS:
+        set_driver(key)
+        hc = head_center()
+        line_z = z1 + (z2 - z1) * (hc.x - x1) / (x2 - x1)
+        feet[key] = HIP[0] - leg_len() * 0.984
+        print(
+            f"  {key:22s} helmet clearance {line_z - hc.z - HELMET_R:4.0f} mm to hoop line,"
+            f" {z2 - hc.z - HELMET_R:4.0f} mm below main hoop top;"
+            f" feet {feet[key] - X_BH:4.0f} mm short of bulkhead"
+        )
+    print(f"  pedal-box (or seat) adjustment needed: {max(feet.values()) - min(feet.values()):.0f} mm")
+    set_driver("large (6'2\", 220 lb)")
 
 
 def main() -> None:

@@ -37,18 +37,18 @@ multi-motor, driverless, and competing in an FSAE event (that needs a university
 
 ## 2. Top-level requirements
 
-| ID  | Requirement                                                                                                            | Target / note                                                                              |
-| --- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| R1  | Fits one driver of George's size, with helmet clearance to the roll-hoop line per FSAE rules                           | Driver measurements needed (Open decision D6)                                              |
-| R2  | **30 min** of continuous driving at pace on one charge is the floor; 60 min is nice to have (George, 2026-12-05; §7.1) | _(estimate)_ ≥ ~10 kWh; ~19 kWh for 60 min                                                 |
-| R3  | Wheelbase longer than a typical FSAE car (George, 2026-12-05), for stability and room for a bigger pack                | _(target)_ ~1650–1750 mm (FSAE min 1525 mm); track ~1200–1250 mm                           |
-| R4  | Vehicle mass without driver                                                                                            | _(target)_ ≤ 300 kg with the 30-min pack; economy parts make this heavier than FSAE (§3.1) |
-| R5  | Four-wheel hydraulic brakes, two independent circuits, able to lock all four wheels                                    | FSAE brake test                                                                            |
-| R6  | Every HV safety function in §8 implemented and tested before first power-up                                            | Hard gate                                                                                  |
-| R7  | Logs all vehicle signals to onboard storage and streams a live subset                                                  | George's strength; see §9                                                                  |
-| R8  | Transportable on a small trailer; two people can push it                                                               |                                                                                            |
-| R10 | Total build budget **up to $20,000** (George, 2026-12-05; raised from $10,000)                                         | §12                                                                                        |
-| R9  | Maintainable at home: no exotic tooling for routine work                                                               |                                                                                            |
+| ID  | Requirement                                                                                                                          | Target / note                                                                              |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| R1  | Fits drivers 5'7"–6'2" (1702–1880 mm), up to 220 lb, with helmet clearance to the roll-hoop line per FSAE rules (George, 2026-12-05) | Adjustable pedal box (~100 mm); frame sized for the largest driver (D6)                    |
+| R2  | **30 min** of continuous driving at pace on one charge is the floor; 60 min is nice to have (George, 2026-12-05; §7.1)               | _(estimate)_ ≥ ~10 kWh; ~19 kWh for 60 min                                                 |
+| R3  | Wheelbase longer than a typical FSAE car (George, 2026-12-05), for stability and room for a bigger pack                              | _(target)_ ~1650–1750 mm (FSAE min 1525 mm); track ~1200–1250 mm                           |
+| R4  | Vehicle mass without driver                                                                                                          | _(target)_ ≤ 300 kg with the 30-min pack; economy parts make this heavier than FSAE (§3.1) |
+| R5  | Four-wheel hydraulic brakes, two independent circuits, able to lock all four wheels                                                  | FSAE brake test                                                                            |
+| R6  | Every HV safety function in §8 implemented and tested before first power-up                                                          | Hard gate                                                                                  |
+| R7  | Logs all vehicle signals to onboard storage and streams a live subset                                                                | George's strength; see §9                                                                  |
+| R8  | Transportable on a small trailer; two people can push it                                                                             |                                                                                            |
+| R10 | Total build budget **up to $20,000** (George, 2026-12-05; raised from $10,000)                                                       | §12                                                                                        |
+| R9  | Maintainable at home: no exotic tooling for routine work                                                                             |                                                                                            |
 
 ## 3. Vehicle architecture
 
@@ -300,8 +300,10 @@ George decides these; the spec does not assume an answer.
 - **D3. Wheel size:** 10" or 13"?
 - **D4. Rules posture:** follow the FSAE EV rules wherever they apply, or treat them as guidance?
 - **D5. Venues:** which autocross / track-day organizations, and do they accept a homebuilt EV?
-- **D6. Driver fit:** George is 5'7" (1702 mm), ~200 lb (2026-12-05). Still needed: seated height,
-  leg length (hip to heel), shoulder and hip width, to replace the stature-derived estimates.
+- **D6. Driver fit:** decided 2026-12-05: fit drivers 5'7"–6'2" (1702–1880 mm), up to 220 lb. George
+  is 5'7", ~200 lb. The prototype model shows the 6'2" driver clears the hoop line by ~110 mm and
+  the range needs ~100 mm of pedal-box adjustment. Still needed: measurements from a tall driver
+  (seated height, hip to heel, shoulder width) to replace the stature-derived estimates.
 - **D7. Workspace, tools, welding:** where is it built, which tools exist, and how much welding is
   outsourced (§4)?
 - **D8. Buy vs build:** decided after the price survey. A used car could also be a reference to
