@@ -57,8 +57,9 @@ HELMET_R = 150.0
 LAYOUTS = ("rear_stack", "side_pods")
 LAYOUT = "rear_stack"  # set by main()
 TUBE_D = 25.4  # 1.0 in OD; walls per FS T 3.2 by member role (frame_fea.py)
-FRAME_MASS_KG = 63.1  # frame_fea.py sized result (50.5 kg tube, after lighten.py) incl. 25% for nodes and brackets
+FRAME_MASS_KG = 63.0  # frame_fea.py sized result (50.4 kg tube, after lighten.py) incl. 25% for nodes and brackets
 FLOOR_Z = 60.0  # frame bottom rail height (ground clearance placeholder)
+SEAT_RAISE = 10.0  # seat and side-pod modules lifted to clear the floor diagonals (DIAG) with a tray under them
 
 
 @dataclass
@@ -96,7 +97,7 @@ def mirror(pts):
 X_BH, X_FH, X_MH, X_RB = -585.0, 420.0, 1160.0, WHEELBASE + 200
 RECLINE_DEG = 28.0  # seat-back recline from vertical (FSAE cars are often 30+)
 MH_TOP_Z = 1100.0  # main hoop top; set from the 6'2" helmet line (FS T 3.x, >= 50 mm)
-SHOULDER_Z = 715.0  # shoulder-harness bar height (est.; set from real driver shoulders)
+SHOULDER_Z = 715.0 + SEAT_RAISE  # shoulder-harness bar height (est.; set from real driver shoulders)
 HARNESS_Y = 102.0
 TRUSS_Y = 150.0  # harness-truss plane behind the hoop: clears the chain (y 95) and motor
 BRACE_X = 1560.0  # where the main hoop braces land on the upper rear rail
@@ -188,6 +189,10 @@ MEMBERS = [
     ("rkr", "rbr"),
     ("rkr", "rb_hi"),
 ]
+# Cockpit floor zig-zag (one tube per bay, not mirrored): without it the floor bays carry shear by
+# bending and were the most-stressed tubes in the frame (174 MPa); with it they drop below 100 MPa
+# for no net mass once the frame is re-sized (George, 2026-12-06).
+DIAG = [("fh_lo_L", "sm_lo_R"), ("sm_lo_R", "mh_lo_L")]
 CROSS = ["bh_lo", "bh_hi", "ff_lo", "fa_lo", "fr_lo", "fh_lo", "fh_mid", "fh_top", "sm_lo", "mlc", "hb", "mh_top", "rc", "ra_lo", "ra_hi", "rb_lo", "rb_hi"]
 
 
@@ -236,6 +241,12 @@ def nodes() -> dict:
     return n
 
 
+def side_node(n: dict, k: str) -> tuple[float, float, float]:
+    """Node "name_L" / "name_R" from nodes() (which holds the left side)."""
+    x, y, z = n[k[:-2]]
+    return (x, y if k.endswith("_L") else -y, z)
+
+
 def frame() -> tuple[cq.Shape, float]:
     NODES = nodes()
     tubes, length = [], 0.0
@@ -251,6 +262,10 @@ def frame() -> tuple[cq.Shape, float]:
         x, y, z = NODES[k]
         tubes.append(tube((x, y, z), (x, -y, z)))
         length += 2 * y
+    for a, b in DIAG:
+        pa, pb = (side_node(NODES, k) for k in (a, b))
+        tubes.append(tube(pa, pb))
+        length += math.dist(pa, pb)
     # Sized by frame_fea.py (2026-12-06): 48.2 kg of tube, +25% for nodes, gussets, brackets
     mass = FRAME_MASS_KG
     return cq.Compound.makeCompound(tubes), mass
@@ -263,7 +278,7 @@ def battery() -> list[Part]:
     if LAYOUT == "side_pods":
         x1 = X_MH - 20
         x0 = x1 - MOD_L
-        z0 = FLOOR_Z + 15
+        z0 = FLOOR_Z + SEAT_RAISE + 15
         i = 0
         for s in (1, -1):
             for k in range(2):
@@ -396,7 +411,7 @@ def corners() -> list[Part]:
 
 
 TORSO_DIR = cq.Vector(math.sin(math.radians(RECLINE_DEG)), 0, math.cos(math.radians(RECLINE_DEG)))
-HIP = (X_MH - 465, 0, FLOOR_Z + 120)  # shoulders stay ahead of the main hoop at this recline
+HIP = (X_MH - 465, 0, FLOOR_Z + SEAT_RAISE + 120)  # shoulders stay ahead of the main hoop at this recline
 CHEST_D = 260.0  # torso depth front-to-back (est.)
 LEG_DIR = cq.Vector(-1, 0, 0.18).normalized()
 WHEEL_C = cq.Vector(X_FH + 140, 0, 560)
@@ -442,10 +457,10 @@ def driver_and_controls() -> list[Part]:
     mcs = [cyl_x(fx - 120, y, FLOOR_Z + 120, 18, 120) for y in (-90, -30)]
     pedal = Part("pedal box (GP200 MCs, balance bar)", cq.Compound.makeCompound([plate] + pedals + mcs), 5.0, "#e74c3c")
     # seat: base and reclined back panel
-    base = box(HIP[0] - 150, HIP[0] + 120, -(HIP_HALF - 10), HIP_HALF - 10, FLOOR_Z + 15, FLOOR_Z + 60)
-    bx = HIP[0] + CHEST_D / 2 + 5
-    back = cq.Solid.makeBox(25, 2 * (HIP_HALF - 10), 600, cq.Vector(bx, -(HIP_HALF - 10), FLOOR_Z + 60))
-    back = back.rotate(cq.Vector(bx, 0, FLOOR_Z + 60), cq.Vector(bx, 1, FLOOR_Z + 60), RECLINE_DEG)
+    base = box(HIP[0] - 150, HIP[0] + 120, -(HIP_HALF - 10), HIP_HALF - 10, FLOOR_Z + SEAT_RAISE + 15, FLOOR_Z + SEAT_RAISE + 60)
+    bx, bz = HIP[0] + CHEST_D / 2 + 5, FLOOR_Z + SEAT_RAISE + 60
+    back = cq.Solid.makeBox(25, 2 * (HIP_HALF - 10), 600, cq.Vector(bx, -(HIP_HALF - 10), bz))
+    back = back.rotate(cq.Vector(bx, 0, bz), cq.Vector(bx, 1, bz), RECLINE_DEG)
     seat = Part("seat + harness", cq.Compound.makeCompound([base, back]), 6.0, "#7f8c8d")
     return [driver, steer, pedal, seat]
 

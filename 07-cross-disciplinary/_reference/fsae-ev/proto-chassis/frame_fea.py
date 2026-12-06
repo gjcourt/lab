@@ -118,6 +118,8 @@ def build_model():
             members.append((a + s, bb, role))
     for k in c.CROSS:
         members.append((k + "_L", k + "_R", CROSS_ROLE.get(k, "other")))
+    for a, b in c.DIAG:
+        members.append((a, b, "other"))
     for a, b, role in EXTRA:
         members.append((a, b, role))
     # subdivide each member so loads can land mid-member and stresses are sampled

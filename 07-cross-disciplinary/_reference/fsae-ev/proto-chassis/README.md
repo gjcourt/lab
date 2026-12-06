@@ -61,7 +61,7 @@ figures use the largest driver (6'2", 100 kg).
 
 | Aero package                                            | Car mass | With driver | Front/rear (with driver) | CG height |
 | ------------------------------------------------------- | -------- | ----------- | ------------------------ | --------- |
-| **floor**: nose, side-pod fairings, undertray, diffuser | ~341 kg  | ~441 kg     | **51/49**                | ~311 mm   |
+| **floor**: nose, side-pod fairings, undertray, diffuser | ~341 kg  | ~441 kg     | **51/49**                | ~314 mm   |
 | **full**: floor + optional front and rear wings         | ~353 kg  | ~453 kg     | **51/49**                | ~317 mm   |
 
 Every aero device sits inside the FS 2026 T 8 envelope (checked from the model's bounding boxes):
@@ -90,12 +90,12 @@ for the largest; the model checks both ends.
 
 | Driver                 | Helmet to hoop line (FSAE ≥ 50 mm) | Helmet below main hoop top | Feet short of bulkhead |
 | ---------------------- | ---------------------------------- | -------------------------- | ---------------------- |
-| 5'7" (1702 mm), 91 kg  | ~125 mm                            | ~218 mm                    | ~292 mm                |
-| 6'2" (1880 mm), 100 kg | ~67 mm                             | ~136 mm                    | ~188 mm                |
+| 5'7" (1702 mm), 91 kg  | ~115 mm                            | ~208 mm                    | ~292 mm                |
+| 6'2" (1880 mm), 100 kg | ~57 mm                             | ~126 mm                    | ~188 mm                |
 
-- **The 6'2" driver clears the helmet line by ~67 mm** (FSAE ≥ 50). The hoop line is the rollover
-  "roof": upside down, the hoops touch the ground, so the helmet must sit under the line joining
-  their tops.
+- **The 6'2" driver clears the helmet line by ~57 mm** (FSAE ≥ 50); the seat sits 10 mm up to clear
+  the floor diagonals (below). The hoop line is the rollover "roof": upside down, the hoops touch
+  the ground, so the helmet must sit under the line joining their tops.
 - **Seat reclined to 28°** (was 14°) and moved 135 mm forward; the front bulkhead moved forward to
   match. This lowered the helmet enough for the **main hoop to drop 110 mm to 1100 mm** (1080 mm is
   the minimum for the 6'2" driver; 20 mm is kept as margin for the stature-based estimates).
@@ -134,7 +134,7 @@ inner point were tuned to spec §5's targets.
   axle. The outsourced or Pegasus upright has to match it, or the tuning re-runs on the real part
   (`suspension.py --tune`).
 
-**Link loads** (contact-patch loads through the six links; 441 kg car with driver, CG 311 mm, half
+**Link loads** (contact-patch loads through the six links; 441 kg car with driver, CG 314 mm, half
 the lateral transfer on each axle):
 
 | Case                            | Largest link load, front | Largest link load, rear |
@@ -167,12 +167,12 @@ sprung mass (inertia relief; a 3-2-1 support takes only a residual of < 1 kN·m)
 
 | Case                                                            | Worst joint |
 | --------------------------------------------------------------- | ----------- |
-| Harness: 13 kN forward per shoulder mount, 0–20° down (T 4.5.3) | 173 MPa     |
-| Torsion: 1000 Nm, rear pickups fixed                            | ~3,800 Nm/° |
-| 3 g bump                                                        | 172 MPa     |
-| 1.5 g cornering                                                 | 133 MPa     |
-| 1.5 g braking                                                   | 111 MPa     |
-| 1.2 g braking + 1.2 g cornering                                 | 174 MPa     |
+| Harness: 13 kN forward per shoulder mount, 0–20° down (T 4.5.3) | 177 MPa     |
+| Torsion: 1000 Nm, rear pickups fixed                            | ~3,850 Nm/° |
+| 3 g bump                                                        | 173 MPa     |
+| 1.5 g cornering                                                 | 112 MPa     |
+| 1.5 g braking                                                   | 112 MPa     |
+| 1.2 g braking + 1.2 g cornering                                 | 156 MPa     |
 | 0.8 g drive                                                     | 134 MPa     |
 
 All under the 180 MPa welded yield.
@@ -191,8 +191,15 @@ All under the 180 MPa welded yield.
   greedy search then removed seven optional members (truss tubes and the floor cross on the harness
   line) with every case still passing; the rear box was not a candidate, since it carries the motor,
   diff and chain loads the model does not have.
+- **Cockpit floor triangulated** (George, 2026-12-06): one diagonal per floor bay, zig-zag from the
+  front hoop to the main hoop (`DIAG` in chassis.py). Without them the two floor bays carried shear
+  by bending and held the frame's most-stressed tubes (159–174 MPa in braking + cornering); with
+  them those tubes drop to 22–91 MPa, and re-sizing pays for the diagonals (50.4 vs 50.5 kg).
+  Torsion barely moves (3,850 vs 3,831 Nm/°): the floor isn't the torsion path. The seat, the
+  side-pod modules and the shoulder-harness bar go up 10 mm (`SEAT_RAISE`) so the seat and module
+  trays clear the tubes; the side firewalls need a notch where the diagonals cross.
 
-**Mass:** 50.5 kg of tube, **~63 kg** with 25% for nodes, gussets and brackets (first pass ~60 kg on
+**Mass:** 50.4 kg of tube, **~63 kg** with 25% for nodes, gussets and brackets (first pass ~60 kg on
 placeholder loads). Sizing adds only ~1 kg over the rule minimums; the rest is tube length (~51 m).
 
 **Limits:** linear, rigid welded joints, no buckling check, pickup-bracket offsets and the rocker

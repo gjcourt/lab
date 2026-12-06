@@ -337,7 +337,7 @@ George decides these; the spec does not assume an answer.
 - **D4. Rules posture:** follow the FSAE EV rules wherever they apply, or treat them as guidance?
 - **D5. Venues:** which autocross / track-day organizations, and do they accept a homebuilt EV?
 - **D6. Driver fit:** decided 2026-12-05: fit drivers 5'7"–6'2" (1702–1880 mm), up to 220 lb. George
-  is 5'7", ~200 lb. The prototype model shows the 6'2" driver clears the hoop line by ~67 mm (FSAE
+  is 5'7", ~200 lb. The prototype model shows the 6'2" driver clears the hoop line by ~57 mm (FSAE
   ≥ 50) and the range needs ~100 mm of pedal-box adjustment. Still needed: measurements from a tall
   driver (seated height, hip to heel, shoulder width) to replace the stature-derived estimates.
   Measurement sheet: [driver-measurements.md](driver-measurements.md).
