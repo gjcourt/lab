@@ -47,7 +47,7 @@ multi-motor, driverless, and competing in an FSAE event (that needs a university
 | R6  | Every HV safety function in §8 implemented and tested before first power-up                                            | Hard gate                                                                                  |
 | R7  | Logs all vehicle signals to onboard storage and streams a live subset                                                  | George's strength; see §9                                                                  |
 | R8  | Transportable on a small trailer; two people can push it                                                               |                                                                                            |
-| R10 | Total build budget **$10,000** (George, 2026-12-05)                                                                    | §12                                                                                        |
+| R10 | Total build budget **up to $20,000** (George, 2026-12-05; raised from $10,000)                                         | §12                                                                                        |
 | R9  | Maintainable at home: no exotic tooling for routine work                                                               |                                                                                            |
 
 ## 3. Vehicle architecture
@@ -235,9 +235,9 @@ III or better); fire extinguisher suited to lithium batteries; a trailer.
 
 ## 12. Budget
 
-**$10,000 total** (George, 2026-12-05). Every figure below is a rough first-pass estimate to be
-replaced with real quotes in Phase 0. It exists to show whether the budget closes, not to price
-parts.
+**Up to $20,000 total** (George, 2026-12-05; first stated as $10,000, then raised). Every figure
+below is a rough first-pass estimate to be replaced with real quotes in Phase 0. It exists to show
+whether the budget closes, not to price parts.
 
 | Line                                                       | New / mainstream parts _(est.)_ | Salvage-EV route _(est.)_ |
 | ---------------------------------------------------------- | ------------------------------- | ------------------------- |
@@ -250,19 +250,19 @@ parts.
 | Wheels + tires                                             | $800–1,500                      | $800–1,500                |
 | Diff, chain, sprockets, halfshafts                         | $500–1,500                      | $500–1,500                |
 | Seat, harness, safety gear, LV electronics and logging     | $800–1,200                      | $800–1,200                |
-| **Total (excluding tools)**                                | **~$11,000–19,000**             | **~$7,000–14,500**        |
+| **Total (excluding tools)**                                | **~$12,000–21,000**             | **~$8,000–16,500**        |
 
-- **New mainstream parts don't fit $10k.** The motor/controller and battery alone take most of it.
-- **The salvage-EV route can.** A crashed production EV's motor, inverter and battery modules are
-  cheap per kW and per kWh, sold by many salvage yards, and supported by an open-source community
-  (e.g. openinverter.org) that publishes control boards and firmware for them. That matches
-  principle 5. The costs: heavier parts, reverse-engineered control, and used cells whose health
-  must be tested module by module.
-- **Tools are not in the total.** A TIG welder and tube notcher alone could take $1,500–3,000 of the
-  budget if George doesn't own them (D7).
-- **60 min is not affordable at this budget with low mass.** The cells may be cheap on the salvage
-  route, but ~19 kWh of salvage modules is a very heavy pack (§7.1). Design for 30 min; keep space
-  for more modules if testing shows the car carries the weight well.
+- **At $20k, the new-mainstream route fits** in the middle of its range. Recommended: it buys a
+  supported motor/controller pair with a vendor, documentation and spares, which serves principle 5
+  (maintainability) better than reverse-engineered salvage parts.
+- **The salvage route stays as the lever** if quotes come in high: swapping in salvage battery
+  modules alone saves roughly $1,000–1,500.
+- **Hold ~15% contingency** (~$2,500–3,000). First builds always find unplanned parts.
+- **Tools are not in the total.** With laser-cut tubes and MIG (§4), the main tool buys are a MIG
+  welder, fixture table and HV-rated tools, roughly $1,000–2,500 if George owns none of them (D7).
+- **60 min is limited by mass, not money, at $20k.** ~19 kWh is affordable but makes a very heavy
+  pack (§7.1). Design for 30 min; keep space for more modules if testing shows the car carries the
+  weight well.
 
 ## 13. Risks
 
@@ -291,7 +291,8 @@ George decides these; the spec does not assume an answer.
 - **D8. Buy vs build:** decided after the price survey. A used car could also be a reference to
   study, or a donor for parts.
 - **D9. Run time:** decided: 30 min floor, 60 min nice to have (R2).
-- **D10. Budget:** decided: $10,000 (R10). Open: new parts vs salvage-EV route (§12).
+- **D10. Budget:** decided: up to $20,000 (R10). Open: new mainstream vs salvage-EV route (§12; new
+  recommended).
 
 ## References to gather (Phase 0)
 
