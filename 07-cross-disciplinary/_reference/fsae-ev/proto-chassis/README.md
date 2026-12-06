@@ -1,13 +1,18 @@
-# Rolling-chassis packaging prototype (draft 2)
+# Rolling-chassis packaging prototype (draft 3)
 
 A **layout model**, not an engineered frame. Draft 1 (2026-12-06) placed the chosen parts from the
 component write-ups; draft 2 adds aero ([aero-options.md](../aero-options.md)) and a 1750 mm
-wheelbase. It checks that they fit together and estimates mass, weight distribution and CG height.
-Tube sizes, frame nodes and suspension points are still placeholders for spec Phase 2 (frame FEA,
-kinematics).
+wheelbase; draft 3 (2026-12-06) adds suspension kinematics and re-sizes the frame for the real
+suspension loads. It checks that the parts fit, estimates mass, weight distribution and CG height,
+and exports the frame for Onshape.
 
 ```bash
-~/.venvs/cadquery/bin/python chassis.py   # writes out/*.step, *.png (and *.stl, not committed)
+PY=~/.venvs/cadquery/bin/python
+$PY suspension.py        # hard points, kinematics, link loads -> out/suspension.png (--tune re-optimises)
+$PY frame_fea.py         # frame stress analysis and tube sizing
+$PY lighten.py           # greedy removal of optional members (slow, ~7 min)
+$PY chassis.py           # writes out/*.step, *.png (and *.stl, not committed)
+$PY onshape_export.py    # out/onshape/: FeatureScript centrelines, cut list, nodes, frame STEP
 ```
 
 ![side_pods, floor aero](out/proto-chassis-side_pods-floor.png)
@@ -24,7 +29,7 @@ kinematics).
 | Motor            | Motenergy ME1616: 280 mm × 178 mm, 24 kg                                               | Electric MotorSport page |
 | Controller       | Sevcon Gen4 Size 6 on 330 × 280 mm heatsink, ~6.6 kg                                   | Sevcon manual + estimate |
 | Driver           | Range 5'7"–6'2" (1702–1880 mm), up to 100 kg; body dimensions **derived from stature** | George, 2026-12-05       |
-| Frame            | FEA-sized tube, ~60 kg incl. 25% for nodes and brackets                                | Estimate                 |
+| Frame            | FEA-sized tube, ~63 kg incl. 25% for nodes and brackets                                | Estimate                 |
 | Misc             | BMS, wiring, seat, brakes: 20 kg                                                       | Estimate                 |
 
 ## What draft 1 adds
@@ -49,15 +54,15 @@ rail at x = 1560 mm, 704 mm long at 35° to the hoop (FS 2026 T 3.11: attach wit
 top, ≥ 30°, straight, foot triangulated back to the hoop). Draft 1 ran them to the rear bulkhead at
 x = 1950 mm, which made the rear section tall and long and was not required.
 
-## Results (draft 2, side pods)
+## Results (draft 3, side pods)
 
 The rear-stack battery layout is dropped: it was 40/60 against 50/50 for side pods. With-driver
 figures use the largest driver (6'2", 100 kg).
 
 | Aero package                                            | Car mass | With driver | Front/rear (with driver) | CG height |
 | ------------------------------------------------------- | -------- | ----------- | ------------------------ | --------- |
-| **floor**: nose, side-pod fairings, undertray, diffuser | ~338 kg  | ~438 kg     | **50/50**                | ~308 mm   |
-| **full**: floor + optional front and rear wings         | ~350 kg  | ~450 kg     | **50/50**                | ~315 mm   |
+| **floor**: nose, side-pod fairings, undertray, diffuser | ~341 kg  | ~441 kg     | **51/49**                | ~311 mm   |
+| **full**: floor + optional front and rear wings         | ~353 kg  | ~453 kg     | **51/49**                | ~317 mm   |
 
 Every aero device sits inside the FS 2026 T 8 envelope (checked from the model's bounding boxes):
 front wing 610 mm ahead of the front tires (limit 700) and under 250 mm; rear wing top at 1095 mm
@@ -66,12 +71,12 @@ ground (limit 30).
 
 ## What it shows
 
-- **Side pods still win on balance:** 50/50 with the driver, against 40/60 for the rear stack.
-- **Car mass is ~338 kg with the floor package, over the R4 target (≤ 300 kg).** Draft 1 was ~304 kg
-  before bodywork, undertray and the stress-analysis frame. Draft 0's ~268 kg left out brakes,
-  dampers, steering, pedals, seat, firewalls and the HV and cooling parts. The frame (~60 kg, from
-  the stress analysis) and the wheel and tire masses (~9 kg per corner) are estimates; FEA-sized
-  tubes are the place to win the last few kilograms.
+- **Side pods still win on balance:** 51/49 with the driver, against 40/60 for the rear stack.
+- **Car mass is ~341 kg with the floor package, over the R4 target (≤ 300 kg),** and the frame is
+  not where the gap closes: at rule-minimum tube sizes it is already ~49.5 kg of tube, because the
+  car is long (1750 mm wheelbase) and wide (side pods, ~830 mm at the hoops). The real levers are
+  layout-level: the 100 kg of Tesla modules, the side-pod width, and the wheelbase. The 25% node
+  allowance and the wheel and tire masses (~9 kg per corner) are estimates.
 - **The #520 72T sprocket clears the ground by ~118 mm** with the diff raised 40 mm.
 - **Side pods cost cockpit width** (frame half-width ~416 mm at the hoops) and put HV beside the
   driver: they need fire-retardant containers, firewalls and side-impact structure designed around
@@ -103,56 +108,114 @@ for the largest; the model checks both ends.
 - Still estimates from stature. Shoulder width at the main hoop and knee clearance under the
   steering wheel need a tall driver's real measurements.
 
-## Frame stress analysis (first pass, 2026-12-06)
+## Suspension (draft 3, [suspension.py](suspension.py))
+
+![suspension kinematics](out/suspension.png)
+
+Unequal-length double wishbones with pushrods to rockers, all four corners. The solver holds the
+upright (a rigid body) on its two A-arms and tie rod (or rear toe link) and moves it through ±30 mm
+of wheel travel and ±30 mm of rack travel. The inboard heights, upper-arm inboard width and tie-rod
+inner point were tuned to spec §5's targets.
+
+| Corner | Roll centre | Camber gain / roll recovered | Bump steer, ±30 mm | KPI / caster / scrub / trail | Pushrod ratio |
+| ------ | ----------- | ---------------------------- | ------------------ | ---------------------------- | ------------- |
+| Front  | 35 mm       | −1.4° per 25 mm bump / 60%   | 0.07°              | 4.9° / 4.0° / 56 mm / 8 mm   | 0.77          |
+| Rear   | 55 mm       | −1.1° per 25 mm bump / 48%   | < 0.01°            | 5.0° / 1.9° / 52 mm / 5 mm   | 0.73          |
+
+- **Static camber** −1.5° front, −1.0° rear; set at alignment.
+- **Steering:** ~20–24% Ackermann (spec: between parallel and full). The tie-rod inner pivots sit at
+  y ±340 mm, so the rack needs ~680 mm pivot to pivot or rack-end extensions: confirm with Kaz.
+- **Springs:** for 3.0 / 3.2 Hz ride (est. FSAE-typical without big aero), wheel rates of ~46 / 55
+  N/mm (~260 / 315 lb/in springs at 1:1 damper-to-wheel motion, rocker ratio ~1.3–1.4). Roll
+  gradient on springs alone ~0.7°/g, so anti-roll bars stay optional.
+- **Rear clearances:** pushrod 63 mm and arms over 100 mm from the halfshaft axis.
+- **The upright geometry is a target:** ball joints at 120/375 mm (front) and 140/380 mm (rear)
+  above the ground, 60–82 mm inboard of the wheel centre plane, steering arm 70 mm ahead of the
+  axle. The outsourced or Pegasus upright has to match it, or the tuning re-runs on the real part
+  (`suspension.py --tune`).
+
+**Link loads** (contact-patch loads through the six links; 441 kg car with driver, CG 311 mm, half
+the lateral transfer on each axle):
+
+| Case                            | Largest link load, front | Largest link load, rear |
+| ------------------------------- | ------------------------ | ----------------------- |
+| 3 g bump                        | pushrod −4.3 kN          | pushrod −3.8 kN         |
+| 1.5 g cornering                 | lower front leg +4.9 kN  | lower front leg +4.7 kN |
+| 1.5 g braking                   | lower front leg +3.0 kN  | lower front leg +1.6 kN |
+| 1.2 g braking + 1.2 g cornering | lower front leg +6.6 kN  | lower front leg +5.0 kN |
+| 0.8 g drive                     | —                        | toe link +1.8 kN        |
+
+These size the rod ends, the arm tubes and the pickup brackets (not done yet).
+
+## Frame stress analysis (second pass, 2026-12-06)
 
 [frame_fea.py](frame_fea.py) is a beam-element solver (validated against a textbook cantilever) over
 the frame nodes in `chassis.py`. Tubes start at the FS 2026 minimums (T 3.2, Table 4, all 1.0" OD):
-hoops and shoulder bar 2.41 mm wall, impact structure, bulkhead and hoop braces 1.65 mm, supports
-1.25 mm. `size_frame()` then steps a member up only where a joint exceeds the 180 MPa welded yield
-(T 3.2.4).
+hoops and shoulder bar 2.41 mm wall, impact structure, bulkhead, hoop braces and harness-bar bracing
+1.65 mm, everything else 1.25 mm. `size_frame()` then steps a member up only where a joint exceeds
+the 180 MPa welded yield (T 3.2.4). The solver is sparse now (~6 s per full run).
 
 **How FS 2026 judges a tube frame:** by those minimum sizes and the required layouts, documented in
 the SES, not by frame load cases. Checked at layout level: upper side-impact member 240–320 mm above
 the floor (T 3.15.1); hoops near vertical (T 3.9, T 3.10); bulkhead triangulated back to the front
-hoop (T 3.14); main hoop braces within 160 mm of the top at ≥ 30° (T 3.11, now 40 mm and 33°);
+hoop (T 3.14); main hoop braces within 160 mm of the top at ≥ 30° (T 3.11, 40 mm and 33°);
 shoulder-harness mounts 204 mm apart (T 5.5.4, 180–230); batteries inside the side-impact structure.
 
-| Case                                                                                    | Result                         |
-| --------------------------------------------------------------------------------------- | ------------------------------ |
-| Harness: 13 kN forward per shoulder mount, 0–20° down (T 4.5.3), reacted at the pickups | 180 MPa at worst joint, 2.3 mm |
-| Torsion: 1000 Nm, rear pickups fixed                                                    | **~4,600 Nm/deg**              |
-| 3 g bump on 340 kg of sprung mass                                                       | 41 MPa                         |
-| Cornering 1.5 g + braking 1.2 g + 1 g vertical                                          | 101 MPa                        |
+The second pass replaces the first pass's lumped-mass cases with the **suspension loads**: each
+corner's six link forces go into the frame at the pickups, balanced by the inertia of 374 kg of
+sprung mass (inertia relief; a 3-2-1 support takes only a residual of < 1 kN·m).
 
-**What the analysis changed in the frame** (the first pass failed every rollover-type case):
+| Case                                                            | Worst joint |
+| --------------------------------------------------------------- | ----------- |
+| Harness: 13 kN forward per shoulder mount, 0–20° down (T 4.5.3) | 173 MPa     |
+| Torsion: 1000 Nm, rear pickups fixed                            | ~3,800 Nm/° |
+| 3 g bump                                                        | 172 MPa     |
+| 1.5 g cornering                                                 | 133 MPa     |
+| 1.5 g braking                                                   | 111 MPa     |
+| 1.2 g braking + 1.2 g cornering                                 | 174 MPa     |
+| 0.8 g drive                                                     | 134 MPa     |
 
-- A **side-impact mid node** with a vertical and Warren diagonals, so the side impact loads a node,
-  not the middle of a 740 mm tube.
-- A **shoulder-harness bar** at 715 mm with mounts at ±102 mm, braced rearward by a side-view
-  triangle at ±150 mm (clear of the chain and motor) on a **triangulated floor bay behind the hoop**
-  (T 5.5.1: the harness may not hang on the main hoop bracing unbraced).
-- **Main hoop braces** attach 40 mm below the top (was 100).
-- **Rear box:** a vertical and diagonals at the brace station, a top-plane diagonal, and a tube from
-  the brace foot to the rear pickups.
-- **Front axle station:** nodes where the front wishbones mount; the upper cross tube there was
-  dropped because it ran through the driver's shins.
-- **Rear axle station** moved 70 mm forward so the halfshafts pass the frame.
-- Packaging moves forced by the new tubes: controller on top of the rear box, HV box and DC-DC on
-  the left behind the hoop, pump on the right, diffuser starts at the brace station.
+All under the 180 MPa welded yield.
 
-**Sizing stepped up:** main hoop legs below the shoulder bar and the hoop-base cross to the harness
-line (31.75 mm), upper rear rails (31.75 × 3.05 and 25.4 × 2.41), and two supports (25.4 × 2.11).
-These are all harness-case driven: that 26 kN crash load sets the rear bay.
+**What changed in the frame:**
 
-**Mass:** 48.2 kg of tube, ~60 kg with 25% for nodes, gussets and brackets, against the 36 kg
-placeholder. The car is now **~338 kg** (R4 target ≤ 300). Torsional stiffness (~4,600 Nm/deg) is
-well above typical FSAE frames, so there is room to lighten: the harness bay is the first place to
-look (a lighter harness-bar layout would remove the 31.75 mm members).
+- **Every wishbone leg and rocker lands on a node.** The first try put the front pickups mid-rail;
+  bending pushed the front box to 31.75 × 3.05 mm tube and the frame to ~69 kg. The front box now
+  has three stations (x = −200, 0, +200 mm) with verticals and Warren diagonals; its lower rails
+  rise to 95 mm and its upper rails stand 50 mm outboard, to meet the arms.
+- **Rocker towers:** a three-tube tripod at each end carries the rocker pivot.
+- **Rear box:** lower rails raised to 135 mm and the verticals split at 353 mm, so the rear arms
+  also land on nodes; the side diagonals were re-routed to clear the halfshafts.
+- **Lighter harness bay** ([lighten.py](lighten.py)): Table 4 puts only the harness bar and its
+  bracing in the 1.65 mm class, so the rest of the truss behind the seat dropped to 1.25 mm. A
+  greedy search then removed seven optional members (truss tubes and the floor cross on the harness
+  line) with every case still passing; the rear box was not a candidate, since it carries the motor,
+  diff and chain loads the model does not have.
 
-**Limits:** linear, rigid welded joints, no buckling check, placeholder suspension pickups (real
-kinematics will move nodes), lumped masses. Not an SES.
+**Mass:** 50.5 kg of tube, **~63 kg** with 25% for nodes, gussets and brackets (first pass ~60 kg on
+placeholder loads). Sizing adds only ~1 kg over the rule minimums; the rest is tube length (~51 m).
+
+**Limits:** linear, rigid welded joints, no buckling check, pickup-bracket offsets and the rocker
+pivot geometry simplified (the pushrod force goes into the tower node), drivetrain mounting loads
+not modelled, lumped masses. Not an SES.
+
+## Onshape kit (`out/onshape/`)
+
+The Onshape API keys in `~/.config/onshape` were rejected (401), so nothing was created in Onshape.
+[onshape_export.py](onshape_export.py) writes what's needed to rebuild the frame there by hand:
+
+1. Create a Part Studio and a Feature Studio; paste `frame_centrelines.fs` into the Feature Studio.
+2. Add the **07-011 frame centrelines** feature once per tube size (e.g. `25.40x1.65`), then a
+   **Frame** feature per size with a round-tube profile of that OD and wall, selecting that
+   feature's curves. Frame trims and caps the joints and produces the cut list.
+3. `frame.step` imports as a reference; `cut_list.csv` lists every tube with its centreline length.
+
+The FeatureScript is generated; change the Python model and re-export rather than editing it. The
+Onshape free plan makes documents public.
 
 ## Not modelled yet
 
-FSAE tube sizes and proper hoop bracing, real suspension kinematics (pickups are illustrative), the
-battery containers, wiring routes, body panels, and anything inside the HV box.
+Pickup brackets, rod ends and arm tubes; the uprights themselves; drivetrain mounting loads (motor,
+diff, chain tension); buckling; the battery containers; wiring routes; body panels; and anything
+inside the HV box. The diffuser panel needs a relief where the rear lower arms pass through it
+(clash check, ~3 cm³ overlap).

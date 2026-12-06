@@ -8,8 +8,10 @@ frame load cases, so the cases here are the one rule load plus real-world target
   harness    FS T 4.5.3 / T 5.5.2: 13 kN forward at each shoulder-harness mount on the
              shoulder bar, 0-20 deg below horizontal; stress <= 180 MPa (welded yield)
   torsion    1000 Nm about x; rear pickups fixed, couple at the front pickups -> Nm/deg
-  bump_3g    3 g vertical on the sprung masses, reacted at the pickups
-  corner     1.5 g lateral + 1.2 g braking + 1 g vertical on the sprung masses
+  suspension suspension.py's five cases (3 g bump, 1.5 g cornering, 1.5 g braking, 1.2 g
+             braking + 1.2 g cornering, 0.8 g drive): tire loads resolved through each corner's
+             six links into the inboard pickups, balanced by the inertia of the sprung masses
+             (inertia relief; a statically determinate 3-2-1 support takes only the residual)
 
 Stress is axial + biaxial bending (torsion ignored), checked against 305 MPa in the tube
 and 180 MPa (welded yield, T 3.2.4) at element ends, which are joints. Joints are rigid
@@ -29,6 +31,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import chassis as c  # noqa: E402
+import suspension as sus  # noqa: E402
 
 E, G_MOD, RHO = 200e3, 77e3, 7.85e-6  # MPa, MPa, kg/mm^3
 SY, SY_WELD = 305.0, 180.0
@@ -59,27 +62,27 @@ ROLE = {
     ("sm_hi", "mh_lo"): "impact",
     ("mh_br", "rbr"): "impact",  # main hoop brace
     ("bh_hi", "fh_top"): "impact",  # front hoop brace
-    ("bh_lo", "fa_lo"): "support",
-    ("fa_lo", "fh_lo"): "support",
-    ("bh_hi", "fa_hi"): "support",
-    ("fa_hi", "fh_mid"): "support",
-    ("bh_lo", "fa_hi"): "support",
-    ("fa_lo", "fh_mid"): "support",
+    ("bh_lo", "ff_lo"): "support",
+    ("ff_lo", "fa_lo"): "support",
+    ("fa_lo", "fr_lo"): "support",
+    ("fr_lo", "fh_lo"): "support",
+    ("bh_hi", "ff_hi"): "support",
+    ("ff_hi", "fa_hi"): "support",
+    ("fa_hi", "fr_hi"): "support",
+    ("fr_hi", "fh_mid"): "support",
+    ("bh_lo", "ff_hi"): "support",
+    ("ff_lo", "fa_hi"): "support",
+    ("fa_lo", "fr_hi"): "support",
+    ("fr_lo", "fh_mid"): "support",
     ("mh_lo", "rbr"): "support",
     ("mh_sh", "hb"): "hoop",  # shoulder-harness bar is hoop grade (Table 4)
     ("hb", "rc"): "impact",
     ("hb", "mlc"): "impact",
-    ("rc", "mlc"): "impact",
-    ("rc", "mh_mid"): "impact",
-    ("rc", "rlc"): "impact",
-    ("mlc", "rlc"): "impact",
-    ("rll", "rlc"): "impact",
-    ("mlc", "rll"): "impact",
+    ("rc", "mlc"): "other",  # truss, not a harness attachment (Table 4)
+    ("rc", "mh_mid"): "other",  # truss, not a harness attachment (Table 4)
     ("rc", "ra_hi_X"): "rear",
-    ("rc", "rll"): "impact",
-    ("hb", "mh_lo"): "impact",
-    ("rll", "rbr"): "support",
-    ("rc", "ra_lo"): "impact",
+    ("hb", "mh_lo"): "other",  # truss, not a harness attachment (Table 4)
+    ("rc", "ra_lo"): "other",  # truss, not a harness attachment (Table 4)
     ("mh_mid", "rbr"): "rear",
     ("rbr", "ra_hi"): "rear",
 }
@@ -167,25 +170,33 @@ def k_local(area, inertia, length):
 
 
 def solve(xyz, elems, loads: dict[int, np.ndarray], fixed: dict[int, tuple[int, ...]]):
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.linalg import spsolve
+
     ndof = 6 * len(xyz)
-    K = np.zeros((ndof, ndof))
+    rows, cols, vals = [], [], []
     cache = []
     for i, j, role, m, _, _ in elems:
         area, inertia, _ = section(role, m)
         R, L = local_frame(xyz[i], xyz[j])
         T = np.kron(np.eye(4), R)
-        kg = T.T @ k_local(area, inertia, L) @ T
+        kl = k_local(area, inertia, L)
+        kg = T.T @ kl @ T
         dofs = np.r_[6 * i : 6 * i + 6, 6 * j : 6 * j + 6]
-        K[np.ix_(dofs, dofs)] += kg
-        cache.append((T, k_local(area, inertia, L), dofs))
+        rows.append(np.repeat(dofs, 12))
+        cols.append(np.tile(dofs, 12))
+        vals.append(kg.ravel())
+        cache.append((T, kl, dofs))
+    K = coo_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(ndof, ndof)).tocsr()
     F = np.zeros(ndof)
     for node, f in loads.items():
         F[6 * node : 6 * node + 3] += f
     fix = sorted({6 * n + d for n, ds in fixed.items() for d in ds})
     free = np.setdiff1d(np.arange(ndof), fix)
-    K[np.ix_(free, free)] += np.eye(len(free)) * 1e-9  # guard against free rotations
+    Kff = K[free][:, free]
+    Kff = Kff + 1e-9 * coo_matrix((np.ones(len(free)), (np.arange(len(free)), np.arange(len(free))))).tocsr()  # guard free rotations
     u = np.zeros(ndof)
-    u[free] = np.linalg.solve(K[np.ix_(free, free)], F[free])
+    u[free] = spsolve(Kff.tocsc(), F[free])
     # stresses
     out = []
     for (i, j, role, m, end_i, end_j), (T, kl, dofs) in zip(elems, cache):
@@ -204,7 +215,7 @@ def mass(xyz, elems) -> float:
 def run_cases(verbose: bool = True) -> dict:
     xyz, idx, elems, members = build_model()
     N = lambda k: idx[k]  # noqa: E731
-    pick_f = [N(k + s) for k in ("fa_lo", "fa_hi") for s in ("_L", "_R")]
+    pick_f = [N(k + s) for k in ("fa_lo", "fa_hi") for s in ("_L", "_R")]  # torsion couple at the front axle station
     pick_r = [N(k + s) for k in ("ra_lo", "ra_hi") for s in ("_L", "_R")]
     cases = {}
     # torsion
@@ -248,11 +259,21 @@ def run_cases(verbose: bool = True) -> dict:
         for s in ("_L", "_R"):
             masses[N(k + s)] = masses.get(N(k + s), 0) + m
     total = sum(masses.values())
-    pick_bc = {**{n: (0, 1, 2) for n in pick_r}, **{n: (1, 2) for n in pick_f}}
-    for case, acc in (("bump_3g", (0, 0, -3.0)), ("corner", (-1.2, 1.5, -1.0))):
-        load = {n: m * 9.81 * np.array(acc) for n, m in masses.items()}
-        u, st = solve(xyz, elems, load, pick_bc)
-        cases[case] = {"defl_mm": float(np.max(np.abs(u[2::6]))), "u": u, "st": st}
+    scale = (sus.M_CAR - 4 * sus.M_UNSPRUNG) / total  # lumps -> the model's sprung mass
+    masses = {n: m * scale for n, m in masses.items()}
+    total = sum(masses.values())
+    support = {N("ra_lo_L"): (0, 1, 2), N("ra_lo_R"): (0, 2), N("fa_lo_L"): (2,)}
+    cn = sus.corners()
+    for case, (gx, gy, gz) in sus.LOAD_CASES.items():
+        load = {n: m * 9.81 * np.array([-gx, gy, -gz]) for n, m in masses.items()}
+        for p, f, _ in sus.frame_loads(cn, case):
+            k = int(np.argmin(np.linalg.norm(xyz - p, axis=1)))  # pickup bracket -> nearest frame node
+            load[k] = load.get(k, 0) + f
+        u, st = solve(xyz, elems, load, support)
+        F = sum(load.values())
+        M = sum(np.cross(xyz[k], f) for k, f in load.items())
+        cases[case] = {"defl_mm": float(np.max(np.abs(u[2::6]))), "u": u, "st": st,
+                       "residual": (float(np.linalg.norm(F)), float(np.linalg.norm(M)) / 1e3)}
     cases["_sprung_kg"] = total
 
     for v in (v for k, v in cases.items() if not k.startswith("_")):
@@ -265,13 +286,14 @@ def run_cases(verbose: bool = True) -> dict:
         print(f"frame tube mass {cases['_mass']:.1f} kg (+25% nodes/gussets/brackets = {cases['_mass'] * 1.25:.1f} kg)")
         print(f"sprung mass lumped on the frame: {cases['_sprung_kg']:.0f} kg")
         print(f"torsional stiffness {cases['torsion']['stiffness_Nm_deg']:.0f} Nm/deg")
-        print(f"{'case':11s} {'defl mm':>8s} {'tube MPa':>9s} {'joint MPa':>9s}  worst member")
+        print(f"{'case':13s} {'defl mm':>8s} {'tube MPa':>9s} {'joint MPa':>9s}  worst member")
         for k, v in cases.items():
             if k.startswith("_"):
                 continue
             d = v.get("defl_mm", float("nan"))
             ok = "ok" if (v["tube"] <= SY and v["weld"] <= SY_WELD and (d != d or d <= 25)) else "FAIL"
-            print(f"{k:11s} {d:8.1f} {v['tube']:9.0f} {v['weld']:9.0f}  {v['worst'][0]}-{v['worst'][1]} ({v['worst'][2]}) {ok}")
+            res = f"  [unbalanced {v['residual'][0]:.0f} N, {v['residual'][1]:.0f} Nm]" if "residual" in v else ""
+            print(f"{k:13s} {d:8.1f} {v['tube']:9.0f} {v['weld']:9.0f}  {v['worst'][0]}-{v['worst'][1]} ({v['worst'][2]}) {ok}{res}")
     return cases
 
 

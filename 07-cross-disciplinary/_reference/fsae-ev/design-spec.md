@@ -125,6 +125,10 @@ Packaging prototype (battery layouts, mass, weight distribution):
 - **Geometry targets** _(starting points, to be set in a kinematics tool)_: roll center slightly
   above ground at front and rear, static camber about −1° to −2°, camber gain to keep the tire flat
   in roll, minimal bump steer, Ackermann somewhere between parallel and full.
+- **First-pass kinematics (2026-12-06):** hard points, camber, roll centres, bump steer, Ackermann,
+  spring rates and link loads in [proto-chassis/README.md](proto-chassis/README.md) (Suspension);
+  every target above is met on paper. The upright geometry is a target the bought or outsourced
+  upright has to match.
 - **Kinematics tool:** a 3D kinematic model (e.g. OptimumKinematics, Lotus SHARK, or a Python model
   written from scratch, which also teaches the geometry).
 - **Parts:** 4130 tube A-arms with rod ends and spherical bearings; uprights machined from aluminum
@@ -335,7 +339,8 @@ George decides these; the spec does not assume an answer.
 - **D6. Driver fit:** decided 2026-12-05: fit drivers 5'7"–6'2" (1702–1880 mm), up to 220 lb. George
   is 5'7", ~200 lb. The prototype model shows the 6'2" driver clears the hoop line by ~110 mm and
   the range needs ~100 mm of pedal-box adjustment. Still needed: measurements from a tall driver
-  (seated height, hip to heel, shoulder width) to replace the stature-derived estimates.
+  (seated height, hip to heel, shoulder width) to replace the stature-derived estimates. Measurement
+  sheet: [driver-measurements.md](driver-measurements.md).
 - **D7. Workspace, tools, welding:** where is it built, which tools exist, and how much welding is
   outsourced (§4)?
 - **D8. Buy vs build:** decided after the price survey. A used car could also be a reference to

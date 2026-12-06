@@ -57,7 +57,7 @@ HELMET_R = 150.0
 LAYOUTS = ("rear_stack", "side_pods")
 LAYOUT = "rear_stack"  # set by main()
 TUBE_D = 25.4  # 1.0 in OD; walls per FS T 3.2 by member role (frame_fea.py)
-FRAME_MASS_KG = 60.3  # frame_fea.py sized result (48.2 kg tube) incl. 25% for nodes and brackets
+FRAME_MASS_KG = 63.1  # frame_fea.py sized result (50.5 kg tube, after lighten.py) incl. 25% for nodes and brackets
 FLOOR_Z = 60.0  # frame bottom rail height (ground clearance placeholder)
 
 
@@ -100,6 +100,9 @@ SHOULDER_Z = 715.0  # shoulder-harness bar height (est.; set from real driver sh
 HARNESS_Y = 102.0
 TRUSS_Y = 150.0  # harness-truss plane behind the hoop: clears the chain (y 95) and motor
 BRACE_X = 1560.0  # where the main hoop braces land on the upper rear rail
+FRONT_LO_Z, FRONT_HI_Z = 95.0, 335.0  # front-box rails at the wishbone inboard heights
+FRONT_HI_DY = 50.0  # upper front rail stands out to the upper-arm pickups (suspension.py dyu)
+REAR_PICK_Z = 353.0  # rear upper-arm pickup height on the rear verticals
 BRACE_DROP = 40.0  # brace attaches this far below the hoop top (FS T 3.11.3: <= 160 mm)
 NODES = {
     # front bulkhead
@@ -114,20 +117,33 @@ NODES = {
     "mh_mid": (X_MH, 380, 330),
     "mh_top": (X_MH, 260, MH_TOP_Z),
     # rear frame (around battery and motor)
-    "rb_lo": (X_RB, 330, FLOOR_Z + 60),
+    "rb_lo": (X_RB, 330, 135.0),
     "rb_hi": (X_RB, 330, 480),
-    "ra_lo": (WHEELBASE - 70, 380, FLOOR_Z + 40),  # just ahead of the axle so the halfshafts pass
+    "ra_lo": (WHEELBASE - 70, 380, 135.0),  # just ahead of the axle so the halfshafts pass; lower-arm pickups
     "ra_hi": (WHEELBASE - 70, 380, 480),
 }
 MEMBERS = [
     ("bh_lo", "bh_hi"),
-    ("bh_lo", "fa_lo"),  # front-axle station splits the bulkhead supports
-    ("fa_lo", "fh_lo"),
-    ("bh_hi", "fa_hi"),
-    ("fa_hi", "fh_mid"),
-    ("fa_lo", "fa_hi"),  # front suspension pickups land on these nodes
-    ("bh_lo", "fa_hi"),  # bulkhead support diagonals
-    ("fa_lo", "fh_mid"),
+    # front box: suspension pickup stations at x -200 (ff), 0 (fa), +200 (fr) so every wishbone
+    # leg and the rocker land on a triangulated node (suspension.py)
+    ("bh_lo", "ff_lo"),
+    ("ff_lo", "fa_lo"),
+    ("fa_lo", "fr_lo"),
+    ("fr_lo", "fh_lo"),
+    ("bh_hi", "ff_hi"),
+    ("ff_hi", "fa_hi"),
+    ("fa_hi", "fr_hi"),
+    ("fr_hi", "fh_mid"),
+    ("ff_lo", "ff_hi"),
+    ("fa_lo", "fa_hi"),
+    ("fr_lo", "fr_hi"),
+    ("bh_lo", "ff_hi"),  # side diagonals (Warren), also the bulkhead support diagonals
+    ("ff_lo", "fa_hi"),
+    ("fa_lo", "fr_hi"),
+    ("fr_lo", "fh_mid"),
+    ("rkf", "ff_hi"),  # front rocker tower
+    ("rkf", "fa_hi"),
+    ("rkf", "fr_hi"),
     ("bh_hi", "fh_top"),  # front hoop bracing
     ("fh_lo", "fh_mid"),
     ("fh_mid", "fh_top"),
@@ -147,10 +163,13 @@ MEMBERS = [
     ("rll", "ra_lo"),
     ("mh_mid", "rbr"),
     ("rbr", "ra_hi"),
-    ("ra_lo", "ra_hi"),
+    ("ra_lo", "ram"),  # rear verticals split at the upper-arm pickups
+    ("ram", "ra_hi"),
     ("ra_lo", "rb_lo"),
     ("ra_hi", "rb_hi"),
-    ("rb_lo", "rb_hi"),
+    ("rb_lo", "rbm"),
+    ("rbm", "rb_hi"),
+    ("ram", "rbm"),  # rail at the upper-arm pickup height
     ("mh_lo", "rbr"),  # triangulates the brace foot back to the hoop (T 3.11.5)
     ("rbr", "ra_lo"),
     ("mh_sh", "hb"),  # shoulder-harness bar: hoop leg to harness mount
@@ -160,18 +179,16 @@ MEMBERS = [
     ("hb", "mlc"),
     ("rc", "mlc"),
     ("rc", "mh_mid"),  # grounds the brace foot fore-aft back to the hoop
-    ("rc", "rlc"),  # harness-plane vertical at the brace station
-    ("mlc", "rlc"),  # floor longitudinal on the harness line
-    ("rll", "rlc"),  # lower rear cross, rail to harness line
-    ("mlc", "rll"),  # floor plan diagonal: makes the bay behind the hoop a truss
     ("rc", "ra_hi_X"),  # top-plane diagonal across the rear box (to the far side)
-    ("rc", "rll"),  # cross-car diagonal at the brace station
     ("hb", "mh_lo"),  # cross-car diagonal in the main hoop plane (behind the seat)
-    ("rll", "rbr"),  # side-view vertical at the brace station
     ("rc", "ra_lo"),  # carries harness-brace lift straight to the rear pickups
-    ("ra_hi", "rb_lo"),  # rear box side diagonal
+    ("ra_lo", "rbm"),  # rear box side diagonals; these clear the halfshafts
+    ("ram", "rb_hi"),
+    ("rkr", "ra_hi"),  # rear rocker tower
+    ("rkr", "rbr"),
+    ("rkr", "rb_hi"),
 ]
-CROSS = ["bh_lo", "bh_hi", "fa_lo", "fh_lo", "fh_mid", "fh_top", "sm_lo", "mlc", "hb", "mh_top", "rc", "rlc", "ra_lo", "ra_hi", "rb_lo", "rb_hi"]
+CROSS = ["bh_lo", "bh_hi", "ff_lo", "fa_lo", "fr_lo", "fh_lo", "fh_mid", "fh_top", "sm_lo", "mlc", "hb", "mh_top", "rc", "ra_lo", "ra_hi", "rb_lo", "rb_hi"]
 
 
 def nodes() -> dict:
@@ -182,11 +199,17 @@ def nodes() -> dict:
         for k in ("fh_lo", "fh_mid", "mh_lo", "mh_mid"):
             x, _, z = n[k]
             n[k] = (x, w, z)
-    # front-axle station on the lower rail and the bulkhead-support rail
-    for k, (a, b) in (("fa_lo", ("bh_lo", "fh_lo")), ("fa_hi", ("bh_hi", "fh_mid"))):
-        (xa, ya, za), (xb, yb, zb_) = n[a], n[b]
-        f = (0.0 - xa) / (xb - xa)
-        n[k] = (0.0, ya + (yb - ya) * f, za + (zb_ - za) * f)
+    # front pickup stations on the lower and upper rails, set to the wishbone inboard heights
+    for st, xs in (("ff", -200.0), ("fa", 0.0), ("fr", 200.0)):
+        for k, (a, b), z in (("lo", ("bh_lo", "fh_lo"), FRONT_LO_Z), ("hi", ("bh_hi", "fh_mid"), FRONT_HI_Z)):
+            (xa, ya, _), (xb, yb, _) = n[a], n[b]
+            dy = FRONT_HI_DY if k == "hi" else 0.0
+            n[f"{st}_{k}"] = (xs, ya + (yb - ya) * (xs - xa) / (xb - xa) + dy, z)
+    # rocker towers (pivots from suspension.py)
+    n["rkf"] = (0.0, n["fa_hi"][1] - 10, 430.0)
+    n["ram"] = (n["ra_lo"][0], n["ra_lo"][1], REAR_PICK_Z)
+    n["rbm"] = (n["rb_lo"][0], n["rb_lo"][1], REAR_PICK_Z)
+    n["rkr"] = (WHEELBASE - 70, n["ra_hi"][1] - 40, 540.0)
     # side-impact mid station on the lower and upper side rails
     for k, (a, b) in (("sm_lo", ("fh_lo", "mh_lo")), ("sm_hi", ("fh_mid", "mh_mid"))):
         (xa, ya, za), (xb, yb, zb_) = n[a], n[b]
@@ -208,7 +231,6 @@ def nodes() -> dict:
     (xl, yl, zl), (xa2, ya2, za2) = n["mh_lo"], n["ra_lo"]
     f = (BRACE_X - xl) / (xa2 - xl)
     n["rll"] = (BRACE_X, yl + (ya2 - yl) * f, zl + (za2 - zl) * f)
-    n["rlc"] = (BRACE_X, TRUSS_Y, n["rll"][2])
     x, y, z = n["ra_hi"]
     n["ra_hi_X"] = (x, -y, z)  # mirror target: "_X" members cross to the other side
     return n
@@ -328,7 +350,10 @@ def drivetrain() -> list[Part]:
 
 
 def corners() -> list[Part]:
-    parts = []
+    import suspension  # late import: suspension.py imports this module
+
+    hp = suspension.corners()
+    parts, links = [], []
     for x, track, tag in ((0.0, TRACK_F, "front"), (WHEELBASE, TRACK_R, "rear")):
         y_lo, y_hi = frame_y(x, True), frame_y(x, False)
         for s in (1, -1):
@@ -349,27 +374,24 @@ def corners() -> list[Part]:
             caliper = box(x + 60, x + 110, yc - s * 15 - 30, yc - s * 15 + 30, WHEEL_R + 50, WHEEL_R + 105)
             parts.append(Part(f"{tag} upright+hub {side}", cq.Compound.makeCompound([upright, hub]), 3.5, "#95a5a6"))
             parts.append(Part(f"{tag} brake {side}", cq.Compound.makeCompound([rotor, caliper]), 1.7, "#d35400"))
-            # wishbones: A-arms from frame rails to ball joints in the upright
-            lo_bj = (x, uy, WHEEL_R - 115)
-            up_bj = (x, uy, WHEEL_R + 115)
-            arms = []
-            for dx in (-180, 180):
-                arms.append(tube((x + dx, s * y_lo, FLOOR_Z + 40), lo_bj, 19))
-                arms.append(tube((x + dx, s * y_hi, 330), up_bj, 19))
-            # pushrod to a rocker on the upper rail; damper lies along x on the frame
-            rocker = (x + 40, s * (y_hi - 10), 420)
-            push = tube((x, uy - s * 40, WHEEL_R - 105), rocker, 16)
+            # links from suspension.py's hard points (left corner, mirrored for the right)
+            cn = hp[tag]
+            m = (lambda p, s=s: (p[0], s * p[1], p[2]))
+            arms = [tube(m(cn.lf), m(cn.lbj), 19), tube(m(cn.lr), m(cn.lbj), 19),
+                    tube(m(cn.uf), m(cn.ubj), 19), tube(m(cn.ur), m(cn.ubj), 19)]
+            push = tube(m(cn.push_o), m(cn.rocker), 16)
             parts.append(Part(f"{tag} wishbones+pushrod {side}", cq.Compound.makeCompound(arms + [push]), 3.0, "#bdc3c7"))
+            rocker = m(cn.rocker)
             dx0 = rocker[0] + (30 if tag == "front" else -30)
             dx1 = dx0 + (DAMPER_L if tag == "front" else -DAMPER_L)
             damper = tube((dx0, rocker[1], rocker[2] + 10), (dx1, rocker[1], rocker[2] + 10), DAMPER_D)
             rk = box(rocker[0] - 30, rocker[0] + 30, rocker[1] - 6, rocker[1] + 6, rocker[2] - 30, rocker[2] + 30)
             parts.append(Part(f"{tag} damper+rocker {side}", cq.Compound.makeCompound([damper, rk]), 0.9, "#f1c40f"))
-    # steering: Kaz rack ahead of the front axle, under the legs; tie rods to the uprights
-    rack_x, rack_z = -70.0, 170.0
-    rack = tube((rack_x, -200, rack_z), (rack_x, 200, rack_z), 40)
-    tie = [tube((rack_x, s * 200, rack_z), (rack_x, s * (TRACK_F / 2 - 90), WHEEL_R - 60), 16) for s in (1, -1)]
-    parts.append(Part("steering rack (Kaz) + tie rods", cq.Compound.makeCompound([rack] + tie), 3.0, "#16a085"))
+            links.append(tube(m(cn.tri), m(cn.tro), 16))
+    # steering: Kaz rack ahead of the front axle; rear toe links to the frame
+    f = hp["front"]
+    rack = tube((f.tri[0], -f.tri[1], f.tri[2]), tuple(f.tri), 40)
+    parts.append(Part("steering rack (Kaz) + tie rods, rear toe links", cq.Compound.makeCompound([rack] + links), 3.0, "#16a085"))
     return parts
 
 
