@@ -102,6 +102,55 @@ for the largest; the model checks both ends.
 - Still estimates from stature. Shoulder width at the main hoop and knee clearance under the
   steering wheel need a tall driver's real measurements.
 
+## Frame stress analysis (first pass, 2026-12-06)
+
+[frame_fea.py](frame_fea.py) is a beam-element solver (validated against a textbook cantilever) over
+the frame nodes in `chassis.py`. Tubes start at the FS 2026 minimums (T 3.2, Table 4, all 1.0" OD):
+hoops and shoulder bar 2.41 mm wall, impact structure, bulkhead and hoop braces 1.65 mm, supports
+1.25 mm. `size_frame()` then steps a member up only where a joint exceeds the 180 MPa welded yield
+(T 3.2.4).
+
+**How FS 2026 judges a tube frame:** by those minimum sizes and the required layouts, documented in
+the SES, not by frame load cases. Checked at layout level: upper side-impact member 240–320 mm above
+the floor (T 3.15.1); hoops near vertical (T 3.9, T 3.10); bulkhead triangulated back to the front
+hoop (T 3.14); main hoop braces within 160 mm of the top at ≥ 30° (T 3.11, now 40 mm and 33°);
+shoulder-harness mounts 204 mm apart (T 5.5.4, 180–230); batteries inside the side-impact structure.
+
+| Case                                                                                    | Result                         |
+| --------------------------------------------------------------------------------------- | ------------------------------ |
+| Harness: 13 kN forward per shoulder mount, 0–20° down (T 4.5.3), reacted at the pickups | 180 MPa at worst joint, 2.3 mm |
+| Torsion: 1000 Nm, rear pickups fixed                                                    | **~4,600 Nm/deg**              |
+| 3 g bump on 340 kg of sprung mass                                                       | 41 MPa                         |
+| Cornering 1.5 g + braking 1.2 g + 1 g vertical                                          | 101 MPa                        |
+
+**What the analysis changed in the frame** (the first pass failed every rollover-type case):
+
+- A **side-impact mid node** with a vertical and Warren diagonals, so the side impact loads a node,
+  not the middle of a 740 mm tube.
+- A **shoulder-harness bar** at 715 mm with mounts at ±102 mm, braced rearward by a side-view
+  triangle at ±150 mm (clear of the chain and motor) on a **triangulated floor bay behind the hoop**
+  (T 5.5.1: the harness may not hang on the main hoop bracing unbraced).
+- **Main hoop braces** attach 40 mm below the top (was 100).
+- **Rear box:** a vertical and diagonals at the brace station, a top-plane diagonal, and a tube from
+  the brace foot to the rear pickups.
+- **Front axle station:** nodes where the front wishbones mount; the upper cross tube there was
+  dropped because it ran through the driver's shins.
+- **Rear axle station** moved 70 mm forward so the halfshafts pass the frame.
+- Packaging moves forced by the new tubes: controller on top of the rear box, HV box and DC-DC on
+  the left behind the hoop, pump on the right, diffuser starts at the brace station.
+
+**Sizing stepped up:** main hoop legs below the shoulder bar and the hoop-base cross to the harness
+line (31.75 mm), upper rear rails (31.75 × 3.05 and 25.4 × 2.41), and two supports (25.4 × 2.11).
+These are all harness-case driven: that 26 kN crash load sets the rear bay.
+
+**Mass:** 48.2 kg of tube, ~60 kg with 25% for nodes, gussets and brackets, against the 36 kg
+placeholder. The car is now **~338 kg** (R4 target ≤ 300). Torsional stiffness (~4,600 Nm/deg) is
+well above typical FSAE frames, so there is room to lighten: the harness bay is the first place to
+look (a lighter harness-bar layout would remove the 31.75 mm members).
+
+**Limits:** linear, rigid welded joints, no buckling check, placeholder suspension pickups (real
+kinematics will move nodes), lumped masses. Not an SES.
+
 ## Not modelled yet
 
 FSAE tube sizes and proper hoop bracing, real suspension kinematics (pickups are illustrative), the

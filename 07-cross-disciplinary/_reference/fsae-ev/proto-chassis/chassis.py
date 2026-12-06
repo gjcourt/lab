@@ -56,7 +56,8 @@ HELMET_R = 150.0
 
 LAYOUTS = ("rear_stack", "side_pods")
 LAYOUT = "rear_stack"  # set by main()
-TUBE_D = 25.4  # 1.0 in placeholder; FSAE minimums vary by member
+TUBE_D = 25.4  # 1.0 in OD; walls per FS T 3.2 by member role (frame_fea.py)
+FRAME_MASS_KG = 60.3  # frame_fea.py sized result (48.2 kg tube) incl. 25% for nodes and brackets
 FLOOR_Z = 60.0  # frame bottom rail height (ground clearance placeholder)
 
 
@@ -95,8 +96,11 @@ def mirror(pts):
 X_BH, X_FH, X_MH, X_RB = -585.0, 420.0, 1160.0, WHEELBASE + 200
 RECLINE_DEG = 28.0  # seat-back recline from vertical (FSAE cars are often 30+)
 MH_TOP_Z = 1100.0  # main hoop top; set from the 6'2" helmet line (FS T 3.x, >= 50 mm)
+SHOULDER_Z = 715.0  # shoulder-harness bar height (est.; set from real driver shoulders)
+HARNESS_Y = 102.0
+TRUSS_Y = 150.0  # harness-truss plane behind the hoop: clears the chain (y 95) and motor
 BRACE_X = 1560.0  # where the main hoop braces land on the upper rear rail
-BRACE_DROP = 100.0  # brace attaches this far below the hoop top (FS T 3.11.3: <= 160 mm)
+BRACE_DROP = 40.0  # brace attaches this far below the hoop top (FS T 3.11.3: <= 160 mm)
 NODES = {
     # front bulkhead
     "bh_lo": (X_BH, 160, FLOOR_Z),
@@ -112,25 +116,35 @@ NODES = {
     # rear frame (around battery and motor)
     "rb_lo": (X_RB, 330, FLOOR_Z + 60),
     "rb_hi": (X_RB, 330, 480),
-    "ra_lo": (WHEELBASE, 380, FLOOR_Z + 40),
-    "ra_hi": (WHEELBASE, 380, 480),
+    "ra_lo": (WHEELBASE - 70, 380, FLOOR_Z + 40),  # just ahead of the axle so the halfshafts pass
+    "ra_hi": (WHEELBASE - 70, 380, 480),
 }
 MEMBERS = [
     ("bh_lo", "bh_hi"),
-    ("bh_lo", "fh_lo"),
-    ("bh_hi", "fh_mid"),
-    ("bh_hi", "fh_top"),
-    ("bh_lo", "fh_mid"),  # bulkhead support diagonal
+    ("bh_lo", "fa_lo"),  # front-axle station splits the bulkhead supports
+    ("fa_lo", "fh_lo"),
+    ("bh_hi", "fa_hi"),
+    ("fa_hi", "fh_mid"),
+    ("fa_lo", "fa_hi"),  # front suspension pickups land on these nodes
+    ("bh_lo", "fa_hi"),  # bulkhead support diagonals
+    ("fa_lo", "fh_mid"),
+    ("bh_hi", "fh_top"),  # front hoop bracing
     ("fh_lo", "fh_mid"),
     ("fh_mid", "fh_top"),
-    ("fh_lo", "mh_lo"),  # lower side rail
-    ("fh_mid", "mh_mid"),  # side impact upper
-    ("fh_lo", "mh_mid"),  # side impact diagonal
+    ("fh_lo", "sm_lo"),  # lower side rail, split at the side-impact mid station
+    ("sm_lo", "mh_lo"),
+    ("fh_mid", "sm_hi"),  # side impact upper
+    ("sm_hi", "mh_mid"),
+    ("sm_lo", "sm_hi"),  # side impact vertical
+    ("fh_lo", "sm_hi"),  # side impact diagonals (Warren)
+    ("sm_hi", "mh_lo"),
     ("mh_lo", "mh_mid"),
-    ("mh_mid", "mh_br"),
+    ("mh_mid", "mh_sh"),  # main hoop, split at the shoulder-harness bar
+    ("mh_sh", "mh_br"),
     ("mh_br", "mh_top"),
     ("mh_br", "rbr"),  # main hoop brace (FS T 3.11)
-    ("mh_lo", "ra_lo"),
+    ("mh_lo", "rll"),  # lower rear rail, split at the brace station
+    ("rll", "ra_lo"),
     ("mh_mid", "rbr"),
     ("rbr", "ra_hi"),
     ("ra_lo", "ra_hi"),
@@ -139,8 +153,25 @@ MEMBERS = [
     ("rb_lo", "rb_hi"),
     ("mh_lo", "rbr"),  # triangulates the brace foot back to the hoop (T 3.11.5)
     ("rbr", "ra_lo"),
+    ("mh_sh", "hb"),  # shoulder-harness bar: hoop leg to harness mount
+    ("mh_lo", "mlc"),  # main hoop base cross, split at the harness-mount line
+    ("rbr", "rc"),  # rear upper cross, split at the harness-mount line
+    ("hb", "rc"),  # harness-bar braces: a side-view triangle hb-rc-mlc (T 5.5.1)
+    ("hb", "mlc"),
+    ("rc", "mlc"),
+    ("rc", "mh_mid"),  # grounds the brace foot fore-aft back to the hoop
+    ("rc", "rlc"),  # harness-plane vertical at the brace station
+    ("mlc", "rlc"),  # floor longitudinal on the harness line
+    ("rll", "rlc"),  # lower rear cross, rail to harness line
+    ("mlc", "rll"),  # floor plan diagonal: makes the bay behind the hoop a truss
+    ("rc", "ra_hi_X"),  # top-plane diagonal across the rear box (to the far side)
+    ("rc", "rll"),  # cross-car diagonal at the brace station
+    ("hb", "mh_lo"),  # cross-car diagonal in the main hoop plane (behind the seat)
+    ("rll", "rbr"),  # side-view vertical at the brace station
+    ("rc", "ra_lo"),  # carries harness-brace lift straight to the rear pickups
+    ("ra_hi", "rb_lo"),  # rear box side diagonal
 ]
-CROSS = ["bh_lo", "bh_hi", "fh_lo", "fh_top", "mh_lo", "mh_top", "ra_lo", "ra_hi", "rb_lo", "rb_hi"]
+CROSS = ["bh_lo", "bh_hi", "fa_lo", "fh_lo", "fh_mid", "fh_top", "sm_lo", "mlc", "hb", "mh_top", "rc", "rlc", "ra_lo", "ra_hi", "rb_lo", "rb_hi"]
 
 
 def nodes() -> dict:
@@ -151,6 +182,21 @@ def nodes() -> dict:
         for k in ("fh_lo", "fh_mid", "mh_lo", "mh_mid"):
             x, _, z = n[k]
             n[k] = (x, w, z)
+    # front-axle station on the lower rail and the bulkhead-support rail
+    for k, (a, b) in (("fa_lo", ("bh_lo", "fh_lo")), ("fa_hi", ("bh_hi", "fh_mid"))):
+        (xa, ya, za), (xb, yb, zb_) = n[a], n[b]
+        f = (0.0 - xa) / (xb - xa)
+        n[k] = (0.0, ya + (yb - ya) * f, za + (zb_ - za) * f)
+    # side-impact mid station on the lower and upper side rails
+    for k, (a, b) in (("sm_lo", ("fh_lo", "mh_lo")), ("sm_hi", ("fh_mid", "mh_mid"))):
+        (xa, ya, za), (xb, yb, zb_) = n[a], n[b]
+        n[k] = ((xa + xb) / 2, (ya + yb) / 2, (za + zb_) / 2)
+    # shoulder-harness bar across the main hoop (FS T 3.2 hoop-grade tube)
+    (xm, ym, zm), (_, yt, zt) = n["mh_mid"], n["mh_top"]
+    zs = SHOULDER_Z
+    n["mh_sh"] = (xm, ym + (yt - ym) * (zs - zm) / (zt - zm), zs)
+    n["hb"] = (xm, HARNESS_Y, zs)
+    n["mlc"] = (xm, TRUSS_Y, n["mh_lo"][2])  # shoulder-harness mounts, 2 x HARNESS_Y apart (T 5.5.4: 180-230)
     # main hoop brace: attach point on the hoop leg, foot on the upper rear rail
     (xm, ym, zm), (_, yt, zt) = n["mh_mid"], n["mh_top"]
     zb = zt - BRACE_DROP
@@ -158,6 +204,13 @@ def nodes() -> dict:
     (_, ya, za), (xr, yr, zr) = n["mh_mid"], n["ra_hi"]
     f = (BRACE_X - xm) / (xr - xm)
     n["rbr"] = (BRACE_X, ya + (yr - ya) * f, za + (zr - za) * f)
+    n["rc"] = (BRACE_X, TRUSS_Y, n["rbr"][2])
+    (xl, yl, zl), (xa2, ya2, za2) = n["mh_lo"], n["ra_lo"]
+    f = (BRACE_X - xl) / (xa2 - xl)
+    n["rll"] = (BRACE_X, yl + (ya2 - yl) * f, zl + (za2 - zl) * f)
+    n["rlc"] = (BRACE_X, TRUSS_Y, n["rll"][2])
+    x, y, z = n["ra_hi"]
+    n["ra_hi_X"] = (x, -y, z)  # mirror target: "_X" members cross to the other side
     return n
 
 
@@ -176,8 +229,8 @@ def frame() -> tuple[cq.Shape, float]:
         x, y, z = NODES[k]
         tubes.append(tube((x, y, z), (x, -y, z)))
         length += 2 * y
-    # 1.0 x 0.065 in steel ~ 0.95 kg/m; nodes/gussets/brackets +25%
-    mass = length / 1000 * 0.95 * 1.25
+    # Sized by frame_fea.py (2026-12-06): 48.2 kg of tube, +25% for nodes, gussets, brackets
+    mass = FRAME_MASS_KG
     return cq.Compound.makeCompound(tubes), mass
 
 
@@ -265,10 +318,9 @@ def drivetrain() -> list[Part]:
         shafts.append(cyl_y(WHEELBASE, s * 95, DIFF_Z, 45, 50))
     axles = Part("halfshafts + tripods", cq.Compound.makeCompound(shafts), 7.0, "#95a5a6")
     cx, cy, cz = CTRL_DIMS
-    ctrl_z = DIFF_Z + MOTOR_D / 2 + 25
     ctrl = Part(
         "controller Sevcon Gen4 S6",
-        box(max(mx - cx / 2, X_MH + 40), max(mx - cx / 2, X_MH + 40) + cx, -cy / 2, cy / 2, ctrl_z, ctrl_z + cz),
+        box(BRACE_X + 40, BRACE_X + 40 + cy, -cx / 2, cx / 2, 500, 500 + cz),  # on top of the rear box
         CTRL_MASS,
         "#8e44ad",
     )
@@ -388,12 +440,12 @@ def systems() -> list[Part]:
             walls.append(box(X_MH - 20 - MOD_L, X_MH - 20, min(y, y + s * 3), max(y, y + s * 3), FLOOR_Z, FLOOR_Z + 15 + MOD_W + 20))
     parts.append(Part("firewalls", cq.Compound.makeCompound(walls), 4.0, "#ecf0f1"))
     # HV box: contactors (EV200 x2), main fuse, IMD, BMS -- right side behind the hoop
-    parts.append(Part("HV box (EV200s, fuse, IMD, Orion)", box(X_MH + 40, X_MH + 260, -370, -240, FLOOR_Z + 50, FLOOR_Z + 230), 6.0, "#c0392b"))
+    parts.append(Part("HV box (EV200s, fuse, IMD, Orion)", box(X_MH + 40, X_MH + 260, 165, 290, FLOOR_Z + 40, FLOOR_Z + 200), 6.0, "#c0392b"))
     # cooling: radiator in the left pod flow behind the hoop, pump below
-    parts.append(Part("radiator + fan", box(X_MH + 60, X_MH + 340, 300, 340, FLOOR_Z + 80, FLOOR_Z + 330), 4.0, "#3498db"))
-    parts.append(Part("coolant pump EBP40", cyl_x(X_MH + 200, 240, FLOOR_Z + 50, 35, 120), 1.2, "#3498db"))
+    parts.append(Part("radiator + fan", box(X_MH + 60, X_MH + 340, 300, 340, FLOOR_Z + 60, FLOOR_Z + 240), 4.0, "#3498db"))
+    parts.append(Part("coolant pump EBP40", cyl_x(X_MH + 140, -260, FLOOR_Z + 100, 35, 120), 1.2, "#3498db"))
     # LV: DC-DC and 12 V LiFePO4, low on the right behind the motor
-    parts.append(Part("DC-DC + 12 V battery", box(mx + 170, mx + 330, -330, -190, FLOOR_Z + 20, FLOOR_Z + 130), 3.5, "#27ae60"))
+    parts.append(Part("DC-DC + 12 V battery", box(BRACE_X + 40, BRACE_X + 160, 160, 215, FLOOR_Z + 60, FLOOR_Z + 200), 3.5, "#27ae60"))
     return parts
 
 
@@ -437,9 +489,9 @@ def aero() -> list[Part]:
     parts.append(Part("bodywork (nose, side pods)", body, 7.0, "#dfe6e9"))
     # undertray: flat floor between the wheels, then diffuser tunnels rising behind the side pods
     floor_w = TRACK_R / 2 - TIRE_W / 2 - 20
-    floor = box(X_BH + 150, X_MH + 120, -floor_w, floor_w, RIDE_H, RIDE_H + 4)
+    floor = box(X_BH + 150, BRACE_X, -floor_w, floor_w, RIDE_H, RIDE_H + 4)
     tunnels = []
-    x0, x1 = X_MH + 120, tire_rear + 150
+    x0, x1 = BRACE_X, tire_rear + 150  # flat floor under the rear bay; diffuser from the brace station
     for s in (1, -1):
         ya, yb = sorted((s * 230, s * floor_w))
         # ramp: thin plate rising ~12 deg from the floor to the rear
@@ -460,7 +512,7 @@ def aero() -> list[Part]:
         span_r = TRACK_R - TIRE_W - 40
         rw = [wing(tire_rear - 350, 380, span_r, 820, -6), wing(tire_rear - 20, 220, span_r, 930, -28)]
         ends = [box(tire_rear - 360, tire_rear + 240, s * span_r / 2 - 4, s * span_r / 2 + 4, 760, 1095) for s in (1, -1)]
-        posts = [tube((WHEELBASE + 120, s * 150, 480), (tire_rear - 150, s * 150, 830), 30) for s in (1, -1)]
+        posts = [tube((WHEELBASE + 120, s * 220, 480), (tire_rear - 150, s * 220, 830), 30) for s in (1, -1)]
         parts.append(Part("rear wing (optional)", cq.Compound.makeCompound(rw + ends + posts), 7.0, "#00b894"))
     return parts
 
@@ -475,7 +527,7 @@ def mass_props(parts: list[Part]) -> dict:
 
 def build() -> list[Part]:
     fr, fr_mass = frame()
-    parts = [Part("frame (placeholder tubes)", fr, fr_mass, "#e67e22")]
+    parts = [Part("frame (FEA-sized, 1in tube)", fr, fr_mass, "#e67e22")]
     parts += battery() + drivetrain() + corners() + driver_and_controls() + systems() + aero()
     # Not modelled but counted: HV/LV wiring, brake lines, coolant, body panels, fasteners
     parts.append(Part("misc (wiring, lines, coolant, fasteners)", cq.Solid.makeSphere(1, cq.Vector(X_MH, 0, 250)), 10.0, "#ffffff"))
