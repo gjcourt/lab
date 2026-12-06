@@ -41,7 +41,7 @@ multi-motor, driverless, and competing in an FSAE event (that needs a university
 | --- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
 | R1  | Fits drivers 5'7"–6'2" (1702–1880 mm), up to 220 lb, with helmet clearance to the roll-hoop line per FSAE rules (George, 2026-12-05) | Adjustable pedal box (~100 mm); frame sized for the largest driver (D6)                    |
 | R2  | **30 min** of continuous driving at pace on one charge is the floor; 60 min is nice to have (George, 2026-12-05; §7.1)               | _(estimate)_ ≥ ~10 kWh; ~19 kWh for 60 min                                                 |
-| R3  | Wheelbase longer than a typical FSAE car (George, 2026-12-05), for stability and room for a bigger pack                              | _(target)_ ~1650–1750 mm (FSAE min 1525 mm); track ~1200–1250 mm                           |
+| R3  | Wheelbase longer than a typical FSAE car (George, 2026-12-05), for stability and room for a bigger pack                              | **1750 mm** (2026-12-06; longer OK'd by George); FSAE min 1525 mm; track ~1200–1250 mm     |
 | R4  | Vehicle mass without driver                                                                                                          | _(target)_ ≤ 300 kg with the 30-min pack; economy parts make this heavier than FSAE (§3.1) |
 | R5  | Four-wheel hydraulic brakes, two independent circuits, able to lock all four wheels                                                  | FSAE brake test                                                                            |
 | R6  | Every HV safety function in §8 implemented and tested before first power-up                                                          | Hard gate                                                                                  |
@@ -155,8 +155,9 @@ Packaging prototype (battery layouts, mass, weight distribution):
   assembly.
 
 Motor/controller options and recommendation: [motor-options.md](motor-options.md) (2026-12-05).
-Other component write-ups (2026-12-05): [drivetrain-options.md](drivetrain-options.md),
-[uprights-options.md](uprights-options.md), [chassis-parts-options.md](chassis-parts-options.md),
+Other component write-ups (2026-12-05/06): [aero-options.md](aero-options.md),
+[drivetrain-options.md](drivetrain-options.md), [uprights-options.md](uprights-options.md),
+[chassis-parts-options.md](chassis-parts-options.md),
 [hv-systems-options.md](hv-systems-options.md). Battery options and recommendation:
 [battery-options.md](battery-options.md) (2026-12-05).
 

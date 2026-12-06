@@ -1,4 +1,4 @@
-"""Packaging prototype of the 07-011 rolling chassis (draft 1, chosen parts).
+"""Packaging prototype of the 07-011 rolling chassis (draft 2, chosen parts + aero).
 
 This is a LAYOUT model, not an engineered frame: it checks that the driver,
 4 Tesla Model S modules, motor, controller and wheels fit inside the spec's
@@ -21,7 +21,7 @@ import cadquery as cq
 OUT = Path(__file__).parent / "out"
 
 # --- Spec targets (design-spec.md R3, D3) ---------------------------------
-WHEELBASE = 1700.0  # R3: 1650-1750
+WHEELBASE = 1750.0  # R3 top end; George OK with a longer car (2026-12-06)
 TRACK_F = 1250.0  # R3: 1200-1250
 TRACK_R = 1200.0
 TIRE_OD = 521.0  # 20.5 x 7.0-13 class tire (D3 = 13" assumed)
@@ -92,7 +92,7 @@ def mirror(pts):
 
 # --- Frame: node list (half-width y) and members ---------------------------
 # Stations along x: front bulkhead, front hoop, main hoop, rear bulkhead.
-X_BH, X_FH, X_MH, X_RB = -450.0, 420.0, 1160.0, 1900.0
+X_BH, X_FH, X_MH, X_RB = -450.0, 420.0, 1160.0, WHEELBASE + 200
 NODES = {
     # front bulkhead
     "bh_lo": (X_BH, 160, FLOOR_Z),
@@ -383,6 +383,74 @@ def systems() -> list[Part]:
     return parts
 
 
+# --- Aero (aero-options.md; FS Rules 2026 T 8) ------------------------------
+AERO = "floor"  # "floor" = bodywork + undertray + diffuser; "full" adds front and rear wings
+RIDE_H = 40.0  # undertray height above ground (FS T 2.1: >= 30 mm)
+
+
+def wing(x_le: float, chord: float, span: float, z: float, aoa: float, thick: float = 0.12) -> cq.Shape:
+    """Cambered wing element along y: a thin airfoil-like section extruded over the span."""
+    pts = [(0, 0), (0.3 * chord, thick * chord * 0.9), (chord, 0.02 * chord), (0.3 * chord, -0.25 * thick * chord)]
+    prof = cq.Workplane("XZ").spline(pts[:3], includeCurrent=False).spline([pts[3], pts[0]], includeCurrent=True).close()
+    solid = prof.extrude(span / 2, both=True).val()
+    solid = solid.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 1, 0), aoa)
+    return solid.translate(cq.Vector(x_le, 0, z))
+
+
+def aero() -> list[Part]:
+    parts = []
+    tire_front = -WHEEL_R
+    tire_rear = WHEELBASE + WHEEL_R
+    # nose cone: loft from the bulkhead box to a rounded tip ahead of it
+    nose = (
+        cq.Workplane("YZ", origin=(X_BH, 0, 0))
+        .center(0, 220)
+        .rect(360, 340)
+        .workplane(offset=-260)
+        .center(0, -40)
+        .ellipse(90, 70)
+        .loft()
+        .val()
+    )
+    # side pods: fairings over the battery modules, open at the front for the radiator duct
+    pods = []
+    w_out = frame_y(X_MH) + 40
+    for s in (1, -1):
+        y0, y1 = sorted((s * (FRAME_HIP_HALF - 10), s * w_out))
+        outer = box(X_FH + 40, X_MH + 120, y0, y1, RIDE_H + 10, FLOOR_Z + MOD_W + 60)
+        pods.append(outer.cut(box(X_FH + 37, X_MH + 117, y0 + 3, y1 - 3, RIDE_H + 13, FLOOR_Z + MOD_W + 57)))
+    body = cq.Compound.makeCompound([nose] + pods)
+    parts.append(Part("bodywork (nose, side pods)", body, 7.0, "#dfe6e9"))
+    # undertray: flat floor between the wheels, then diffuser tunnels rising behind the side pods
+    floor_w = TRACK_R / 2 - TIRE_W / 2 - 20
+    floor = box(X_BH + 150, X_MH + 120, -floor_w, floor_w, RIDE_H, RIDE_H + 4)
+    tunnels = []
+    x0, x1 = X_MH + 120, tire_rear + 150
+    for s in (1, -1):
+        ya, yb = sorted((s * 230, s * floor_w))
+        # ramp: thin plate rising ~12 deg from the floor to the rear
+        rise = (x1 - x0) * math.tan(math.radians(12))
+        ramp = box(0, (x1 - x0) / math.cos(math.radians(12)), ya, yb, 0, 4)
+        ramp = ramp.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 1, 0), -12).translate(cq.Vector(x0, 0, RIDE_H))
+        tunnels.append(ramp)
+        for yy in (ya, yb):  # strakes (side walls of the tunnel)
+            tunnels.append(box(x0, x1, yy - 2, yy + 2, RIDE_H, RIDE_H + rise))
+    parts.append(Part("undertray + diffuser", cq.Compound.makeCompound([floor] + tunnels), 7.0, "#636e72"))
+    if AERO == "full":
+        # front wing: two elements under 250 mm, within 700 mm of the tire fronts
+        span_f = TRACK_F + TIRE_W - 40
+        fw = [wing(tire_front - 600, 300, span_f, 70, -4), wing(tire_front - 330, 180, span_f - 300, 130, -18)]
+        ends = [box(tire_front - 610, tire_front - 140, s * span_f / 2 - 4, s * span_f / 2 + 4, 40, 240) for s in (1, -1)]
+        parts.append(Part("front wing (optional)", cq.Compound.makeCompound(fw + ends), 5.0, "#00b894"))
+        # rear wing: inboard of the rear tires above 500 mm, top <= 1.1 m, TE <= 250 mm behind tires
+        span_r = TRACK_R - TIRE_W - 40
+        rw = [wing(tire_rear - 350, 380, span_r, 820, -6), wing(tire_rear - 20, 220, span_r, 930, -28)]
+        ends = [box(tire_rear - 360, tire_rear + 240, s * span_r / 2 - 4, s * span_r / 2 + 4, 760, 1095) for s in (1, -1)]
+        posts = [tube((WHEELBASE + 120, s * 150, 480), (tire_rear - 150, s * 150, 830), 30) for s in (1, -1)]
+        parts.append(Part("rear wing (optional)", cq.Compound.makeCompound(rw + ends + posts), 7.0, "#00b894"))
+    return parts
+
+
 def mass_props(parts: list[Part]) -> dict:
     total = sum(p.mass for p in parts)
     cx = sum(p.mass * p.solid.Center().x for p in parts) / total
@@ -394,9 +462,9 @@ def mass_props(parts: list[Part]) -> dict:
 def build() -> list[Part]:
     fr, fr_mass = frame()
     parts = [Part("frame (placeholder tubes)", fr, fr_mass, "#e67e22")]
-    parts += battery() + drivetrain() + corners() + driver_and_controls() + systems()
+    parts += battery() + drivetrain() + corners() + driver_and_controls() + systems() + aero()
     # Not modelled but counted: HV/LV wiring, brake lines, coolant, body panels, fasteners
-    parts.append(Part("misc (wiring, lines, coolant, body)", cq.Solid.makeSphere(1, cq.Vector(X_MH, 0, 250)), 14.0, "#ffffff"))
+    parts.append(Part("misc (wiring, lines, coolant, fasteners)", cq.Solid.makeSphere(1, cq.Vector(X_MH, 0, 250)), 10.0, "#ffffff"))
     return parts
 
 
@@ -419,10 +487,10 @@ def render(parts: list[Part], path: Path) -> None:
             ax.add_collection3d(
                 Poly3DCollection([[pts[a], pts[b], pts[c]] for a, b, c in tris], facecolor=p.color, edgecolor="none", alpha=0.92)
             )
-        ax.set_xlim(-600, 2000)
-        ax.set_ylim(-1300, 1300)
-        ax.set_zlim(0, 1300)
-        ax.set_box_aspect((2600, 2600, 1300), zoom=1.45)
+        ax.set_xlim(-950, 2350)
+        ax.set_ylim(-1650, 1650)
+        ax.set_zlim(0, 1650)
+        ax.set_box_aspect((3300, 3300, 1650), zoom=1.45)
         ax.view_init(elev=elev, azim=azim)
         ax.set_title(title)
         ax.set_axis_off()
@@ -435,29 +503,30 @@ def render(parts: list[Part], path: Path) -> None:
             label = "battery modules" if label.startswith("module") else label
             seen.setdefault(p.color, label)
     fig.legend(handles=[Patch(color=c, label=l) for c, l in seen.items()], loc="lower center", ncol=5, fontsize=9, frameon=False)
-    fig.suptitle(f"07-011 proto chassis, draft 1 ({LAYOUT}); 6'2\" driver envelope shown", fontsize=13)
+    fig.suptitle(f"07-011 proto chassis, draft 2 ({LAYOUT}, aero: {AERO}); 6'2\" driver envelope shown", fontsize=13)
     fig.tight_layout(rect=(0, 0.06, 1, 0.97))
     fig.savefig(path, dpi=110)
 
 
-def run(layout: str) -> None:
-    global LAYOUT
-    LAYOUT = layout
+def run(layout: str, aero_mode: str = "floor") -> None:
+    global LAYOUT, AERO
+    LAYOUT, AERO = layout, aero_mode
+    tag = f"{layout}-{aero_mode}"
     parts = build()
-    asm = cq.Assembly(name=f"proto-chassis-{layout}")
+    asm = cq.Assembly(name=f"proto-chassis-{tag}")
     for i, p in enumerate(parts):
         if p.name.startswith("misc"):
             continue
         asm.add(p.solid, name=f"{i:02d} {p.name}", color=cq.Color(p.color))
-    asm.save(str(OUT / f"proto-chassis-{layout}.step"))
+    asm.save(str(OUT / f"proto-chassis-{tag}.step"))
     solids = cq.Compound.makeCompound([p.solid for p in parts if not p.name.startswith("misc")])
-    cq.exporters.export(solids, str(OUT / f"proto-chassis-{layout}.stl"), tolerance=1.0)
-    render(parts, OUT / f"proto-chassis-{layout}.png")
+    cq.exporters.export(solids, str(OUT / f"proto-chassis-{tag}.stl"), tolerance=1.0)
+    render(parts, OUT / f"proto-chassis-{tag}.png")
 
     mp = mass_props(parts)
     car = mass_props([p for p in parts if not p.name.startswith("driver")])
     bb = solids.BoundingBox()
-    print(f"\n== {layout} ==")
+    print(f"\n== {tag} ==")
     print(f"with driver:    {mp['total_kg']:.0f} kg, F/R {mp['front_pct']:.0f}/{mp['rear_pct']:.0f}, CG height {mp['cg_z']:.0f} mm")
     print(f"without driver: {car['total_kg']:.0f} kg, F/R {car['front_pct']:.0f}/{car['rear_pct']:.0f}, CG height {car['cg_z']:.0f} mm")
     print(f"overall: L {bb.xlen:.0f} x W {bb.ylen:.0f} x H {bb.zlen:.0f} mm")
@@ -490,8 +559,9 @@ def main() -> None:
     print(f"{'part':38s} {'kg':>6s}")
     for p in build():
         print(f"{p.name:38s} {p.mass:6.1f}")
-    for layout in LAYOUTS:
-        run(layout)
+    # Draft 2: side pods chosen (balance); aero runs with the floor only and with optional wings
+    for aero_mode in ("floor", "full"):
+        run("side_pods", aero_mode)
 
 
 if __name__ == "__main__":

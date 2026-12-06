@@ -1,21 +1,24 @@
-# Rolling-chassis packaging prototype (draft 1)
+# Rolling-chassis packaging prototype (draft 2)
 
-A **layout model**, not an engineered frame. Draft 1 (2026-12-06) places the chosen parts from the
-component write-ups and checks that they fit together, then estimates mass, weight distribution and
-CG height. Tube sizes, frame nodes and suspension points are still placeholders for spec Phase 2
-(frame FEA, kinematics).
+A **layout model**, not an engineered frame. Draft 1 (2026-12-06) placed the chosen parts from the
+component write-ups; draft 2 adds aero ([aero-options.md](../aero-options.md)) and a 1750 mm
+wheelbase. It checks that they fit together and estimates mass, weight distribution and CG height.
+Tube sizes, frame nodes and suspension points are still placeholders for spec Phase 2 (frame FEA,
+kinematics).
 
 ```bash
 ~/.venvs/cadquery/bin/python chassis.py   # writes out/*.step, *.png (and *.stl, not committed)
 ```
 
-![side_pods](out/proto-chassis-side_pods.png)
+![side_pods, floor aero](out/proto-chassis-side_pods-floor.png)
+
+![side_pods, with optional wings](out/proto-chassis-side_pods-full.png)
 
 ## Inputs
 
 | Item             | Value                                                                                  | Source                   |
 | ---------------- | -------------------------------------------------------------------------------------- | ------------------------ |
-| Wheelbase, track | 1700 mm; 1250 front / 1200 rear                                                        | Spec R3                  |
+| Wheelbase, track | 1750 mm; 1250 front / 1200 rear                                                        | Spec R3                  |
 | Wheels           | 13" with 20.5 × 7 tire (521 mm OD)                                                     | D3 (decided)             |
 | Battery          | 4 × Tesla Model S module, 665 × 302 × 79 mm, 25 kg                                     | EV West listing          |
 | Motor            | Motenergy ME1616: 280 mm × 178 mm, 24 kg                                               | Electric MotorSport page |
@@ -41,24 +44,28 @@ room, and the torso envelope is a 260 mm-deep box rather than a 420 mm cylinder.
 over the driver's head:** the hoops are braced fore and aft, and the FSAE helmet line between their
 tops is a rule, not a member.
 
-## Two battery layouts
+## Results (draft 2, side pods)
 
-With-driver figures use the largest driver (6'2", 100 kg).
+The rear-stack battery layout is dropped: it was 40/60 against 48/52 for side pods. With-driver
+figures use the largest driver (6'2", 100 kg).
 
-| Layout                                                       | Car mass | With driver | Front/rear (with driver) | CG height |
-| ------------------------------------------------------------ | -------- | ----------- | ------------------------ | --------- |
-| **rear_stack**: 4 modules flat, stacked behind the main hoop | ~306 kg  | ~406 kg     | **40/60**                | ~330 mm   |
-| **side_pods**: 2 modules on edge each side of the driver     | ~304 kg  | ~404 kg     | **48/52**                | ~321 mm   |
+| Aero package                                            | Car mass | With driver | Front/rear (with driver) | CG height |
+| ------------------------------------------------------- | -------- | ----------- | ------------------------ | --------- |
+| **floor**: nose, side-pod fairings, undertray, diffuser | ~314 kg  | ~414 kg     | **50/50**                | ~316 mm   |
+| **full**: floor + optional front and rear wings         | ~326 kg  | ~426 kg     | **50/50**                | ~323 mm   |
 
-![rear_stack](out/proto-chassis-rear_stack.png)
+Every aero device sits inside the FS 2026 T 8 envelope (checked from the model's bounding boxes):
+front wing 610 mm ahead of the front tires (limit 700) and under 250 mm; rear wing top at 1095 mm
+(limit 1100), 240 mm behind the rear tires (limit 250) and inboard of them; undertray 40 mm off the
+ground (limit 30).
 
 ## What it shows
 
 - **Side pods still win on balance:** 48/52 with the driver, against 40/60 for the rear stack.
-- **Car mass is ~304 kg, just over the R4 target (≤ 300 kg).** Draft 0's ~268 kg left out brakes,
-  dampers, steering, pedals, seat, firewalls and the HV and cooling parts. The frame (~36 kg) and
-  the wheel and tire masses (~9 kg per corner) are estimates; FEA-sized tubes are the place to win
-  the last few kilograms.
+- **Car mass is ~314 kg with the floor package, over the R4 target (≤ 300 kg).** Draft 1 was ~304 kg
+  before bodywork and undertray. Draft 0's ~268 kg left out brakes, dampers, steering, pedals, seat,
+  firewalls and the HV and cooling parts. The frame (~36 kg) and the wheel and tire masses (~9 kg
+  per corner) are estimates; FEA-sized tubes are the place to win the last few kilograms.
 - **The #520 72T sprocket clears the ground by ~118 mm** with the diff raised 40 mm.
 - **Side pods cost cockpit width** (frame half-width ~416 mm at the hoops) and put HV beside the
   driver: they need fire-retardant containers, firewalls and side-impact structure designed around
