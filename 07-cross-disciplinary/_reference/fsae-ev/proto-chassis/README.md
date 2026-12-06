@@ -240,6 +240,41 @@ and second moment (≥ 11,320 mm⁴) with a 2.0 mm minimum wall; steel mass per 
 nothing legal is lighter than 25.4 × 2.41 mm (1.37 kg/m). The hoop top sees only ~36–39 MPa: the
 rule sizes it, not the loads.
 
+## Bolt-on closed-wheel body (track days)
+
+George, 2026-12-06: the car stays open-wheel for autocross (FS and FSAE require open wheels) and
+gets a bolt-on body that covers the wheels for track days that bar open-wheel cars
+(`BODY = "closed"`; render `out/proto-chassis-side_pods-floor-closed.png`).
+
+- **Fenders:** an arch over the top half of each tire plus an outer wall down to the floor, so each
+  wheel is covered in plan and side view; 45 mm radial gap for bump travel. Panels join the front
+  fenders to the nose and side pods, and the side pods to the rear fenders.
+- **Size:** 1,490 mm wide (from 1,430), 2.4 m² of skin. **~7.6 kg** in ~2 mm fibreglass with 25% for
+  stays and quick-release mounts (est.); carbon roughly halves it. Car 349 kg / 449 kg with driver,
+  CG 319 mm.
+- **Fit:** clears the frame, suspension, wheels and driver. **Front steering lock:** at an assumed
+  25° the front tire's inner corner reaches ~7 mm past the fender's inner lip, which has to stop at
+  y ≈ 432 mm to clear the front-box rail; limit lock to ~23° or give that lip a flexible edge.
+- **Mounting:** stays from frame nodes (front box upper rail and rocker towers; rear box upper
+  rails). Not modelled yet.
+- **Whether it helps:** each organizer decides what counts as open-wheel and whether it takes a
+  purpose-built race car at all. Ask the target track before building it.
+
+## Roll-hoop tube size vs SCCA rules
+
+Checked against the SCCA Time Trials safety rules (2026-12-06). The car is ~755 lb without driver.
+
+| Rule                                                                       | Minimum for this car | Here                        |
+| -------------------------------------------------------------------------- | -------------------- | --------------------------- |
+| FS 2026 Table 4 (hoops)                                                    | 173 mm², 11,320 mm⁴  | 25.4 × 2.41 (≈1.0 × 0.095") |
+| TT Safety Level 3 roll cage, "up to 1,000 lbs" (motorsport-built cars)     | 1.00 × 0.060"        | exceeded                    |
+| TT Safety Level 2 roll bar, "up to 1,500 lbs" (hoop, braces and diagonals) | 1.25 × 0.090"        | not met: **+3.7 kg**        |
+| GCR appendix copy, formula cars under 1,700 lbs (mild steel)               | 1.50 × 0.095"        | not met: **+6.7 kg**        |
+
+Not adopted: both larger sizes cost more than the 1.5–2 kg George set as the limit (2026-12-06), and
+the Level 3 table, which is written for motorsport-built cars, is already exceeded. Revisit if a
+track or class asks for a specific size.
+
 ## Onshape
 
 **Document:**

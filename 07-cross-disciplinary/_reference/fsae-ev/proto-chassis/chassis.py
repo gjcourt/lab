@@ -591,6 +591,58 @@ def aero() -> list[Part]:
     return parts
 
 
+# --- Bolt-on closed-wheel body (track days that bar open-wheel cars) ----------------------------
+# George, 2026-12-06: keep the car open-wheel for autocross (FS/FSAE require it) and design a
+# bolt-on body that covers the wheels for track days. BODY = "closed" adds it.
+BODY = "open"
+FENDER_GAP = 45.0  # tire to fender, radial (covers ~30 mm bump plus tire growth)
+FENDER_SIDE_GAP = 30.0  # outer tire face to the fender's outer wall
+STEER_LOCK = 25.0  # deg, front tire sweep the fender must clear (rack travel +-30 mm, est.)
+SKIN_KG_M2 = 2.5  # ~2 mm fibreglass (est.); carbon roughly halves it
+SKIN_T = 3.0
+
+
+def fender(x: float, s: int, front: bool) -> tuple[cq.Shape, float]:
+    """Arch over the top half of the tire plus an outer wall down to the floor, so the wheel is
+    covered in plan and side view. Returns the shell and its skin area (m^2)."""
+    yc = s * (TRACK_F if front else TRACK_R) / 2
+    sweep = WHEEL_R * math.sin(math.radians(STEER_LOCK)) if front else 0.0
+    y_in = max(abs(yc) - TIRE_W / 2 - sweep - 10, 432.0)  # stop short of the front-box upper rail (y ~416)
+    y_out = abs(yc) + TIRE_W / 2 + FENDER_SIDE_GAP
+    r = WHEEL_R + FENDER_GAP + (sweep * 0.5 if front else 0.0)  # the tire's corners swing forward/back at lock
+    width = y_out - y_in
+    ya = s * y_in if s > 0 else s * y_out  # cylinder start (cq.Solid.makeCylinder runs along +y)
+    arch = cq.Solid.makeCylinder(r + SKIN_T, width, cq.Vector(x, ya, WHEEL_R), cq.Vector(0, 1, 0)).cut(
+        cq.Solid.makeCylinder(r, width, cq.Vector(x, ya, WHEEL_R), cq.Vector(0, 1, 0)))
+    arch = arch.cut(box(x - r - 10, x + r + 10, ya - 1, ya + width + 1, -500, WHEEL_R))  # top half only
+    wall_y = s * y_out
+    wall = cq.Solid.makeCylinder(r + SKIN_T, SKIN_T, cq.Vector(x, wall_y - (SKIN_T if s > 0 else 0), WHEEL_R), cq.Vector(0, 1, 0))
+    wall = wall.cut(box(x - r - 10, x + r + 10, wall_y - 10, wall_y + 10, -500, RIDE_H + 20))
+    area = math.pi * r * width / 1e6 + (math.pi * r * r / 2 + 2 * r * (WHEEL_R - RIDE_H - 20)) / 1e6
+    return arch.fuse(wall), area
+
+
+def closed_body() -> list[Part]:
+    shells, area = [], 0.0
+    for x, front in ((0.0, True), (WHEELBASE, False)):
+        for s in (1, -1):
+            sh, a = fender(x, s, front)
+            shells.append(sh)
+            area += a
+    # panels joining the fenders to the nose and side pods (top deck between front fender and pod,
+    # and between pod and rear fender); approximated as flat skins at side-pod height
+    joins = 0.0
+    for s in (1, -1):
+        yi, yo = sorted((s * (frame_y(X_FH) + 40), s * (TRACK_F / 2 - TIRE_W / 2)))
+        shells.append(box(WHEEL_R + FENDER_GAP, X_FH + 40, yi, yo, 420, 420 + SKIN_T))
+        joins += (X_FH + 40 - WHEEL_R - FENDER_GAP) * abs(yo - yi) / 1e6
+        yi, yo = sorted((s * (frame_y(X_MH) + 40), s * (TRACK_R / 2 - TIRE_W / 2)))
+        shells.append(box(X_MH + 20, WHEELBASE - WHEEL_R - FENDER_GAP, yi, yo, 420, 420 + SKIN_T))
+        joins += (WHEELBASE - WHEEL_R - FENDER_GAP - X_MH - 20) * abs(yo - yi) / 1e6
+    mass = (area + joins) * SKIN_KG_M2 * 1.25  # +25% for mounts, stays, fasteners, quick-release
+    return [Part(f"bolt-on closed-wheel body ({area + joins:.1f} m2, track days)", cq.Compound.makeCompound(shells), round(mass, 1), "#b2bec3")]
+
+
 def mass_props(parts: list[Part]) -> dict:
     total = sum(p.mass for p in parts)
     cx = sum(p.mass * p.solid.Center().x for p in parts) / total
@@ -603,6 +655,8 @@ def build() -> list[Part]:
     fr, fr_mass = frame()
     parts = [Part("frame (FEA-sized, 1in tube)", fr, fr_mass, "#e67e22")]
     parts += battery() + drivetrain() + corners() + driver_and_controls() + systems() + aero()
+    if BODY == "closed":
+        parts += closed_body()
     # Not modelled but counted: HV/LV wiring, brake lines, coolant, body panels, fasteners
     parts.append(Part("misc (wiring, lines, coolant, fasteners)", cq.Solid.makeSphere(1, cq.Vector(X_MH, 0, 250)), 10.0, "#ffffff"))
     return parts
@@ -648,10 +702,10 @@ def render(parts: list[Part], path: Path) -> None:
     fig.savefig(path, dpi=110)
 
 
-def run(layout: str, aero_mode: str = "floor") -> None:
-    global LAYOUT, AERO
-    LAYOUT, AERO = layout, aero_mode
-    tag = f"{layout}-{aero_mode}"
+def run(layout: str, aero_mode: str = "floor", body: str = "open") -> None:
+    global LAYOUT, AERO, BODY
+    LAYOUT, AERO, BODY = layout, aero_mode, body
+    tag = f"{layout}-{aero_mode}" + ("-closed" if body == "closed" else "")
     parts = build()
     asm = cq.Assembly(name=f"proto-chassis-{tag}")
     for i, p in enumerate(parts):
@@ -705,6 +759,7 @@ def main() -> None:
     # Draft 2: side pods chosen (balance); aero runs with the floor only and with optional wings
     for aero_mode in ("floor", "full"):
         run("side_pods", aero_mode)
+    run("side_pods", "floor", "closed")  # bolt-on closed-wheel body for track days
 
 
 if __name__ == "__main__":
