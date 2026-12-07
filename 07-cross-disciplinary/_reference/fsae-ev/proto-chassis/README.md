@@ -4,6 +4,30 @@
 > two-seat road car with a centred battery ([design-spec.md §1](../design-spec.md)). The methods and
 > tools here carry over; the geometry will be reworked.
 
+## Two-seat road car: packaging draft 2 (`road_layout.py`)
+
+George, 2026-12-06: road car, two adult seats side by side, battery on the centreline, upright
+seating "like the evija or vantage", body "between an Aston Martin and a lotus" and about that size.
+`road_layout.py` (out/road-two-seat.png) is a layout sketch: outline frame, body drawn as an
+outline, masses mostly estimates.
+
+|                              | Draft 2                    | Aston Martin Vantage  |
+| ---------------------------- | -------------------------- | --------------------- |
+| Length x width (body) x roof | 4.46 x 1.95 x ~1.29 m      | ~4.47 x 1.94 x 1.27 m |
+| Wheelbase, tracks            | 2,700 mm; 1,620 / 1,620 mm | ~2,704 mm             |
+| Mass, no occupants (est.)    | ~540 kg, F/R 47/53         | ~1,600 kg+            |
+| With driver                  | ~640 kg, CG ~410 mm        |                       |
+
+- **Seating:** 22° seat back, hip 260 mm above the heel, knees bent; a 6'2" occupant's head top sits
+  at ~1,226 mm, so the roof or rollover hoop is at ~1,290 mm.
+- **Battery:** the four modules on edge in a 190 mm tunnel between the seats, from the footwells to
+  the seat backs.
+- **Front:** the cockpit sits behind the front wheels' swept path; the long nose holds the radiator,
+  the HV box and the charger, with room left for luggage or two more modules.
+- **Rear:** the diff on the axle and the motor behind it (track-car chain drive, mirrored).
+- **Wheels:** 225/45R17 road tires (est.); 13" (D3) suits neither the size nor road tires.
+- Remaining overlaps are modelling artifacts (occupants in their seats, a straight steering column).
+
 A **layout model**, not an engineered frame. Draft 1 (2026-12-06) placed the chosen parts from the
 component write-ups; draft 2 adds aero ([aero-options.md](../aero-options.md)) and a 1750 mm
 wheelbase; draft 3 (2026-12-06) adds suspension kinematics and re-sizes the frame for the real

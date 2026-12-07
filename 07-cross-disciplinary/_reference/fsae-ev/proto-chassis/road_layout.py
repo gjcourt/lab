@@ -1,10 +1,10 @@
-"""Two-seat road car: first-pass packaging (07-011, design-spec.md §1, R11-R15, D11, D12).
+"""Two-seat road car: packaging, draft 2 (07-011, design-spec.md §1, R11-R15, D11-D13).
 
-George, 2026-12-06: a road car with centred batteries, two adult seats side by side, his child in a
-booster on the passenger seat once old enough. This is a **layout sketch**: where things go, how
-wide and heavy the car gets, and where the CG lands. The frame is an outline (not FEA-sized) and
-most masses are estimates (marked est.). The track-car model (chassis.py) supplies the helpers,
-the occupant envelopes and the drivetrain parts.
+George, 2026-12-06: a road car with centred batteries, two adult seats side by side (his child in a
+booster once old enough), upright seating "like the evija or vantage", body "between an Aston
+Martin and a lotus", and "about that size". This is a **layout sketch**: where things go, how big
+and heavy the car gets, and where the CG lands. The frame is an outline (not FEA-sized), the body
+is drawn as its outline only, and most masses are estimates (marked est.).
 
 Run: ~/.venvs/cadquery/bin/python road_layout.py   -> out/road-two-seat.png, .step
 """
@@ -19,54 +19,71 @@ import chassis as c
 
 Part, box, tube, cyl_x, cyl_y = c.Part, c.box, c.tube, c.cyl_x, c.cyl_y
 
-# --- Layout parameters (mm; x rearward from the front axle, y left, z up) -----------------------
-# Side-by-side adults need ~1.1 m of width at their feet, but the front suspension needs a narrow
-# frame at the axle. So, as in a Caterham/Lotus 7, the footwells sit BEHIND the front suspension:
-# the cockpit moves rearward by SHIFT and a narrow nose box carries the front arms.
-TRACK_F, TRACK_R = 1410.0, 1460.0  # rear: the tires' inner edges clear the wide cockpit at the main hoop
-TIRE_OD, TIRE_W = 552.0, 185.0  # 185/60R13-class DOT road tire (est.); slicks are not road legal
+# --- Size target (Aston Martin Vantage ~4465 x 1942 x 1273 mm, wheelbase ~2704; Lotus Evija
+# 4459 x 2000 x 1122). mm; x rearward from the front axle, y left, z up --------------------------
+WHEELBASE = 2700.0
+TRACK_F, TRACK_R = 1620.0, 1620.0
+BODY_L_TARGET, BODY_W, BODY_H = 4460.0, 1950.0, 1270.0
+TIRE_OD, TIRE_W = 634.0, 225.0  # 225/45R17 (est.; D3 reopened: 13" fits neither the look nor road tires)
 WHEEL_R = TIRE_OD / 2
-RIM_R = 165.0  # 13" rim, lowest rim point = WHEEL_R - RIM_R above ground
+RIM_R = 17 * 25.4 / 2
 FLOOR_Z = 130.0  # frame floor rail centre; bottom ~117 mm, above the rim bottom (R14)
-DZ = FLOOR_Z - c.FLOOR_Z  # occupants and seats move up with the floor (track car floor at 60)
 
-TUNNEL_HALF = 95.0  # battery tunnel: 2 modules on edge side by side (2 x 79 + gaps + walls)
-SEAT_Y = TUNNEL_HALF + 10 + c.FRAME_HIP_HALF + 10  # seat centre line, each side of the tunnel
-COCKPIT_HALF = SEAT_Y + c.FRAME_HIP_HALF + 25  # inside of the side structure
-SIDE_DEPTH = 60.0  # side-impact structure depth outboard of the cockpit (double rail)
-FRAME_HALF = COCKPIT_HALF + SIDE_DEPTH
-NOSE_HALF = 330.0  # front suspension box: arms from here to the wheels (track car had ~309-360)
-FRONT_ARM_X = 160.0  # rear leg of the front wishbones; the footwell bulkhead must be behind it
+# --- Occupants: upright road seating (est., 6'2" / 1880 mm occupant sets every dimension) --------
+STATURE = 1880.0
+RECLINE = 22.0  # seat back from vertical (track car: 28)
+H_POINT_ABOVE_HEEL = 260.0  # low sports-car seating
+THIGH, SHIN = 0.245 * STATURE, 0.285 * STATURE  # hip-knee, knee-heel (est. fractions)
+SIT_H = 0.52 * STATURE  # seat surface to top of head
+HIP_HALF, CHEST_D, HEAD_R = 240.0, 260.0, 105.0
+HEEL_Z = FLOOR_Z + 20
+HIP_Z = HEEL_Z + H_POINT_ABOVE_HEEL
+KNEE_RISE = math.radians(10)
+KNEE_DX = THIGH * math.cos(KNEE_RISE)
+KNEE_Z = HIP_Z + THIGH * math.sin(KNEE_RISE)
+HEEL_DX = KNEE_DX + math.sqrt(SHIN**2 - (KNEE_Z - HEEL_Z) ** 2)  # hip to heel, horizontal
+PEDAL_REACH = HEEL_DX + 250  # hip to the pedal box front
+HEAD_TOP_Z = HIP_Z - 90 + SIT_H * math.cos(math.radians(RECLINE))
+BACK_DEPTH = 480.0  # hip to the seat-back bulkhead (reclined shell top clears it)
 
-c.set_driver("large (6'2\", 220 lb)")
-PEDAL_FRONT = c.feet_x() - 170  # track-car pedal box front, before the shift
-X_FW_MIN = max(FRONT_ARM_X + 60, WHEEL_R + 55)  # behind the arm pickups and behind the front tires
-SHIFT = X_FW_MIN - (PEDAL_FRONT - 40)
-X_FW = PEDAL_FRONT - 40 + SHIFT  # footwell bulkhead
-X_FH, X_MH = c.X_FH + SHIFT, c.X_MH + SHIFT  # front hoop / windscreen frame, main hoop
-X_NOSE = -600.0  # front crash structure ends here; bumper ahead of it
-CHAIN_C = c.WHEELBASE - c.motor_x()  # motor-to-diff centre distance from the track car
-# rear: diff 60 mm clear of the main hoop plus the 72T sprocket radius; motor BEHIND the axle
-WHEELBASE = X_MH + 60 + c.SPROCKET_R / 2
-X_RB = WHEELBASE + CHAIN_C + c.MOTOR_D / 2 + 60  # rear of the frame, behind the motor
-FRONT_HALF, REAR_HALF = NOSE_HALF, 425.0
-MH_HALF = COCKPIT_HALF + 15  # side structure tapers in at the main hoop so the rear tires clear it
-FH_TOP_Z, MH_TOP_Z = 760.0 + DZ, c.MH_TOP_Z + DZ
+TUNNEL_HALF = 95.0  # battery tunnel: 2 modules on edge side by side
+SEAT_Y = TUNNEL_HALF + 15 + HIP_HALF + 20
+COCKPIT_HALF = SEAT_Y + HIP_HALF + 40
+SILL = 100.0  # side-impact structure (sill) outboard of the cockpit
+FRAME_HALF = COCKPIT_HALF + SILL
+NOSE_HALF = 360.0  # front suspension box
+REAR_HALF = 450.0
+
+# Cockpit between the axles: the wide section ends ahead of the rear tires and starts behind the
+# front tires' swept corners; the rest of the wheelbase becomes a long nose (Aston proportions).
+X_MH = WHEELBASE - WHEEL_R - 70  # main hoop / seat-back bulkhead
+HIP_X = X_MH - BACK_DEPTH
+X_FW = HIP_X - PEDAL_REACH - 40  # footwell bulkhead
+X_COWL = max(WHEEL_R + 90, 0.0)  # front of the wide section (front tire + steering sweep)
+X_FH = HIP_X - 820  # windscreen base / A-pillar hoop, ahead of the steering wheel
+X_NOSE = -BODY_L_TARGET + (WHEELBASE + 760) + 0.0  # front crash structure end (overall length target)
+CHAIN_C = c.WHEELBASE - c.motor_x()
+X_RB = WHEELBASE + CHAIN_C + c.MOTOR_D / 2 + 60  # frame end behind the motor
+MH_HALF = COCKPIT_HALF + 15
+MH_TOP_Z = HEAD_TOP_Z + 60  # rollover hoop / roof line over the occupants' heads
+FH_TOP_Z = MH_TOP_Z - 120
+X_FH_TOP = X_FH + (FH_TOP_Z - 480) * math.tan(math.radians(30))  # A-pillar top, along the 30 deg screen
+DIFF_Z = WHEEL_R + c.DIFF_RAISE
 
 TUBE_KG_M = 0.96  # track car: 50 kg of tube over ~52 m of frame (mixed sizes)
-CRASH_ALLOWANCE_KG = 10.0  # front/rear crush structure and heavier side rails for road impacts (est., R15)
+CRASH_ALLOWANCE_KG = 15.0  # front/rear crush structure and sills for road impacts (est., R15)
 
 
 def frame() -> tuple[Part, float]:
-    """Outline space frame: nose crash box, narrow front suspension box, footwell bulkhead, wide
-    cockpit with side-impact rails, main hoop over both seats, front hoop / windscreen frame, rear
-    box around the diff and motor. For packaging and a mass estimate only."""
+    """Outline space frame: nose crash box, front suspension box, wide cockpit from the cowl to the
+    seat-back bulkhead with sills, A-pillar hoop, main hoop and roof rails over both seats, rear box
+    around the diff and motor. For packaging and a mass estimate only."""
     n = {
-        "bh": (X_NOSE, 260), "fs": (-250, NOSE_HALF), "fa": (FRONT_ARM_X, NOSE_HALF), "fw": (X_FW, FRAME_HALF),
+        "bh": (X_NOSE, 300), "fs": (-250, NOSE_HALF), "fa": (200, NOSE_HALF), "cw": (X_COWL, FRAME_HALF), "fw": (X_FW, FRAME_HALF),
         "fh": (X_FH, FRAME_HALF), "mh": (X_MH, MH_HALF), "ra": (WHEELBASE - 70, REAR_HALF), "rb": (X_RB, 360),
     }
     lo = {k: FLOOR_Z for k in n}
-    hi = {k: (480 + DZ if k in ("ra", "rb") else 400 + DZ) for k in n}
+    hi = {k: (720 if k in ("ra", "rb") else 480) for k in n}
     order = list(n)
     tubes, length = [], 0.0
 
@@ -84,39 +101,61 @@ def frame() -> tuple[Part, float]:
         for k in order:
             add(P(k, lo[k]), P(k, hi[k]))  # verticals
         # side-impact: inner lower rail and a mid rail along the cockpit
-        add((X_FW, s * COCKPIT_HALF, FLOOR_Z), (X_MH, s * COCKPIT_HALF, FLOOR_Z))
-        add((X_FW, s * FRAME_HALF, FLOOR_Z + 170), (X_MH, s * MH_HALF, FLOOR_Z + 170))
+        add((X_COWL, s * COCKPIT_HALF, FLOOR_Z), (X_MH, s * COCKPIT_HALF, FLOOR_Z))
+        add((X_COWL, s * FRAME_HALF, FLOOR_Z + 170), (X_MH, s * MH_HALF, FLOOR_Z + 170))
         # hoops: front hoop doubles as the windscreen frame; main hoop spans both seats
-        add((X_FH, s * FRAME_HALF, 400 + DZ), (X_FH + 40, s * (FRAME_HALF - 120), FH_TOP_Z))
-        add((X_MH, s * MH_HALF, 400 + DZ), (X_MH, s * (FRAME_HALF - 140), MH_TOP_Z))
-        add((X_MH, s * (FRAME_HALF - 140), MH_TOP_Z - 40), (X_MH + 420, s * REAR_HALF, 480 + DZ))  # hoop brace
+        add((X_FH, s * FRAME_HALF, 480), (X_FH_TOP, s * (FRAME_HALF - 160), FH_TOP_Z))
+        add((X_MH, s * MH_HALF, 480), (X_MH, s * (FRAME_HALF - 180), MH_TOP_Z))
+        add((X_MH, s * (FRAME_HALF - 180), MH_TOP_Z - 40), (X_MH + 420, s * REAR_HALF, 720))  # hoop brace
+        add((X_FH_TOP, s * (FRAME_HALF - 160), FH_TOP_Z), (X_MH, s * (FRAME_HALF - 180), MH_TOP_Z))  # roof rail
         # tunnel rails (carry the battery modules)
         add((X_FW, s * TUNNEL_HALF, FLOOR_Z), (X_MH + 40, s * TUNNEL_HALF, FLOOR_Z))
-        add((X_FW, s * TUNNEL_HALF, FLOOR_Z + 320), (X_MH + 40, s * TUNNEL_HALF, FLOOR_Z + 320))
+        add((X_FW, s * TUNNEL_HALF, FLOOR_Z + 330), (X_MH + 40, s * TUNNEL_HALF, FLOOR_Z + 330))
     for k in order:  # cross members, floor and top
         add((n[k][0], n[k][1], lo[k]), (n[k][0], -n[k][1], lo[k]))
         add((n[k][0], n[k][1], hi[k]), (n[k][0], -n[k][1], hi[k]))
-    add((X_FH + 40, FRAME_HALF - 120, FH_TOP_Z), (X_FH + 40, -(FRAME_HALF - 120), FH_TOP_Z))
-    add((X_MH, FRAME_HALF - 140, MH_TOP_Z), (X_MH, -(FRAME_HALF - 140), MH_TOP_Z))
+    add((X_FH_TOP + 30, FRAME_HALF - 160, FH_TOP_Z), (X_FH_TOP + 30, -(FRAME_HALF - 160), FH_TOP_Z))
+    add((X_MH, FRAME_HALF - 180, MH_TOP_Z), (X_MH, -(FRAME_HALF - 180), MH_TOP_Z))
     for s in (1, -1):  # floor diagonals in each cockpit bay
-        add((X_FW, s * FRAME_HALF, FLOOR_Z), (X_MH, -s * TUNNEL_HALF, FLOOR_Z))
+        add((X_COWL, s * FRAME_HALF, FLOOR_Z), (X_MH, -s * TUNNEL_HALF, FLOOR_Z))
     mass = length / 1000 * TUBE_KG_M * 1.25 + CRASH_ALLOWANCE_KG
     return Part(f"frame outline (est., {length / 1000:.0f} m of tube)", cq.Compound.makeCompound(tubes), round(mass, 1), "#e67e22"), length
 
 
+def occupant(y: float, who: str) -> list[Part]:
+    """Upright road seating: torso box reclined RECLINE, head, thighs rising 10 deg to the knee,
+    shins down to the heel on the floor; seat base and back."""
+    hip = cq.Vector(HIP_X, y, HIP_Z)
+    th = SIT_H - 90 - 2 * HEAD_R
+    torso = cq.Solid.makeBox(CHEST_D, 2 * (HIP_HALF - 20), th, cq.Vector(HIP_X - CHEST_D / 2, y - (HIP_HALF - 20), HIP_Z))
+    torso = torso.rotate(hip, hip + cq.Vector(0, 1, 0), RECLINE)
+    a = math.radians(RECLINE)
+    head = cq.Solid.makeSphere(HEAD_R, cq.Vector(HIP_X + (th + HEAD_R) * math.sin(a), y, HEAD_TOP_Z - HEAD_R))
+    limbs = []
+    for dy in (-110, 110):
+        knee = cq.Vector(HIP_X - KNEE_DX, y + dy, KNEE_Z)
+        heel = cq.Vector(HIP_X - HEEL_DX, y + dy, HEEL_Z + 40)
+        h = cq.Vector(HIP_X, y + dy, HIP_Z)
+        limbs.append(cq.Solid.makeCylinder(80, (knee - h).Length, h, (knee - h).normalized()))
+        limbs.append(cq.Solid.makeCylinder(60, (heel - knee).Length, knee, (heel - knee).normalized()))
+        limbs.append(box(heel.x - 230, heel.x + 30, y + dy - 50, y + dy + 50, HEEL_Z, HEEL_Z + 90))  # foot
+    body = Part(f"{who} (6'2\", upright, est.)", cq.Compound.makeCompound([torso, head] + limbs), 100.0, "#2980b9")
+    base = box(HIP_X - 200, HIP_X + 120, y - HIP_HALF, y + HIP_HALF, HEEL_Z + 60, HIP_Z - 60)
+    bx = HIP_X + CHEST_D / 2 + 10
+    back = cq.Solid.makeBox(40, 2 * HIP_HALF, 700, cq.Vector(bx, y - HIP_HALF, HIP_Z - 60))
+    back = back.rotate(cq.Vector(bx, y, HIP_Z - 60), cq.Vector(bx, y + 1, HIP_Z - 60), RECLINE)
+    seat = Part(f"{who} seat + 3-point belt (est.)", cq.Compound.makeCompound([base, back]), 9.0, "#7f8c8d")
+    return [body, seat]
+
+
 def occupants() -> list[Part]:
-    """The track car's driver envelope, seat and controls, moved up DZ and out to each seat."""
-    c.LAYOUT = "side_pods"
-    c.set_driver("large (6'2\", 220 lb)")
-    base = {p.name: p for p in c.driver_and_controls()}
-    out = []
-    for y, who in ((SEAT_Y, "driver"), (-SEAT_Y, "passenger")):
-        mv = cq.Vector(SHIFT, y, DZ)
-        for name, p in base.items():
-            if who == "passenger" and not (name.startswith("driver") or name.startswith("seat")):
-                continue  # steering and pedals on the driver's side only
-            label = name.replace("driver envelope (derived)", f"{who} envelope (6'2\", est.)").replace("seat + harness", f"{who} seat + 3-point belt")
-            out.append(Part(label, p.solid.translate(mv), p.mass, p.color))
+    out = occupant(SEAT_Y, "driver") + occupant(-SEAT_Y, "passenger")
+    wc = cq.Vector(HIP_X - 470, SEAT_Y, HIP_Z + 330)
+    wheel = cq.Solid.makeCylinder(185, 30, wc, cq.Vector(1, 0, 0.35).normalized())
+    column = tube(tuple(wc), (0, 200, 200), 22)  # to the rack ahead of the front axle
+    out.append(Part("steering wheel + column (est.)", cq.Compound.makeCompound([wheel, column]), 6.0, "#34495e"))
+    px = HIP_X - PEDAL_REACH
+    out.append(Part("pedal box (est.)", box(px - 150, px + 10, SEAT_Y - 150, SEAT_Y + 150, HEEL_Z, HEEL_Z + 280), 5.0, "#e74c3c"))
     return out
 
 
@@ -137,14 +176,9 @@ def wheels() -> list[Part]:
         for s in (1, -1):
             yc = s * tr / 2
             tire = cyl_y(x, yc, WHEEL_R, WHEEL_R, TIRE_W).cut(cyl_y(x, yc, WHEEL_R, RIM_R, TIRE_W + 2))
-            parts.append(Part(f"{tag} tire 185/60R13 (est.)", tire, 6.5, "#1e1e1e"))
-            parts.append(Part(f"{tag} wheel 13x6 (est.)", cyl_y(x, yc, WHEEL_R, RIM_R, TIRE_W - 20), 4.5, "#b2bec3"))
-            parts.append(Part(f"{tag} upright, hub, brake, links, damper (est.)", box(x - 40, x + 40, yc - s * 140 - 20, yc - s * 140 + 20, WHEEL_R - 120, WHEEL_R + 120), 9.0, "#7f8c8d"))
-            # cycle fender: arch over the top of the tire, as wide as the tread (VC 27600)
-            r = WHEEL_R + 40
-            arch = cyl_y(x, yc, WHEEL_R, r + 3, TIRE_W + 30).cut(cyl_y(x, yc, WHEEL_R, r, TIRE_W + 32))
-            arch = arch.cut(box(x - r - 10, x + r + 10, yc - 200, yc + 200, -10, WHEEL_R + 60))
-            parts.append(Part(f"{tag} cycle fender (est.)", arch, 1.5, "#dfe6e9"))
+            parts.append(Part(f"{tag} tire 225/45R17 (est.)", tire, 9.0, "#1e1e1e"))
+            parts.append(Part(f"{tag} wheel 17x8 (est.)", cyl_y(x, yc, WHEEL_R, RIM_R, TIRE_W - 20), 8.5, "#b2bec3"))
+            parts.append(Part(f"{tag} upright, hub, brake, links, damper (est.)", box(x - 40, x + 40, yc - s * 160 - 20, yc - s * 160 + 20, WHEEL_R - 140, WHEEL_R + 140), 12.0, "#7f8c8d"))
     return parts
 
 
@@ -156,53 +190,75 @@ def drivetrain() -> list[Part]:
     out = []
     for p in c.drivetrain():
         if p.name.startswith(keep):
-            sol = p.solid.mirror("YZ", cq.Vector(c.WHEELBASE, 0, 0)).translate(cq.Vector(WHEELBASE - c.WHEELBASE, 0, DZ))
+            sol = p.solid.mirror("YZ", cq.Vector(c.WHEELBASE, 0, 0)).translate(cq.Vector(WHEELBASE - c.WHEELBASE, 0, DIFF_Z - c.DIFF_Z))
             out.append(Part(p.name + (" (behind the axle)" if p.name.startswith("motor") else ""), sol, p.mass, p.color))
     hub_y = TRACK_R / 2 - 110
-    shafts = [tube((WHEELBASE, s * 75, c.DIFF_Z + DZ), (WHEELBASE, s * hub_y, WHEEL_R), 28) for s in (1, -1)]
+    shafts = [tube((WHEELBASE, s * 75, DIFF_Z), (WHEELBASE, s * hub_y, WHEEL_R), 28) for s in (1, -1)]
     out.append(Part("halfshafts + tripods", cq.Compound.makeCompound(shafts), 7.5, "#95a5a6"))
     return out
 
 
 def road_equipment() -> list[Part]:
     """R11 items. Masses are estimates."""
-    w = FRAME_HALF - 120
-    screen = box(X_FH - 160, X_FH - 154, -w, w, 400 + DZ, FH_TOP_Z - 20)
-    screen = screen.rotate(cq.Vector(X_FH - 157, 0, 400 + DZ), cq.Vector(X_FH - 157, 1, 400 + DZ), 25)
-    bumpers = [tube((X_NOSE - 140, -560, 260), (X_NOSE - 140, 560, 260), 50), tube((X_RB + 160, -620, 330), (X_RB + 160, 620, 330), 50)]
-    bumpers += [tube((X_NOSE - 140, s * 240, 260), (X_NOSE - 15, s * 240, 260), 40) for s in (1, -1)]  # crush cans
-    bumpers += [tube((X_RB + 160, s * 330, 330), (X_RB, s * 330, 330), 40) for s in (1, -1)]
-    lamps = [cyl_x(X_NOSE + 100, s * 520, 420, 70, 60) for s in (1, -1)] + [box(X_RB + 150, X_RB + 175, s * 560 - 60, s * 560 + 60, 380, 440) for s in (1, -1)]
-    mirrors = [box(X_FH + 60, X_FH + 80, *sorted((s * (FRAME_HALF + 40), s * (FRAME_HALF + 160))), 640, 720) for s in (1, -1)]
+    w = FRAME_HALF - 190
+    screen = box(X_FH + 20, X_FH + 28, -w, w, 480, FH_TOP_Z - 30)
+    screen = screen.rotate(cq.Vector(X_FH + 20, 0, 480), cq.Vector(X_FH + 20, 1, 480), 30)
+    xb, xr = X_NOSE - 140, X_RB + 160
+    bumpers = [tube((xb, -700, 330), (xb, 700, 330), 50), tube((xr, -720, 400), (xr, 720, 400), 50)]
+    bumpers += [tube((xb, s * 260, 330), (X_NOSE - 15, s * 260, 330), 40) for s in (1, -1)]  # crush cans
+    bumpers += [tube((xr, s * 330, 400), (X_RB, s * 330, 400), 40) for s in (1, -1)]
+    lamps = [cyl_x(X_NOSE + 120, s * 720, 560, 70, 60) for s in (1, -1)] + [box(X_RB + 150, X_RB + 175, s * 760 - 80, s * 760 + 80, 620, 680) for s in (1, -1)]
+    mirrors = [box(X_FH + 150, X_FH + 170, *sorted((s * (BODY_W / 2), s * (BODY_W / 2 + 110))), 820, 900) for s in (1, -1)]
     return [
-        Part("windscreen + wiper (est.)", screen, 6.0, "#74b9ff"),
-        Part("bumpers + crush cans (est.)", cq.Compound.makeCompound(bumpers), 8.0, "#636e72"),
-        Part("lights, horn, mirrors, wiring (est.)", cq.Compound.makeCompound(lamps + mirrors), 6.0, "#fdcb6e"),
+        Part("windscreen, laminated glass + wiper (est.)", screen, 12.0, "#74b9ff"),
+        Part("bumpers + crush cans (est.)", cq.Compound.makeCompound(bumpers), 10.0, "#636e72"),
+        Part("lights, horn, mirrors, wiring (est.)", cq.Compound.makeCompound(lamps + mirrors), 8.0, "#fdcb6e"),
     ]
 
 
+def body_outline() -> Part:
+    """Body envelope at the target size, drawn as an outline (the styled surface comes later).
+    Mass: ~12 m2 of panels at 2.5 kg/m2 (fibreglass) + 30% for doors, hinges, latches, mounts (est.)."""
+    x0, x1 = X_NOSE - 160, X_NOSE - 160 + BODY_L_TARGET
+    yw, z0, z1 = BODY_W / 2, 150.0, BODY_H
+    belt = 820.0
+    pts = [(x0, -yw * 0.8, z0), (x1, -yw * 0.85, z0)]
+    edges = []
+    for s in (1, -1):
+        y = s * yw
+        edges += [((x0 + 100, y * 0.85, z0), (x1 - 60, y * 0.9, z0)), ((x0, y * 0.8, 520), (x1, y * 0.85, 620)),
+                  ((x0 + 300, y * 0.95, belt - 200), (x1 - 150, y, belt)),  # shoulder line
+                  ((X_FH - 50, y * 0.72, belt), (X_FH + 300, y * 0.62, z1 - 40)), ((X_FH + 300, y * 0.62, z1 - 40), (X_MH + 150, y * 0.6, z1)),  # greenhouse
+                  ((X_MH + 150, y * 0.6, z1), (x1 - 300, y * 0.8, belt + 40))]
+    edges += [((x0, yw * 0.8, 520), (x0, -yw * 0.8, 520)), ((x1, yw * 0.85, 620), (x1, -yw * 0.85, 620))]
+    del pts
+    shell = cq.Compound.makeCompound([tube(p, q, 8) for p, q in edges])
+    return Part(f"body outline {BODY_L_TARGET / 1000:.2f} x {BODY_W / 1000:.2f} x {BODY_H / 1000:.2f} m (est. 12 m2)", shell, round(12 * 2.5 * 1.3, 1), "#a29bfe")
+
+
 def systems() -> list[Part]:
-    """HV box and charger in the nose box ahead of the footwells, radiator at the nose, LV at the
+    """HV box and charger ahead of the footwells (long-nose bay), radiator at the nose, LV at the
     rear. Positions are packaging guesses."""
+    bay = (X_COWL + X_FW) / 2
     return [
-        Part("HV box (contactors, fuse, IMD, BMS)", box(-230, -10, -150, 150, FLOOR_Z + 210, FLOOR_Z + 330), 6.0, "#c0392b"),
-        Part("charger 6.6 kW + J1772 inlet (est.)", box(X_FW - 230, X_FW - 20, -150, 150, FLOOR_Z + 210, FLOOR_Z + 320), 8.0, "#e17055"),
-        Part("radiator + fan, nose-mounted (est.)", box(X_NOSE + 10, X_NOSE + 50, -220, 220, 180, 420), 5.0, "#3498db"),
-        Part("coolant pump + lines (est.)", cyl_x(X_NOSE + 120, 0, 220, 35, 120), 3.0, "#3498db"),
-        Part("DC-DC + 12 V battery", box(WHEELBASE + 120, WHEELBASE + 240, 160, 215, FLOOR_Z + 220, FLOOR_Z + 360), 3.5, "#27ae60"),
-        Part("body: floor pan, tunnel cover, side skins, nose (est.)", box(X_NOSE, X_RB, -5, 5, FLOOR_Z - 15, FLOOR_Z - 12), 18.0, "#dfe6e9"),
-        Part("misc (HV/LV wiring, lines, fasteners) (est.)", cq.Solid.makeSphere(1, cq.Vector(X_MH, 0, 300)), 12.0, "#ffffff"),
+        Part("HV box (contactors, fuse, IMD, BMS)", box(bay - 180, bay + 40, -150, 150, FLOOR_Z + 150, FLOOR_Z + 310), 6.0, "#c0392b"),
+        Part("charger 6.6 kW + J1772 inlet (est.)", box(bay - 180, bay + 30, -150, 150, FLOOR_Z + 30, FLOOR_Z + 130), 8.0, "#e17055"),
+        Part("radiator + fan, nose-mounted (est.)", box(X_NOSE + 50, X_NOSE + 90, -260, 260, 200, 460), 6.0, "#3498db"),
+        Part("coolant pump + lines (est.)", cyl_x(X_NOSE + 200, 0, 240, 35, 120), 4.0, "#3498db"),
+        Part("DC-DC + 12 V battery", box(WHEELBASE + 130, WHEELBASE + 250, 200, 255, FLOOR_Z + 260, FLOOR_Z + 400), 3.5, "#27ae60"),
+        Part("interior: floor, tunnel cover, dash, trim (est.)", box(X_FW, X_MH, -5, 5, FLOOR_Z - 15, FLOOR_Z - 12), 20.0, "#dfe6e9"),
+        Part("misc (HV/LV wiring, lines, fasteners) (est.)", cq.Solid.makeSphere(1, cq.Vector(X_MH, 0, 350)), 15.0, "#ffffff"),
     ]
 
 
 def build() -> list[Part]:
     fr, _ = frame()
-    return [fr] + battery() + occupants() + wheels() + drivetrain() + road_equipment() + systems()
+    return [fr] + battery() + occupants() + wheels() + drivetrain() + road_equipment() + [body_outline()] + systems()
 
 
 def clashes(parts: list[Part]) -> list[str]:
     out = []
-    skip = ("misc", "body")
+    skip = ("misc", "body outline", "interior")
     for i, a in enumerate(parts):
         for b in parts[i + 1:]:
             if a.name.startswith(skip) or b.name.startswith(skip):
@@ -222,8 +278,8 @@ def main() -> None:
     print(f"{'part':58s} {'kg':>6s}")
     for p in parts:
         print(f"{p.name:58s} {p.mass:6.1f}")
-    car = [p for p in parts if "envelope" not in p.name]
-    with_driver = [p for p in parts if "passenger envelope" not in p.name]
+    car = [p for p in parts if "6'2" not in p.name]
+    with_driver = [p for p in parts if not p.name.startswith("passenger (")]
 
     def props(ps):
         tot = sum(p.mass for p in ps)
@@ -237,14 +293,15 @@ def main() -> None:
         print(f"{label:32s} {tot:5.0f} kg  F/R {front:.0f}/{100 - front:.0f}  CG z {cz:.0f} mm  CG y {cy:+.0f} mm")
     bb = cq.Compound.makeCompound([p.solid for p in parts if not p.name.startswith("misc")]).BoundingBox()
     print(f"overall: L {bb.xlen:.0f} x W {bb.ylen:.0f} x H {bb.zlen:.0f} mm; frame {2 * FRAME_HALF:.0f} mm wide at the cockpit")
-    print(f"wheelbase {WHEELBASE:.0f} mm; cockpit moved back {SHIFT:.0f} mm; footwell bulkhead x {X_FW:.0f}; tracks {TRACK_F:.0f}/{TRACK_R:.0f}")
+    print(f"wheelbase {WHEELBASE:.0f}; tracks {TRACK_F:.0f}/{TRACK_R:.0f}; cowl x {X_COWL:.0f}, footwell x {X_FW:.0f}, hip x {HIP_X:.0f}, seat back x {X_MH:.0f}")
+    print(f"hip z {HIP_Z:.0f}, head top z {HEAD_TOP_Z:.0f}, roof/hoop z {MH_TOP_Z:.0f}; nose bay (cowl to footwell) {X_FW - X_COWL:.0f} mm long")
     print(f"seat centres y = +-{SEAT_Y:.0f} mm; tunnel {2 * TUNNEL_HALF:.0f} mm wide; floor bottom {FLOOR_Z - 12.7:.0f} mm, rim bottom {WHEEL_R - RIM_R:.0f} mm")
     cl = clashes(parts)
     print("clashes:" if cl else "clashes: none")
     for line in cl:
         print("  " + line)
-    c.render(parts, c.OUT / "road-two-seat.png", x_range=(-1000, 3100),
-             heading="07-011 two-seat road car, packaging first pass; 6'2\" occupants shown")
+    c.render(parts, c.OUT / "road-two-seat.png", x_range=(X_NOSE - 250, X_NOSE - 250 + 4900),
+             heading="07-011 two-seat road car, packaging draft 2 (Vantage-size, upright seating); 6'2\" occupants")
     asm = cq.Assembly(name="road-two-seat")
     for i, p in enumerate(parts):
         if not p.name.startswith("misc"):
