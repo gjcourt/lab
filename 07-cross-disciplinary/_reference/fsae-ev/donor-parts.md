@@ -53,6 +53,26 @@ look, or parts tied to the donor's crash structure (air bags).
 | Charge port                                       | **Maybe**     | NACS/J1772 inlet                                                        | With DC fast charging later                                       |
 | HV contactors, fuses, junction box                | **Maybe**     | Yes                                                                     | Compare with EV200/FWH parts in D16                               |
 
+### Model S service manual (public, service.tesla.com)
+
+Tesla publishes the Model S service manual free at
+<https://service.tesla.com/docs/ModelS/ServiceManual/en-us/index.html>, so there's no need to copy
+it: link to the procedures. A title index is kept locally (`~/src/tesla-model-s-reference/`).
+Sections that cover the donor parts:
+
+| Donor part                                                                                                                                                                            | Manual section           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| Small drive unit (the dual-motor cars' front unit, 1st/2nd generation), its mounts, halfshafts, gearbox fluid, front inverter                                                         | 39 - Front Drive Unit    |
+| PTC cabin heater, A/C compressor, battery chiller + TXV, 3-way and 4-way coolant valves, battery and powertrain coolant pumps, radiator, coolant reservoir, thermal controller module | 18 - Thermal Management  |
+| Battery-side electric coolant heater                                                                                                                                                  | 18 - Thermal Management  |
+| Brake vacuum pump                                                                                                                                                                     | 33 - Brakes              |
+| Charge ports (NACS motorized/non-motorized, Type 2), charge-port voltage check                                                                                                        | 44 - High Voltage System |
+| Pack contactors, pyrotechnic fuse, BMS boards                                                                                                                                         | 16 - HV Battery System   |
+| E-fuse modules, 12 V fuse boxes, pyrotechnic 12 V disconnect                                                                                                                          | 17 - Electrical          |
+
+The same voltage caveat applies: the Model S charger, heater, compressor and DC-DC are designed for
+its ~350–400 V pack _(check)_, above our ~198–252 V.
+
 ## Mazda CX-90 PHEV (e-SKYACTIV PHEV), 2025: hybrid parts indexed
 
 George, 2026-12-06: pull hybrid-system components "in the case we can use donor components for
