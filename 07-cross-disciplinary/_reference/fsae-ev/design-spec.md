@@ -357,7 +357,11 @@ George decides these; the spec does not assume an answer.
   "let's do model S small drive unit"**: a used Tesla Model S small drive unit (motor, inverter,
   reduction gear and differential in one), controlled by the AEM Electronics SDU board or the
   open-source openinverter board. To confirm before buying: mass and minimum operating voltage (not
-  found in the 2026-12-06 search).
+  found in the 2026-12-06 search). **Rear drive first** (George, 2026-12-06: "Let's keep rear drive
+  first", after asking about four motors like the Evija and how front drive could work). Front drive
+  later would mean custom driven front uprights on the ND front subframe (preferred), a dual-motor
+  Model S front end, or another donor's driven double-wishbone front; see the 2026-12-06 discussion
+  in proto-chassis/README.md. Whether to reserve space for it now is not decided.
 - **D3. Wheel size:** 13" (2026-12-05) superseded 2026-12-06: 17" on Mazda ND 4x100 hubs (D15).
 - **D4. Rules posture:** decided 2026-12-06: the California Vehicle Code and SPCNS inspection are
   binding; the FSAE EV rules are a reference (principle 1).
