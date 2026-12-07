@@ -31,6 +31,25 @@ cabin set back).
 - **Wheels:** 205/45R17 on 4x100 ND hubs (est.).
 - Remaining overlaps are modelling artifacts (occupants in seats, a straight steering column).
 
+### Range and performance budget (`road_budget.py`)
+
+First-order estimates from the draft-3 masses: road load (CdA 0.65 m², Crr 0.011, 300 W accessories)
+over 85% battery-to-wheel efficiency, 90% of the 53 kWh pack usable. All inputs are estimates.
+
+| Driving                        | Wh/mi | Range, driver / two adults |
+| ------------------------------ | ----- | -------------------------- |
+| City, stop-and-go (60% regen)  | 140   | 341 / 314 mi               |
+| Mixed: 70% city, 30% at 65 mph | 165   | 289 / 272 mi               |
+| Steady 65 mph                  | 225   | 212 / 207 mi               |
+| Steady 70 mph                  | 252   | 189 / 185 mi               |
+| Steady 75 mph                  | 282   | 169 / 166 mi               |
+
+- **SF–Healdsburg round trip** (~140 mi at 68 mph, two adults): ~35 kWh, ~28% left.
+- **Power:** the small drive unit's 180 kW is rated at ~400 V; at 228 V, ~103 kW (assumes power
+  scales with voltage). The pack can supply ~171 kW at 750 A.
+- **0–60 mph:** ~4.8 s with a driver, launch traction-limited at ~0.66 g (rear-drive, 57% rear).
+- **AC charge** 10–100% at 6.6 kW: ~8 h.
+
 A **layout model**, not an engineered frame. Draft 1 (2026-12-06) placed the chosen parts from the
 component write-ups; draft 2 adds aero ([aero-options.md](../aero-options.md)) and a 1750 mm
 wheelbase; draft 3 (2026-12-06) adds suspension kinematics and re-sizes the frame for the real
