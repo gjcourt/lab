@@ -430,6 +430,12 @@ George decides these; the spec does not assume an answer.
   can start now and need George's input.
 - **D19. Insurance:** deferred by George (2026-12-06: "I'll worry about insurance later"). Open risk
   to D11: homebuilt policies reportedly restrict commuting (road-car-research.md §5).
+- **D20. Crash space:** 2026-12-06. First-order budgets (proto-chassis/crash.py): front OK (~800 mm
+  crush, ~21 g mean at 56 km/h); rear too short (464 mm bumper to battery with the drive unit in
+  between, ~40 g); side thin (~214 mm to the occupant, ~240 mm to the rear stack). The braced tube
+  frame has no crash load paths yet (static check: 20–100x yield). **George: lengthen the rear
+  overhang ~250–300 mm** ("Length ok"; ~4.7–4.75 m overall). Body width: options under discussion.
+  The HV box and charger move out of the front crush zone.
 
 ## References to gather (Phase 0)
 
