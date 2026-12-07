@@ -522,3 +522,26 @@ kg). Car without occupants ~1,142 kg (est.):
 | 0–60 mph | ~4.7 s | |
 
 At the 1.5× sizing (412 kg frame): mixed 352/336 mi, 70 mph 272/267 mi. All estimates.
+
+**Frame tubes vs parts** (`frameclash.py`: every member at its crash-sized diameter against every
+layout part). Fixed:
+
+- front tyres: struts D–cowl_mid and E–cowl_lo ran through them; now D–cowl_hi only and E–fr_cowl;
+- rear tyres: bb_lo–L and bb_lo–rk_hi; now from the inboard rail node rr_bb;
+- drive unit: the rear-box floor X (rk_lo–rn_lo) is now in the top plane (rk_hi–rn_hi);
+- tunnel modules: station t1 moved 30 mm ahead of the module row (it sat inside modules 1–4);
+- seats: inner sill rails 30 mm further outboard;
+- air distribution unit: bottom raised 15 mm, clear of the tunnel top rail.
+
+After the fixes (1.2×: 269 kg tube, 13,248 N·m/°; 1.5×: 341 kg, 21,725 N·m/°; all crash cases
+hold; all 16 modules still lift out):
+
+- **Open, needs a decision:** the pedal box (est. 160 mm deep) reaches ~110 mm forward through the
+  footwell bulkhead into the front box around the ND subframe's rear mounts (F); 14 driver-side
+  bulkhead and front-box tubes run through it.
+- Intended: the dash beam tubes inside the dash bracket part; refrigerant lines through the bulkhead.
+- Contact level (1–4 cm3, ~1 mm): tunnel wall diagonal vs module 4, rn_lo cross member vs the drive
+  unit's rear face, fd_hi–cowl_hi vs the front tyre top, tunnel top rail vs the windscreen. The
+  front-tyre one ignores steering lock; check it with the swept tyre.
+- Floor tubes under the modules must stay ≤ ~28 mm diameter (module bottoms are 15 mm above the floor
+  rail centre); at both sizings they do.

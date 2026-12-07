@@ -313,7 +313,7 @@ def cabin_systems() -> list[Part]:
     return [
         Part("ND A/C unit: evaporator + heater core (donor, est. size)", box(X_FW + 40, X_FW + 330, py - 115, py + 245, FLOOR_Z + 170, FLOOR_Z + 430), 8.0, "#00b894"),
         Part("ND blower + blower fan controller (donor, est. size)", box(X_FW + 70, X_FW + 290, -COCKPIT_HALF + 25, py - 115, FLOOR_Z + 190, FLOOR_Z + 410), 3.0, "#00b894"),
-        Part("ND air distribution unit + ducts (donor, est. size)", box(X_FW + 90, X_FW + 350, -200, 200, FLOOR_Z + 350, FLOOR_Z + 490), 2.0, "#00b894"),
+        Part("ND air distribution unit + ducts (donor, est. size)", box(X_FW + 90, X_FW + 350, -200, 200, FLOOR_Z + 365, FLOOR_Z + 490), 2.0, "#00b894"),
         Part("ND passenger air bag module (donor, est. size)", box(X_FH + 225, X_FH + 335, py - 150, py + 150, FLOOR_Z + 590, FLOOR_Z + 670), 3.0, "#e84393"),
         Part("ND SAS (air bag + DSC sensor) control module behind the seats (donor)", box(X_MH - 120, X_MH - 40, -60, 60, FLOOR_Z + 360, FLOOR_Z + 405), 0.6, "#e84393"),
         Part("ND crash zone sensors x2, front bumper corners (donor)", cq.Compound.makeCompound([box(X_NOSE + 100, X_NOSE + 140, s * 250 - 30, s * 250 + 30, 420, 470) for s in (1, -1)]), 0.3, "#e84393"),

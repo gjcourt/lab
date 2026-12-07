@@ -86,7 +86,8 @@ def geometry():
     n["dash"] = (r.X_FH + 200, r.COCKPIT_HALF + 55, dz)
     n["dash_c"] = (r.X_FH + 200, th, dz)
     # battery tunnel: a box, stations at the footwell, the module joint and the seat back
-    t_x = [x_fw + 20, x_fw + 20 + c.MOD_L + 5, x_mh]
+    # D21: t1 sits 30 mm ahead of the tunnel module row (it was at the old two-row joint, inside module 1-4)
+    t_x = [x_fw + 20, x_fw + 20 + c.MOD_L + 10 - 30, x_mh]
     for i, x in enumerate(t_x):
         n[f"t{i}_lo"], n[f"t{i}_hi"] = (x, th, lo), (x, th, tz)
     # rear battery bay cage, then the rear box around the ND rear mounts and damper tops
@@ -107,7 +108,7 @@ def geometry():
     # v4 (D20 crash): box sills, inner face at the cockpit side (SILL deep), lower and mid rails
     for s_ in ("cowl", "s1", "s2", "s3"):
         x = n[s_ + "_lo"][0]
-        n[s_ + "_loi"], n[s_ + "_midi"] = (x, r.COCKPIT_HALF, lo), (x, r.COCKPIT_HALF, lo + 220)
+        n[s_ + "_loi"], n[s_ + "_midi"] = (x, r.COCKPIT_HALF + 30, lo), (x, r.COCKPIT_HALF + 30, lo + 220)  # D21: +30 so a ~50 mm tube clears the seat
     M = []  # (a, b, cross) ; cross=True joins left to right (a and b both on centreline pairs)
 
     def side(*chain):
@@ -144,14 +145,14 @@ def geometry():
     side("rk_lo", "rn_lo", "N"), side("rk_hi", "rn_hi"), side("rn_lo", "rn_hi"), side("N", "rn_hi"), side("rk_lo", "rn_hi"), side("L", "rn_hi")
     side("rn_lo", "tail_lo"), side("rn_hi", "tail_hi"), side("tail_lo", "tail_hi"), side("rn_lo", "tail_hi")
     side("mh_top", "bc_hi"), side("mh_top", "bb_hi")  # hoop braces back to the bay
-    side("bb_lo", "rk_hi")
+    side("rr_bb", "rk_hi")  # D21: from the inboard rail node; bb_lo-rk_hi crossed the rear tyre
     # v3: braced ends and joints (the twist map showed ~31% of the twist in the 0.43 m front box and
     # ~20% between the battery bay and the rear mounts): X's in the front box faces, struts from the
     # damper tops to the cowl hoop, the tunnel tied into the cowl and main hoop, the bay into the rear box
-    side("D", "cowl_hi"), side("D", "cowl_mid"), side("fd_hi", "cowl_hi"), side("E", "cowl_lo")
+    side("D", "cowl_hi"), side("fd_hi", "cowl_hi"), side("E", "fr_cowl")  # D21: D-cowl_mid and E-cowl_lo crossed the front tyre
     side("t0_hi", "cowl_hi"), side("t0_lo", "cowl_mid"), side("t0_hi", "cowl_mid")
     side("t2_hi", "mh_hi"), side("t2_lo", "mh_mid")
-    side("bb_hi", "K"), side("bb_lo", "L"), side("J", "rk_hi")
+    side("bb_hi", "K"), side("rr_bb", "L"), side("J", "rk_hi")  # D21: rr_bb-L (bb_lo-L crossed the rear tyre)
     # D21: bc_hi-rk_hi is gone (it ran over the rear stack and blocked module lift-out); the bay side
     # walls are triangulated through the mid-bay station instead
     side("bm_hi", "bb_lo")
@@ -186,7 +187,8 @@ def geometry():
               "t0_lo", "t1_lo", "t2_lo", "bm_lo", "bb_lo", "bb_hi", "rk_lo", "rk_hi", "rn_lo", "rn_hi", "tail_lo", "tail_hi"):
         M.append((k, k, True))
     # cross-car X's: tunnel and bay floors, front box faces and top, cockpit floor, main-hoop plane, bay into rear box
-    for a, b in (("t0_lo", "t1_lo"), ("t1_lo", "t2_lo"), ("mh_lo", "bm_lo"), ("fa_lo", "fb_lo"), ("rk_lo", "rn_lo"), ("cowl_lo", "s2_lo"), ("s2_lo", "mh_lo"),
+    # D21: the rear-box X is in the top plane (rk_hi-rn_hi); the floor X (rk_lo-rn_lo) ran into the drive unit
+    for a, b in (("t0_lo", "t1_lo"), ("t1_lo", "t2_lo"), ("mh_lo", "bm_lo"), ("fa_lo", "fb_lo"), ("rk_hi", "rn_hi"), ("cowl_lo", "s2_lo"), ("s2_lo", "mh_lo"),
                  ("fd_hi", "fb_hi"), ("fa_hi", "fd_hi"), ("fb_lo", "fb_hi"), ("fa_lo", "fa_hi"), ("t2_hi", "mh_lo"), ("bb_hi", "rk_hi"), ("bb_lo", "rk_lo"), ("bm_lo", "bb_lo")):
         M.append((a, b, "X"))
     if __import__("os").environ.get("BAY_LID_BRACE"):  # experiment: bolt-in X over the rear bay (removed to lift modules out)
