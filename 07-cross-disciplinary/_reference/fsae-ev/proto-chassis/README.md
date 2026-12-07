@@ -71,6 +71,40 @@ enclosure (tunnel and rear bay as triangulated boxes with cross-members), a rear
 around the measured ND subframe mounts, and triangulated sills. As with the track car, every load
 point gets a node.
 
+### Frame v3: braced ends, battery serviceable from above
+
+George, 2026-12-06: the battery has to be home-serviceable without losing stiffness. A twist map of
+frame v2 (rotation along the car under a 1,000 N·m couple) showed the flex at the ends, not in the
+sills: ~31% of the twist in the 0.43 m front box, ~20% between the battery bay and the rear mounts,
+and the tunnel poorly tied to the cowl. Box sills added only ~10% for ~30 kg. Bracing the ends and
+joints instead (X's in the front box faces, struts from the damper tops to the cowl hoop, the tunnel
+tied into the cowl and main hoop, the bay into the rear box) roughly doubles torsional stiffness,
+and then the battery tunnel and rear bay need **no top cross members**: modules lift out from above
+under plain, non-structural lids (~25 kg each, no car lift).
+
+| Variant (each re-sized to pass)     | Tube                                             | Torsion            | Peak           |
+| ----------------------------------- | ------------------------------------------------ | ------------------ | -------------- |
+| v2, welded battery tops             | 129 kg                                           | ~1,970 N·m/°       | 179 MPa        |
+| v2, tops removed                    | —                                                | ~1,530 N·m/°       | fails 3 g bump |
+| v2 + box sills, welded tops         | 158–161 kg                                       | ~2,150–2,210 N·m/° | 179 MPa        |
+| **v3: braced ends, tops open**      | **138 kg** (~172 kg with nodes/gussets/brackets) | **~3,750 N·m/°**   | **158 MPa**    |
+| v3 with welded tops (for reference) | 144 kg                                           | ~4,600 N·m/°       | 173 MPa        |
+
+Car without occupants ~918 kg (est.).
+
+### Drive layout: rear first (George, 2026-12-06)
+
+- **All 16 modules behind the seats** (tunnel removed): either a 3,120 mm wheelbase (4 high) or an
+  817 mm-tall stack (8 high), and the car goes tail-heavy at 34–36 / 64–66 F/R (current split:
+  43/57). Not adopted.
+- **Four motors like the Evija:** the 16-module pack can deliver ~274 kW for 10 s (750 A), which one
+  Model S small drive unit (~164 kW at 365 V, est.) already uses most of; the ND front hubs aren't
+  driven; four inverters and torque vectoring add mass, cost and software. Not adopted.
+- **Front drive later, if wanted:** custom driven front uprights on the ND front subframe (keeps ND
+  arms, rack, brakes; hub bearing ideally OEM), a dual-motor Model S front end (heavy, wider track),
+  or another donor's driven double-wishbone front. A front drive unit would sit at/ahead of the
+  front axle (+75–85 kg, F/R toward ~47/53, est.).
+
 ### Frame v2 (`road_frame.py`): braced around the ND mounts and the battery
 
 Every load point is a node. The MX-5 ND subframe mounts (front crossmember C/E/F, rear crossmember
