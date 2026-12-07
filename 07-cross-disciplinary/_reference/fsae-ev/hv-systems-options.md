@@ -1,5 +1,18 @@
 # BMS, shutdown circuit, charging, LV power and cooling
 
+> **2026-12-06, road car: the pack is now 10 Tesla modules in series, ~228 V nominal (~200–250 V),
+> with a Tesla Model S small drive unit (design-spec D2, D14).** Parts below were chosen for ~91 V;
+> what changes:
+>
+> | Part                  | ~91 V choice below                            | At ~228 V                                                                                                          |
+> | --------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+> | BMS                   | Orion BMS 2, 24-cell                          | 60 cells in series: needs a larger Orion 2 (72-cell size); check Tesla-module wiring for 10 modules                |
+> | Charger               | Elcon/TC 6.6 kW, 96 V                         | A 6.6 kW CAN unit whose output covers ~200–255 V                                                                   |
+> | DC-DC                 | Mean Well SD-500H-12 (72–144 V in)            | Needs ~180–270 V input; not chosen yet                                                                             |
+> | Precharge             | Sevcon internal                               | The drive unit's inverter needs an external precharge circuit (resistor + relay)                                   |
+> | Contactors, fuse, IMD | EV200 (900 V), FWH-600A (500 V), Bender IR155 | Voltage ratings still fit; re-size the fuse for the drive unit's current                                           |
+> | DC fast charging      | n/a                                           | ~228 V clears public chargers' ~150–200 V minimum; a CCS controller (Foccci) can come later (road-car-research.md) |
+
 Research from 2026-12-05 for [design-spec.md](design-spec.md) §7–8. Prices come from search-result
 summaries, not opened pages; treat all as indicative. Inputs: 4 Tesla Model S modules in series
 (24S, ~91 V nominal, charged to 96 V, ~21 kWh; [battery-options.md](battery-options.md)), Sevcon

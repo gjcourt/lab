@@ -89,3 +89,37 @@ units the hobby community controls):
   [usa7s.net](https://usa7s.net/ips/topic/14248-insurance/page/2)). Hagerty reportedly won't cover a
   Caterham in California (forum); Hagerty Canada excludes inexpensive home-built kit cars. No EV or
   cost data found. **Confirm with insurers before committing the design to daily use.**
+
+## 6. Mazda MX-5 ND subframes (D15)
+
+Search 2026-12-06; most figures are snippets.
+
+- **No public ND subframe dimensions, mounting-bolt positions, hardpoints, roll-centre or camber
+  data, or halfshaft spline count were found.** They need the Mazda ND workshop manual (body
+  dimensions section) or measuring a donor car.
+- **The power plant frame (PPF)** ties the transmission to the diff nose
+  ([Flyin' Miata](https://flyinmiata.com/blogs/news/whats-a-ppf-how-do-you-adjust-it)); the diff
+  bolts to the rear subframe through one bushing each side. The drive unit replaces both, so its
+  mounts carry the torque reaction the PPF used to.
+- **Axle loads.** ND: ~1,060 kg curb (2,332 lb, [Moss](https://mossmiata.com/miata-mx5-2016-nd),
+  snippet), ~53/47 (one listing; Mazda's stated target 50/50). GAWR 628 kg front, 620 kg rear
+  ([Mazda owner's manual](https://www.mazdausa.com/static/manuals/2023/mx-5/contents/10020106.html)).
+  This car with a driver: ~828 kg at 43/57 (road_layout.py, est.):
+
+  | Per corner, with driver | ND (curb, est.) | This car (est.)          |
+  | ----------------------- | --------------- | ------------------------ |
+  | Front                   | ~280 kg         | ~178 kg (~36% lighter)   |
+  | Rear                    | ~250 kg         | ~236 kg (about the same) |
+
+  So ND rear springs and dampers are close to right, but the front needs ~35–40% softer springs for
+  the same ride frequency: adjustable coilovers rather than stock front parts. Aftermarket ND
+  springs run ~180–300 lb/in front, ~113–175 lb/in rear (Racing Beat, Progress, Swift, Flyin' Miata;
+  snippets).
+
+- **Drive unit to ND hubs:** EV West sells chromoly stub axles for the Tesla small drive unit ($750,
+  not Miata-specific;
+  [EV West](https://evwest.com/evw-ms-930c-tesla-930-stub-axle-conversion-kit-for-porsche-vw-and-others),
+  snippet). No ND + Tesla build found. Forum warning: halfshaft plunge loads can damage a Tesla unit
+  (snippet). NA/NC outboard splines are 26 (snippet); ND not found.
+- **Used parts:** a complete ND-era rear end with open diff ~$250 (eBay listing, snippet); an ND
+  rear subframe is listed at AH Parts (part N243-28-800E, no price). No ND front subframe price.
