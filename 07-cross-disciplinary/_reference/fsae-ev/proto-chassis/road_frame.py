@@ -120,13 +120,21 @@ def geometry():
     side("rn_lo", "tail_lo"), side("rn_hi", "tail_hi"), side("tail_lo", "tail_hi"), side("rn_lo", "tail_hi")
     side("mh_top", "bc_hi"), side("mh_top", "bb_hi")  # hoop braces back to the bay
     side("bb_lo", "rk_hi")
-    # cross members (left to right)
+    # v3: braced ends and joints (the twist map showed ~31% of the twist in the 0.43 m front box and
+    # ~20% between the battery bay and the rear mounts): X's in the front box faces, struts from the
+    # damper tops to the cowl hoop, the tunnel tied into the cowl and main hoop, the bay into the rear box
+    side("D", "cowl_hi"), side("D", "cowl_mid"), side("fd_hi", "cowl_hi"), side("E", "cowl_lo")
+    side("t0_hi", "cowl_hi"), side("t0_lo", "cowl_mid"), side("t0_hi", "cowl_mid")
+    side("t2_hi", "mh_hi"), side("t2_lo", "mh_mid")
+    side("bb_hi", "K"), side("bb_lo", "L"), side("bc_hi", "rk_hi"), side("J", "rk_hi")
+    # cross members (left to right). The battery tunnel and rear bay have NO top cross members, so
+    # modules lift out from above under plain (non-structural) lids: George, 2026-12-06, home service
     for k in ("nose_lo", "nose_hi", "fa_lo", "fa_hi", "fd_hi", "fb_lo", "fb_hi", "cowl_lo", "cowl_hi", "s2_lo", "mh_lo", "mh_hi", "mh_top", "ap_top",
-              "t0_lo", "t0_hi", "t1_lo", "t1_hi", "t2_lo", "t2_hi", "bb_lo", "bb_hi", "rk_lo", "rk_hi", "rn_lo", "rn_hi", "tail_lo", "tail_hi"):
+              "t0_lo", "t1_lo", "t2_lo", "bb_lo", "rk_lo", "rk_hi", "rn_lo", "rn_hi", "tail_lo", "tail_hi"):
         M.append((k, k, True))
-    # floor and top diagonals in the tunnel and the bays (cross-car X's)
-    for a, b in (("t0_lo", "t1_lo"), ("t1_lo", "t2_lo"), ("t0_hi", "t1_hi"), ("t1_hi", "t2_hi"), ("mh_lo", "bb_lo"), ("bb_hi", "mh_hi"),
-                 ("fa_lo", "fb_lo"), ("rk_lo", "rn_lo"), ("cowl_lo", "s2_lo"), ("s2_lo", "mh_lo")):
+    # cross-car X's: tunnel and bay floors, front box faces and top, cockpit floor, main-hoop plane, bay into rear box
+    for a, b in (("t0_lo", "t1_lo"), ("t1_lo", "t2_lo"), ("mh_lo", "bb_lo"), ("fa_lo", "fb_lo"), ("rk_lo", "rn_lo"), ("cowl_lo", "s2_lo"), ("s2_lo", "mh_lo"),
+                 ("fd_hi", "fb_hi"), ("fa_hi", "fd_hi"), ("fb_lo", "fb_hi"), ("fa_lo", "fa_hi"), ("t2_hi", "mh_lo"), ("bb_hi", "rk_hi"), ("bb_lo", "rk_lo")):
         M.append((a, b, "X"))
     return n, M
 
@@ -174,9 +182,12 @@ def lumps(xyz, n_real):
     parts = r.build()
     sprung = [p for p in parts if not any(w in p.name for w in ("tire", "wheel 17", "upright", "halfshaft", "misc", "frame"))]
     masses: dict[int, float] = {}
+    floor = np.where(xyz[:n_real, 2] < r.FLOOR_Z + 50)[0]  # battery modules rest on the floor structure
     for p in sprung:
         q = np.array(p.solid.Center().toTuple())
         d = np.linalg.norm(xyz[:n_real] - q, axis=1)
+        if p.name.startswith("module"):
+            d = np.where(np.isin(np.arange(n_real), floor), d, 1e9)
         near = np.argsort(d)[:4]
         w = 1 / (d[near] + 50)
         for k, wk in zip(near, w / w.sum()):
@@ -259,7 +270,7 @@ def render(out, path):
     xyz0, members, sizes = out["xyz0"], out["members"], out["sizes"]
     tubes = [r.tube(tuple(xyz0[a]), tuple(xyz0[b]), sizes[m][0]) for m, (a, b) in enumerate(members)]
     parts = [p for p in r.build() if not p.name.startswith(("frame", "body outline", "misc"))]
-    frame = c.Part(f"frame v2 (FEA-sized, {out['mass'] * 1.25:.0f} kg)", cq.Compound.makeCompound(tubes), out["mass"] * 1.25, "#e67e22")
+    frame = c.Part(f"frame v3 (FEA-sized, {out['mass'] * 1.25:.0f} kg)", cq.Compound.makeCompound(tubes), out["mass"] * 1.25, "#e67e22")
     marks = []
     for k in FRONT_MOUNTS + REAR_MOUNTS + ["D", "L"]:
         for s in (1, -1):
@@ -267,7 +278,7 @@ def render(out, path):
             marks.append(cq.Solid.makeSphere(22, cq.Vector(x, s * y, z)))
     mk = c.Part("ND subframe mounts and damper tops", cq.Compound.makeCompound(marks), 0.0, "#e84393")
     c.render([frame, mk] + parts, path, x_range=(r.X_NOSE - 250, r.X_NOSE - 250 + 4900),
-             heading="07-011 roadster frame v2: braced around the MX-5 ND mounts and the battery enclosure")
+             heading="07-011 roadster frame v3: braced ends, battery opens from above (no top cross members)")
     return frame, mk
 
 
@@ -277,4 +288,4 @@ if __name__ == "__main__":
     print("--- sized ---")
     out = size()
     print("sizes:", dict(Counter(f"{d}x{w}" for d, w in out["sizes"].values())))
-    render(out, c.OUT / "road-frame-v2.png")
+    render(out, c.OUT / "road-frame-v3.png")
