@@ -385,23 +385,27 @@ George decides these; the spec does not assume an answer.
 - **D13. Body and seating style:** George, 2026-12-06: "The design of the body should be between an
   Aston Martin and a lotus", and "I'm looking for more upright seating like the evija or vantage".
   Side by side (George, 2026-12-06). **Roadster** (George, 2026-12-06).
-- **D14. Pack size, voltage and charging for R2:** **decided 2026-12-06 (George): "10 packs in
-  series it is"**: 10 Tesla Model S modules in series, ~53 kWh, ~228 V nominal (~200–250 V). This is
-  above the ME1616/Sevcon limits, so D2 (motor/controller) reopens for a ~200–250 V unit. History:
-  ~9–10 Tesla modules (48–53 kWh, ~700 kg car, est.) give ~300 mi of mixed driving or ~190 mi at a
-  steady 70 mph. That many modules in series exceeds the ME1616/Sevcon voltage limits, so either
-  parallel strings at ~91 V or a higher- voltage motor and inverter (D1/D2 reopen). At 6.6 kW AC a
-  ~50 kWh pack charges overnight (~8 h); DC fast charging would need a higher-voltage system.
-  Research 2026-12-06: [road-car-research.md](road-car-research.md). Public DC chargers need ≥
-  ~150–200 V; 10 modules in series (~228 V) clears them, and a used Tesla Model 3 rear drive unit
-  (motor, inverter, gearbox, diff) is the leading higher-voltage option. Insurance for commuting is
-  the open risk to D11. George, 2026-12-06: driving is "mostly city and limited freeway". On the
-  mixed-driving estimate (~135–140 Wh/mi), 200 mi needs ~32 kWh (6 modules) and 300 mi ~48 kWh (9);
-  10 modules in series (53 kWh, ~228 V) gives ~300+ mi mixed and the voltage public DC chargers need
-  (est.). George, same day: "the optional range to healdsburg from S.F. should be possible". That is
-  ~70 mi each way, mostly US-101 freeway (distance not checked against a map). A round trip at a
-  steady 65–70 mph is ~140 mi at ~250–260 Wh/mi, ~36 kWh: inside the 10-module pack's ~48 kWh usable
-  (~190 mi at 70 mph), with ~25% left (est.).
+- **D14. Pack size, voltage and charging for R2:** **revised 2026-12-06 (George): 16 modules in
+  series**, ~85 kWh, ~365 V nominal (~297–403 V), the Model S's own 96s layout, so the Model S drive
+  unit, charger, DC-DC and HV accessories run in their design range (George: "I'm leaning towards
+  higher voltage because of donor accessories and charging", then "I agree" to recording it as
+  decided). Earlier the same day: **"10 packs in series it is"**: 10 Tesla Model S modules in
+  series, ~53 kWh, ~228 V nominal (~200–250 V). This is above the ME1616/Sevcon limits, so D2
+  (motor/controller) reopens for a ~200–250 V unit. History: ~9–10 Tesla modules (48–53 kWh, ~700 kg
+  car, est.) give ~300 mi of mixed driving or ~190 mi at a steady 70 mph. That many modules in
+  series exceeds the ME1616/Sevcon voltage limits, so either parallel strings at ~91 V or a higher-
+  voltage motor and inverter (D1/D2 reopen). At 6.6 kW AC a ~50 kWh pack charges overnight (~8 h);
+  DC fast charging would need a higher-voltage system. Research 2026-12-06:
+  [road-car-research.md](road-car-research.md). Public DC chargers need ≥ ~150–200 V; 10 modules in
+  series (~228 V) clears them, and a used Tesla Model 3 rear drive unit (motor, inverter, gearbox,
+  diff) is the leading higher-voltage option. Insurance for commuting is the open risk to D11.
+  George, 2026-12-06: driving is "mostly city and limited freeway". On the mixed-driving estimate
+  (~135–140 Wh/mi), 200 mi needs ~32 kWh (6 modules) and 300 mi ~48 kWh (9); 10 modules in series
+  (53 kWh, ~228 V) gives ~300+ mi mixed and the voltage public DC chargers need (est.). George, same
+  day: "the optional range to healdsburg from S.F. should be possible". That is ~70 mi each way,
+  mostly US-101 freeway (distance not checked against a map). A round trip at a steady 65–70 mph is
+  ~140 mi at ~250–260 Wh/mi, ~36 kWh: inside the 10-module pack's ~48 kWh usable (~190 mi at 70
+  mph), with ~25% left (est.).
 - **D15. Suspension:** **decided 2026-12-06 (George)**: Mazda MX-5 ND parts ("use the latest Miata
   geometry to get benefits of OEM availability"; "Multi link vs double wishbone is the same
   benefit"), with ND front and rear subframes bolted in whole, and "Let's accept the narrower
