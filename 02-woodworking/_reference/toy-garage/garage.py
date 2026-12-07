@@ -276,7 +276,7 @@ def main() -> None:
         "Lengths are cut sizes before any trimming: cut the bands and lips long and trim to fit.",
         "",
     ]
-    (OUT / "cut-list.md").write_text("\n".join(head) + cut_list(parts) + "\n")
+    (OUT / "cut-list.md").write_text("\n".join(head) + "\n" + cut_list(parts) + "\n")
     print("\n".join(head))
     print(cut_list(parts))
     for name, z, h in levels():
