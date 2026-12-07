@@ -71,6 +71,27 @@ enclosure (tunnel and rear bay as triangulated boxes with cross-members), a rear
 around the measured ND subframe mounts, and triangulated sills. As with the track car, every load
 point gets a node.
 
+### Frame v2 (`road_frame.py`): braced around the ND mounts and the battery
+
+Every load point is a node. The MX-5 ND subframe mounts (front crossmember C/E/F, rear crossmember
+J/K/N) and damper tops (D, L) come from the ND Bodyshop Manual underbody dimensions (George's MGSS
+pass; numbers only), placed relative to each axle so the ND subframes keep their geometry. The
+battery enclosure is structure (braced tunnel box, cage around the rear stack); sills, A-pillar
+hoop, main hoop and roof rails close the cockpit. Loads: vertical through the damper tops, lateral
+and longitudinal through the crossmember mounts; masses spread over the nearest nodes.
+
+|                                                                 | Outline frame                            | Frame v2                                               |
+| --------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------ |
+| Stress cases (3 g bump, 1.2 g corner, 1.2 g brake, 0.9 + 0.9 g) | fail (six tubes > 180 MPa at 44 mm tube) | **pass** (peak 179 MPa)                                |
+| Tube mass                                                       | ~119 kg                                  | 130 kg (~163 kg with 25% for nodes, gussets, brackets) |
+| Torsional stiffness                                             | ~1,500 N·m/°                             | ~2,070 N·m/°                                           |
+| Car without occupants (est.)                                    | 881 kg                                   | ~909 kg                                                |
+
+Torsion is still low for a road car; the next pass adds diagonal bracing in the sill and roof-rail
+planes and checks crash load paths. Estimates: the ND datum's height above ground and the front
+axle's position along the ND chain are read off the drawings (check on a donor). Not a crash
+analysis.
+
 A **layout model**, not an engineered frame. Draft 1 (2026-12-06) placed the chosen parts from the
 component write-ups; draft 2 adds aero ([aero-options.md](../aero-options.md)) and a 1750 mm
 wheelbase; draft 3 (2026-12-06) adds suspension kinematics and re-sizes the frame for the real
