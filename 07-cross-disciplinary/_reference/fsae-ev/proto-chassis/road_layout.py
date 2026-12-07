@@ -21,7 +21,11 @@ Part, box, tube, cyl_x, cyl_y = c.Part, c.box, c.tube, c.cyl_x, c.cyl_y
 
 # --- Size target (Aston Martin Vantage ~4465 x 1942 x 1273 mm, wheelbase ~2704; Lotus Evija
 # 4459 x 2000 x 1122). mm; x rearward from the front axle, y left, z up --------------------------
-WHEELBASE = 2700.0
+# ARCH "mid": Evija-like (George, 2026-12-06: "closer to the evija spiritually since the vantage is
+# a front mounted ICE"): cab-forward, battery in the tunnel and in a block behind the seats, short
+# nose. ARCH "front": draft 2, cabin set back behind a long Aston-style nose, battery in the tunnel.
+ARCH = "mid"
+WHEELBASE = 2700.0  # "front"; "mid" sets it from the packaging below
 TRACK_F, TRACK_R = 1620.0, 1620.0
 BODY_L_TARGET, BODY_W, BODY_H = 4460.0, 1950.0, 1270.0
 TIRE_OD, TIRE_W = 634.0, 225.0  # 225/45R17 (est.; D3 reopened: 13" fits neither the look nor road tires)
@@ -56,15 +60,25 @@ REAR_HALF = 450.0
 
 # Cockpit between the axles: the wide section ends ahead of the rear tires and starts behind the
 # front tires' swept corners; the rest of the wheelbase becomes a long nose (Aston proportions).
-X_MH = WHEELBASE - WHEEL_R - 70  # main hoop / seat-back bulkhead
-HIP_X = X_MH - BACK_DEPTH
-X_FW = HIP_X - PEDAL_REACH - 40  # footwell bulkhead
 X_COWL = max(WHEEL_R + 90, 0.0)  # front of the wide section (front tire + steering sweep)
+REAR_ROWS = 1  # "mid": rear block of modules lying flat, long side across the car (665 mm)
+REAR_LAYERS = 3
+if ARCH == "mid":
+    X_FW = X_COWL + 30  # footwell right behind the front wheels' swept path
+    HIP_X = X_FW + 40 + PEDAL_REACH
+    X_MH = HIP_X + BACK_DEPTH  # seat-back bulkhead
+    X_BATT_REAR = X_MH + 30  # rear battery block, behind the bulkhead
+    WHEELBASE = X_BATT_REAR + REAR_ROWS * (c.MOD_W + 10) + 20 + WHEEL_R + 40  # block clears the rear tires
+else:
+    X_MH = WHEELBASE - WHEEL_R - 70  # main hoop / seat-back bulkhead
+    HIP_X = X_MH - BACK_DEPTH
+    X_FW = HIP_X - PEDAL_REACH - 40  # footwell bulkhead
+    X_BATT_REAR = None
 X_FH = HIP_X - 820  # windscreen base / A-pillar hoop, ahead of the steering wheel
-X_NOSE = -BODY_L_TARGET + (WHEELBASE + 760) + 0.0  # front crash structure end (overall length target)
+X_NOSE = -700.0 if ARCH == "mid" else -BODY_L_TARGET + (WHEELBASE + 760)  # front crash structure end; "mid" keeps the nose short (Evija), the tail takes the length
 CHAIN_C = c.WHEELBASE - c.motor_x()
 X_RB = WHEELBASE + CHAIN_C + c.MOTOR_D / 2 + 60  # frame end behind the motor
-MH_HALF = COCKPIT_HALF + 15
+MH_HALF = COCKPIT_HALF + 40  # main hoop and battery bay sides; the rear tires (inner edge ~698) start behind them
 MH_TOP_Z = HEAD_TOP_Z + 60  # rollover hoop / roof line over the occupants' heads
 FH_TOP_Z = MH_TOP_Z - 120
 X_FH_TOP = X_FH + (FH_TOP_Z - 480) * math.tan(math.radians(30))  # A-pillar top, along the 30 deg screen
@@ -82,8 +96,12 @@ def frame() -> tuple[Part, float]:
         "bh": (X_NOSE, 300), "fs": (-250, NOSE_HALF), "fa": (200, NOSE_HALF), "cw": (X_COWL, FRAME_HALF), "fw": (X_FW, FRAME_HALF),
         "fh": (X_FH, FRAME_HALF), "mh": (X_MH, MH_HALF), "ra": (WHEELBASE - 70, REAR_HALF), "rb": (X_RB, 360),
     }
+    if X_BATT_REAR is not None:  # battery bay behind the seats: full width until the block ends
+        n = {**{k: v for k, v in n.items() if k not in ("ra", "rb")}, "bk": (X_BATT_REAR + REAR_ROWS * (c.MOD_W + 10) + 15, MH_HALF),
+             "ra": n["ra"], "rb": n["rb"]}
     lo = {k: FLOOR_Z for k in n}
     hi = {k: (720 if k in ("ra", "rb") else 480) for k in n}
+    hi["mh"] = hi.get("mh", 480)
     order = list(n)
     tubes, length = [], 0.0
 
@@ -106,11 +124,11 @@ def frame() -> tuple[Part, float]:
         # hoops: front hoop doubles as the windscreen frame; main hoop spans both seats
         add((X_FH, s * FRAME_HALF, 480), (X_FH_TOP, s * (FRAME_HALF - 160), FH_TOP_Z))
         add((X_MH, s * MH_HALF, 480), (X_MH, s * (FRAME_HALF - 180), MH_TOP_Z))
-        add((X_MH, s * (FRAME_HALF - 180), MH_TOP_Z - 40), (X_MH + 420, s * REAR_HALF, 720))  # hoop brace
+        add((X_MH, s * (FRAME_HALF - 180), MH_TOP_Z - 40), (X_MH + 420 if X_BATT_REAR is None else n["bk"][0], s * (REAR_HALF if X_BATT_REAR is None else MH_HALF), 720 if X_BATT_REAR is None else 480))  # hoop brace
         add((X_FH_TOP, s * (FRAME_HALF - 160), FH_TOP_Z), (X_MH, s * (FRAME_HALF - 180), MH_TOP_Z))  # roof rail
         # tunnel rails (carry the battery modules)
-        add((X_FW, s * TUNNEL_HALF, FLOOR_Z), (X_MH + 40, s * TUNNEL_HALF, FLOOR_Z))
-        add((X_FW, s * TUNNEL_HALF, FLOOR_Z + 330), (X_MH + 40, s * TUNNEL_HALF, FLOOR_Z + 330))
+        add((X_FW, s * TUNNEL_HALF, FLOOR_Z), (X_MH, s * TUNNEL_HALF, FLOOR_Z))
+        add((X_FW, s * TUNNEL_HALF, FLOOR_Z + 330), (X_MH, s * TUNNEL_HALF, FLOOR_Z + 330))
     for k in order:  # cross members, floor and top
         add((n[k][0], n[k][1], lo[k]), (n[k][0], -n[k][1], lo[k]))
         add((n[k][0], n[k][1], hi[k]), (n[k][0], -n[k][1], hi[k]))
@@ -160,13 +178,21 @@ def occupants() -> list[Part]:
 
 
 def battery() -> list[Part]:
-    """Four modules standing on their long edge in the tunnel: two side by side, two in a row."""
+    """Tunnel: four modules on their long edge, two side by side, two in a row. "mid" adds a block
+    behind the seats: modules lying flat, long side across the car, REAR_LAYERS high."""
     L, W, T = c.MOD_L, c.MOD_W, c.MOD_T
     x0 = X_FW + 20  # tunnel runs from the footwell bulkhead, between the occupants' legs
     parts = []
     for i, x in enumerate((x0, x0 + L + 10)):
         for j, y0 in enumerate((-T - 3, 3)):
-            parts.append(Part(f"module {2 * i + j + 1}", box(x, x + L, y0, y0 + T, FLOOR_Z + 15, FLOOR_Z + 15 + W), c.MOD_MASS, "#c0392b"))
+            parts.append(Part(f"module {len(parts) + 1} (tunnel)", box(x, x + L, y0, y0 + T, FLOOR_Z + 15, FLOOR_Z + 15 + W), c.MOD_MASS, "#c0392b"))
+    if X_BATT_REAR is not None:
+        for r in range(REAR_ROWS):
+            for k in range(REAR_LAYERS):
+                for y0 in (-L - 5, 5):
+                    x = X_BATT_REAR + r * (W + 10)
+                    z = FLOOR_Z + 15 + k * (T + 6)
+                    parts.append(Part(f"module {len(parts) + 1} (behind seats)", box(x, x + W, y0, y0 + L, z, z + T), c.MOD_MASS, "#c0392b"))
     return parts
 
 
@@ -239,7 +265,7 @@ def body_outline() -> Part:
 def systems() -> list[Part]:
     """HV box and charger ahead of the footwells (long-nose bay), radiator at the nose, LV at the
     rear. Positions are packaging guesses."""
-    bay = (X_COWL + X_FW) / 2
+    bay = (X_COWL + X_FW) / 2 if ARCH == "front" else -420.0  # "mid": in the nose, ahead of the axle
     return [
         Part("HV box (contactors, fuse, IMD, BMS)", box(bay - 180, bay + 40, -150, 150, FLOOR_Z + 150, FLOOR_Z + 310), 6.0, "#c0392b"),
         Part("charger 6.6 kW + J1772 inlet (est.)", box(bay - 180, bay + 30, -150, 150, FLOOR_Z + 30, FLOOR_Z + 130), 8.0, "#e17055"),
@@ -294,14 +320,16 @@ def main() -> None:
     bb = cq.Compound.makeCompound([p.solid for p in parts if not p.name.startswith("misc")]).BoundingBox()
     print(f"overall: L {bb.xlen:.0f} x W {bb.ylen:.0f} x H {bb.zlen:.0f} mm; frame {2 * FRAME_HALF:.0f} mm wide at the cockpit")
     print(f"wheelbase {WHEELBASE:.0f}; tracks {TRACK_F:.0f}/{TRACK_R:.0f}; cowl x {X_COWL:.0f}, footwell x {X_FW:.0f}, hip x {HIP_X:.0f}, seat back x {X_MH:.0f}")
-    print(f"hip z {HIP_Z:.0f}, head top z {HEAD_TOP_Z:.0f}, roof/hoop z {MH_TOP_Z:.0f}; nose bay (cowl to footwell) {X_FW - X_COWL:.0f} mm long")
+    print(f"hip z {HIP_Z:.0f}, head top z {HEAD_TOP_Z:.0f}, roof/hoop z {MH_TOP_Z:.0f}; arch {ARCH}; front overhang {-(X_NOSE - 160):.0f} mm")
+    mods = [p for p in parts if p.name.startswith("module")]
+    print(f"battery: {len(mods)} Tesla modules, {len(mods) * 5.3:.0f} kWh nominal, {len(mods) * c.MOD_MASS:.0f} kg")
     print(f"seat centres y = +-{SEAT_Y:.0f} mm; tunnel {2 * TUNNEL_HALF:.0f} mm wide; floor bottom {FLOOR_Z - 12.7:.0f} mm, rim bottom {WHEEL_R - RIM_R:.0f} mm")
     cl = clashes(parts)
     print("clashes:" if cl else "clashes: none")
     for line in cl:
         print("  " + line)
     c.render(parts, c.OUT / "road-two-seat.png", x_range=(X_NOSE - 250, X_NOSE - 250 + 4900),
-             heading="07-011 two-seat road car, packaging draft 2 (Vantage-size, upright seating); 6'2\" occupants")
+             heading=f"07-011 two-seat roadster, packaging draft 3 ({ARCH}-battery, Evija-like; upright seating); 6'2\" occupants")
     asm = cq.Assembly(name="road-two-seat")
     for i, p in enumerate(parts):
         if not p.name.startswith("misc"):
