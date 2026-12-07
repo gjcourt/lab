@@ -442,7 +442,9 @@ George decides these; the spec does not assume an answer.
   out of the front crush zone.
 - **D21. HVAC and air bags (R17):** 2026-12-07, George: "Fold this in". Donor: the MX-5 ND, packaged
   the way the ND does it (A/C unit under the scuttle ahead of the passenger, blower outboard, air
-  distribution unit on the centreline over the tunnel; air bag control module on the tunnel). Electric
+  distribution unit on the centreline over the tunnel; air bag (SAS) control module behind the seats and two crash zone sensors at the bumper corners, per
+  the ND manual's location index; the SAS module also carries the DSC stability-control sensors and
+  needs Mazda M-MDS configuration). Electric
   drive swaps the belt compressor for an HV electric compressor and engine heat for an HV coolant heater
   feeding the ND heater core (donor TBD: Tesla or CX-90 PHEV; check the compressor's minimum voltage
   against the 16-module pack's low end). Frame: a cross-car dash beam behind the windscreen base with
@@ -452,7 +454,10 @@ George decides these; the spec does not assume an answer.
   unvalidated air bags. (2) The first row of tunnel modules now sits under the HVAC unit and dash
   beam: it slides back along the tunnel after the second row is lifted out, rather than lifting
   straight up. (3) Whether SPCNS registration requires air bags or HVAC: not yet checked. Manual
-  pages: `~/src/mazda-nd-manual/INDEX-HVAC-AIRBAGS-SEATS.md` (local only).
+  pages: `~/src/mazda-nd-manual/INDEX-HVAC-AIRBAGS-SEATS.md` (US air bag system saved 2026-12-07);
+  Tesla Model S counterpart for comparison: `~/src/tesla-model-s-reference/INDEX-HVAC-AIRBAGS.md`
+  (both local only). (4) George 2026-12-07: "Front batteries should be easily accessible": the
+  sliding-row workaround in (2) is rejected; layout options pending.
 
 ## References to gather (Phase 0)
 
