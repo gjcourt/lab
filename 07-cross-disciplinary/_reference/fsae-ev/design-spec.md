@@ -30,15 +30,19 @@ torque vectoring / multi-motor, driverless, competing in an FSAE event, and cert
 
 ### Design philosophy
 
+**Priorities (George, 2026-12-06): maintainability, safety, performance and efficiency.** Every
+choice below is judged on those four.
+
 1. **The California Vehicle Code and the specially-constructed-vehicle inspection are binding; the
-   FSAE EV rulebook is the reference** _(proposed, 2026-12-06)_ for roll structure, brakes and
-   high-voltage (HV) safety, where nothing written for road cars applies to a homebuilt EV. Road
-   crashes need more than FSAE asks for (R15). Deviate only deliberately, and write down why.
+   FSAE EV rulebook is the reference** (adopted by George, 2026-12-06; D4) for roll structure,
+   brakes and high-voltage (HV) safety, where nothing written for road cars applies to a homebuilt
+   EV. Road crashes need more than FSAE asks for (R15). Deviate only deliberately, and write down
+   why.
 2. **Buy the hard-to-validate parts, build the rest.** Motor, inverter, BMS, insulation monitor,
    differential and rod ends are bought. Frame, suspension, uprights, accumulator enclosure, wiring
    and control software are built.
-3. **Simple first, fast later.** Steel space frame, one motor, chain drive, no aero. Each can be
-   upgraded once the car runs.
+3. **Simple first, fast later.** Steel space frame, one OEM drive unit, OEM (Mazda MX-5 ND)
+   suspension, no aero devices. Each can be upgraded once the car runs.
 4. **Every safety-critical part gets a calculation or a test before the car moves.**
 5. **Economy, availability and maintainability pick the parts** (George, 2026-12-05). Prefer parts
    that are sold by several vendors, in stock in the US, standard in size, and replaceable from a
@@ -47,27 +51,25 @@ torque vectoring / multi-motor, driverless, competing in an FSAE event, and cert
 
 ## 2. Top-level requirements
 
-| ID  | Requirement                                                                                                                                                                      | Target / note                                                                                                      |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| R1  | Fits drivers 5'7"–6'2" (1702–1880 mm), up to 220 lb, with helmet clearance to the roll-hoop line per FSAE rules (George, 2026-12-05)                                             | Adjustable pedal box (~100 mm); frame sized for the largest driver (D6)                                            |
-| R2  | **Range: 200 miles is the floor, 300 if possible** (George, 2026-12-06: "Roadster floor range of 200m, 300m if possible"; read as miles). Replaces the track-era 30-min run time | _(estimate)_ ~32–58 kWh for 200 mi (mixed to 70 mph freeway), ~48–90 kWh for 300 mi; see D14                       |
-| R3  | Wheelbase longer than a typical FSAE car (George, 2026-12-05), for stability and room for a bigger pack                                                                          | **1750 mm** (2026-12-06; longer OK'd by George); FSAE min 1525 mm; track ~1200–1250 mm                             |
-| R4  | Vehicle mass without driver                                                                                                                                                      | _(target)_ ≤ 300 kg with the 30-min pack; economy parts make this heavier than FSAE (§3.1)                         |
-| R5  | Four-wheel hydraulic brakes, two independent circuits, able to lock all four wheels                                                                                              | FSAE brake test                                                                                                    |
-| R6  | Every HV safety function in §8 implemented and tested before first power-up                                                                                                      | Hard gate                                                                                                          |
-| R7  | Logs all vehicle signals to onboard storage and streams a live subset                                                                                                            | George's strength; see §9                                                                                          |
-| R8  | Transportable on a small trailer; two people can push it                                                                                                                         |                                                                                                                    |
-| R10 | Total build budget **up to $42,000** (George, 2026-12-06; raised from $10,000, then $20,000)                                                                                     | §12                                                                                                                |
-| R9  | Maintainable at home: no exotic tooling for routine work                                                                                                                         |                                                                                                                    |
-| R11 | Registrable in California as a specially constructed vehicle (George, 2026-12-06)                                                                                                | Windshield, bumpers, fenders, lights, horn, mirrors, parking brake, speedometer, belts, DOT road tires (venues.md) |
-| R12 | Two adult-size seats (George, 2026-12-06): "The two seats should be for adults, when my kid is old enough they would be in a booster"                                            | 3-point lap/shoulder belt at each seat, anchor geometry suitable for a booster seat; no car-seat anchors needed    |
-| R13 | Battery on the centreline, not in the side pods (George, 2026-12-06)                                                                                                             | D12                                                                                                                |
-| R14 | Ground clearance for public roads                                                                                                                                                | _(proposed)_ ≥ 100 mm loaded, nothing below the wheel rims                                                         |
-| R15 | Crash protection for road traffic beyond FSAE: front and rear crush structure, side structure for car-to-car impacts                                                             | _(proposed)_ no test standard applies; set by calculation (principle 4)                                            |
+| ID  | Requirement                                                                                                                                                                       | Target / note                                                                                                      |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| R1  | Fits occupants 5'7"–6'2" (1702–1880 mm), up to 220 lb, in both seats, with ≥ 50 mm from each head to the rollover hoop line (George, 2026-12-05; road version adopted 2026-12-06) | Adjustable pedal box; draft 3: head top ~1,226 mm, hoop ~1,286 mm (D6)                                             |
+| R2  | **Range: 200 miles is the floor, 300 if possible** (George, 2026-12-06: "Roadster floor range of 200m, 300m if possible"; read as miles). Replaces the track-era 30-min run time  | _(estimate)_ ~32–58 kWh for 200 mi (mixed to 70 mph freeway), ~48–90 kWh for 300 mi; see D14                       |
+| R3  | Wheelbase sized by packaging (adopted 2026-12-06)                                                                                                                                 | **~2.8 m** (draft 3: 2,808 mm); Mazda MX-5 ND track 1,495 / 1,505 mm (D15)                                         |
+| R4  | Vehicle mass without occupants (adopted 2026-12-06)                                                                                                                               | _(target)_ ~750 kg; draft 3 estimate ~730 kg                                                                       |
+| R5  | Four-wheel hydraulic brakes, two independent circuits, able to lock all four wheels                                                                                               | FSAE brake test                                                                                                    |
+| R6  | Every HV safety function in §8 implemented and tested before first power-up                                                                                                       | Hard gate                                                                                                          |
+| R7  | Logs all vehicle signals to onboard storage and streams a live subset                                                                                                             | George's strength; see §9                                                                                          |
+| R8  | ~~Transportable on a small trailer~~: dropped 2026-12-06, road car                                                                                                                |                                                                                                                    |
+| R10 | Total build budget **up to $42,000** (George, 2026-12-06; raised from $10,000, then $20,000)                                                                                      | §12                                                                                                                |
+| R9  | Maintainable at home: no exotic tooling for routine work                                                                                                                          |                                                                                                                    |
+| R11 | Registrable in California as a specially constructed vehicle (George, 2026-12-06)                                                                                                 | Windshield, bumpers, fenders, lights, horn, mirrors, parking brake, speedometer, belts, DOT road tires (venues.md) |
+| R12 | Two adult-size seats (George, 2026-12-06): "The two seats should be for adults, when my kid is old enough they would be in a booster"                                             | 3-point lap/shoulder belt at each seat, anchor geometry suitable for a booster seat; no car-seat anchors needed    |
+| R13 | Battery on the centreline, not in the side pods (George, 2026-12-06)                                                                                                              | D12                                                                                                                |
+| R14 | Ground clearance for public roads                                                                                                                                                 | _(proposed)_ ≥ 100 mm loaded, nothing below the wheel rims                                                         |
+| R15 | Crash protection for road traffic beyond FSAE: front and rear crush structure, side structure for car-to-car impacts                                                              | _(proposed)_ no test standard applies; set by calculation (principle 4)                                            |
 
-R1 (helmet clearance), R2 (run time at pace), R3 (wheelbase), R4 (300 kg) and R8 (trailer) were
-written for the track car; they hold until reviewed for the road car. Expect R4 to rise with a
-second seat and road equipment.
+R1, R3, R4 and R8 were rewritten for the road car on 2026-12-06 (George adopted the proposals).
 
 ## 3. Vehicle architecture
 
@@ -348,8 +350,7 @@ quotes. **The recommended picks total well over $20k; only the budget picks clos
 
 George decides these; the spec does not assume an answer.
 
-- **D1. Accumulator voltage:** low HV (~100–150 V, higher current) or high HV (300–600 V, FSAE
-  norm)?
+- **D1. Accumulator voltage:** decided 2026-12-06: ~228 V nominal (~198–252 V), from D14.
 - **D2. Motor/controller:** recommended Motenergy ME1616 + Sevcon Gen4 Size 6 (motor-options.md);
   George to confirm. **Reopened 2026-12-06** by D14 (~228 V pack); leading option a used Tesla Model
   3 rear drive unit ([road-car-research.md](road-car-research.md)). **Decided 2026-12-06 (George):
@@ -357,8 +358,9 @@ George decides these; the spec does not assume an answer.
   reduction gear and differential in one), controlled by the AEM Electronics SDU board or the
   open-source openinverter board. To confirm before buying: mass and minimum operating voltage (not
   found in the 2026-12-06 search).
-- **D3. Wheel size:** decided 2026-12-05: 13".
-- **D4. Rules posture:** follow the FSAE EV rules wherever they apply, or treat them as guidance?
+- **D3. Wheel size:** 13" (2026-12-05) superseded 2026-12-06: 17" on Mazda ND 4x100 hubs (D15).
+- **D4. Rules posture:** decided 2026-12-06: the California Vehicle Code and SPCNS inspection are
+  binding; the FSAE EV rules are a reference (principle 1).
 - **D5. Venues:** which autocross / track-day organizations, and do they accept a homebuilt EV?
   **George, 2026-12-06: autocross and private tracks are the main options**; Laguna Seca and Sonoma
   open days are out (open-wheel bans, competition licence). See [venues.md](venues.md).
@@ -406,6 +408,20 @@ George decides these; the spec does not assume an answer.
   stance": ND track 1,495 / 1,505 mm, body ~1.82 m wide (ND 1,735 mm). 4x100 hubs, 17" wheels
   (205/45R17 est.), coilovers. The Tesla drive unit replaces the ND differential on the rear
   subframe (custom mounts and halfshafts). Next: ND subframe mounting dimensions.
+- **D16. HV and control parts at ~228 V:** adopted 2026-12-06 (George): Orion BMS 2 60-cell;
+  Elcon/TC HK-LF-216-28 6.6 kW charger (70–290 V); Brusa BSC546 DC-DC (150–800 V in) if obtainable,
+  else a 220–450 V unit with the BMS ending discharge at ~215 V; **AEM SDU board + AEM VCU200**
+  (option A) to control the drive unit, contactors and precharge; precharge sized once the
+  inverter's capacitance is known; space and wiring for DC fast charging, controller (Foccci) later.
+  See [hv-systems-options.md](hv-systems-options.md).
+- **D17. Getting the ND dimensions:** adopted 2026-12-06: buy used ND front and rear subframes with
+  suspension and measure or 3D-scan them; a one-day Mazda Service Info pass if the body mounting
+  points can't be measured. No public ND drawings or scans exist (NB/NC scans only).
+- **D18. Body:** adopted 2026-12-06: design the surfaces in Onshape once the frame and suspension
+  points are fixed; fibreglass from CNC-milled moulds. Styling references (mood board, side profile)
+  can start now and need George's input.
+- **D19. Insurance:** deferred by George (2026-12-06: "I'll worry about insurance later"). Open risk
+  to D11: homebuilt policies reportedly restrict commuting (road-car-research.md §5).
 
 ## References to gather (Phase 0)
 
