@@ -382,7 +382,10 @@ George decides these; the spec does not assume an answer.
   car, est.) give ~300 mi of mixed driving or ~190 mi at a steady 70 mph. That many modules in
   series exceeds the ME1616/Sevcon voltage limits, so either parallel strings at ~91 V or a higher-
   voltage motor and inverter (D1/D2 reopen). At 6.6 kW AC a ~50 kWh pack charges overnight (~8 h);
-  DC fast charging would need a higher-voltage system.
+  DC fast charging would need a higher-voltage system. Research 2026-12-06:
+  [road-car-research.md](road-car-research.md). Public DC chargers need ≥ ~150–200 V; 10 modules in
+  series (~228 V) clears them, and a used Tesla Model 3 rear drive unit (motor, inverter, gearbox,
+  diff) is the leading higher-voltage option. Insurance for commuting is the open risk to D11.
 
 ## References to gather (Phase 0)
 
