@@ -489,7 +489,7 @@ under the scuttle, HVAC unit and dash beam move to the rear stack:
 - **Tunnel:** one row of 4 modules on edge between the seats (x 1,124–1,790), under the console.
 - **Rear stack:** 12 modules lying flat, 2 rows x 3 layers (was 1 row x 4 layers), top at z 393.
 - **Wheelbase** 2,808 -> 3,120 mm; **overall length** ~5,054 mm (body kept 470 mm behind the frame
-  end). Car without occupants ~1,142 kg with the crash-sized frame (est., below), F/R ~41/59.
+  end). Car without occupants ~1,150 kg with the crash-sized frame (est., below), F/R ~41/59.
 - **Lift-out check** (`liftpath.py`: each module's footprint swept 450 mm up against
   every part and frame tube): all 16 clear. Rear-stack modules come out top layer first.
 
@@ -512,13 +512,13 @@ cross members over the longer bay), crash-sized torsion 13,000–21,000 N·m/°.
 (`BAY_LID_BRACE=1`, an experiment) adds stiffness; not adopted.
 
 **Range with the real frame mass.** The layout had been counting the frame from its outline tube
-length (~130 kg); it now uses the crash-sized FEA frame (`FRAME_KG`, 1.2×: 262 kg tube + 25% = 328
-kg). Car without occupants ~1,142 kg (est.):
+length (~130 kg); it now uses the crash-sized FEA frame (`FRAME_KG`, 1.2×: 269 kg tube after the clash fixes below, + 25% = 337 kg). Car without
+occupants ~1,150 kg (est.):
 
 | | driver only | two adults |
 |---|---|---|
-| mixed (70% city / 30% at 65 mph) | 367 mi | 350 mi |
-| steady 70 mph | 277 mi | 271 mi |
+| mixed (70% city / 30% at 65 mph) | 365 mi | 348 mi |
+| steady 70 mph | 276 mi | 271 mi |
 | 0–60 mph | ~4.7 s | |
 
 At the 1.5× sizing (412 kg frame): mixed 352/336 mi, 70 mph 272/267 mi. All estimates.

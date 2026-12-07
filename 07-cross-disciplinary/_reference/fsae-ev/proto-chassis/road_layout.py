@@ -94,9 +94,9 @@ DIFF_Z = WHEEL_R + c.DIFF_RAISE
 TUBE_KG_M = 0.96  # track car: 50 kg of tube over ~52 m of frame (mixed sizes)
 CRASH_ALLOWANCE_KG = 15.0  # front/rear crush structure and sills for road impacts (est., R15)
 # D21: frame mass for the budget from the crash-sized FEA frame, not the outline's tube length:
-# crash.py at the 1.2x working target, 2026-12-07 = 262.3 kg of tube, +25% nodes/gussets/brackets.
+# crash.py at the 1.2x working target, 2026-12-07 = 269.3 kg of tube (after the D21 clash fixes), +25% nodes/gussets/brackets.
 # Re-run crash.py and update this when the frame changes; FRAME_KG=0 falls back to the outline estimate.
-FRAME_KG = float(os.environ.get("FRAME_KG", 262.3 * 1.25))
+FRAME_KG = float(os.environ.get("FRAME_KG", 269.3 * 1.25))
 
 
 def frame() -> tuple[Part, float]:

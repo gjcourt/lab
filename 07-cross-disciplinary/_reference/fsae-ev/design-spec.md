@@ -463,9 +463,10 @@ George decides these; the spec does not assume an answer.
   2,808 -> 3,120 mm, body ~4.74 -> ~5.05 m (est.). Frame: rear-bay top rail raised to z 650
   (outboard of the module ends), a mid-bay station between the rows, and the bc_hi-rk_hi brace
   (over the stack) removed. A cross member behind the stack (bb_hi) balances the upper rear rail's
-  inward jog: all crash cases hold at 1.2x (262 kg tube) and 1.5x (329 kg). The budget now uses the
-  crash-sized frame mass: car ~1,142 kg without occupants, mixed range ~367/350 mi, 70 mph ~277/271
-  mi (driver / two adults, est.).
+  inward jog: all crash cases hold at 1.2x and 1.5x; after the frame-clash fixes
+  269 / 341 kg of tube. The budget now uses the crash-sized frame mass: car ~1,150 kg without
+  occupants, mixed range ~365/348 mi, 70 mph ~276/271 mi (driver / two adults, est.). Open: the
+  pedal box reaches through the footwell bulkhead into the front subframe mount box.
 
 ## References to gather (Phase 0)
 
