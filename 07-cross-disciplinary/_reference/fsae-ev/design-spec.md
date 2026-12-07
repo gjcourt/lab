@@ -466,7 +466,13 @@ George decides these; the spec does not assume an answer.
   inward jog: all crash cases hold at 1.2x and 1.5x; after the frame-clash fixes
   269 / 341 kg of tube. The budget now uses the crash-sized frame mass: car ~1,150 kg without
   occupants, mixed range ~365/348 mi, 70 mph ~276/271 mi (driver / two adults, est.). Open: the
-  pedal box reaches through the footwell bulkhead into the front subframe mount box.
+  pedal box reaches through the footwell bulkhead into the front subframe mount box. George
+  2026-12-07 chose ND donor pedals (hanging pedals, master cylinder forward and up, as in the ND):
+  next is saving the ND brake pages (SM1664331-334) and framing a bulkhead opening above the F
+  mounts; EV brake boost (electric vacuum pump or electric booster) still to choose.
+
+  **Project paused 2026-12-07** (George: "I'm going to pause this car project. I don't have space
+  for it"). State recorded here and in `proto-chassis/README.md`.
 
 ## References to gather (Phase 0)
 
