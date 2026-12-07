@@ -83,7 +83,18 @@ def geometry():
     # rear battery bay cage, then the rear box around the ND rear mounts and damper tops
     n.update({"bb_lo": (xb1, r.MH_HALF, lo), "bb_hi": (xb1, r.MH_HALF, bay_h), "bc_hi": (x_mh, r.MH_HALF - 40, bay_h),
               "rk_lo": (n["K"][0], 470, lo), "rk_hi": (n["L"][0], 470, 700),
-              "rn_lo": (n["N"][0], 420, lo + 60), "rn_hi": (n["N"][0], 420, 700), "tail_lo": (WB + 420, 380, lo + 60), "tail_hi": (WB + 420, 380, 560)})
+              "rn_lo": (n["N"][0], 420, lo + 60), "rn_hi": (n["N"][0], 420, 700), "tail_lo": (r.X_RB, 380, lo + 60), "tail_hi": (r.X_RB, 380, 560)})
+    # v4 (D20 crash): straight main rails, front (nose to the s1 floor station) and rear (tail to the
+    # rear-bay bulkhead), at floor level, so crush loads run along tubes rather than bending them
+    yf, yr = 360.0, 440.0
+    for tag, x in (("nose", r.X_NOSE), ("fb", n["F"][0]), ("cowl", x_fw), ("s1", n["s1_lo"][0])):
+        n[f"fr_{tag}"] = (x, yf, lo)
+    for tag, x in (("tail", r.X_RB), ("N", n["N"][0]), ("K", n["K"][0]), ("J", n["J"][0]), ("bb", xb1)):
+        n[f"rr_{tag}"] = (x, yr, lo)
+    # v4 (D20 crash): box sills, inner face at the cockpit side (SILL deep), lower and mid rails
+    for s_ in ("cowl", "s1", "s2", "s3"):
+        x = n[s_ + "_lo"][0]
+        n[s_ + "_loi"], n[s_ + "_midi"] = (x, r.COCKPIT_HALF, lo), (x, r.COCKPIT_HALF, lo + 220)
     M = []  # (a, b, cross) ; cross=True joins left to right (a and b both on centreline pairs)
 
     def side(*chain):
@@ -127,6 +138,26 @@ def geometry():
     side("t0_hi", "cowl_hi"), side("t0_lo", "cowl_mid"), side("t0_hi", "cowl_mid")
     side("t2_hi", "mh_hi"), side("t2_lo", "mh_mid")
     side("bb_hi", "K"), side("bb_lo", "L"), side("bc_hi", "rk_hi"), side("J", "rk_hi")
+    # v4 (D20 crash): box sills, sill-to-tunnel ties under the seats, cowl bulkhead, rear bulkhead
+    # between the drive unit and the rear battery stack
+    bs = ["cowl", "s1", "s2", "s3"]
+    side(*[f"{q}_loi" for q in bs], "mh_lo"), side(*[f"{q}_midi" for q in bs], "mh_mid")
+    for q in bs:
+        side(f"{q}_lo", f"{q}_loi"), side(f"{q}_mid", f"{q}_midi"), side(f"{q}_loi", f"{q}_midi")
+    for a_, b_ in zip(bs, bs[1:]):
+        side(f"{a_}_lo", f"{b_}_loi"), side(f"{a_}_loi", f"{b_}_midi"), side(f"{a_}_mid", f"{b_}_midi")
+    side("s1_loi", "t0_lo"), side("s2_loi", "t1_lo"), side("s3_loi", "t2_lo"), side("s2_midi", "t1_lo")
+    side("fr_nose", "fa_lo", "fr_fb", "fr_cowl", "fr_s1")  # fa_lo is on the rail line
+    side("fr_nose", "nose_lo"), side("fr_fb", "fb_lo"), side("fr_fb", "F")
+    side("fr_cowl", "cowl_loi"), side("fr_cowl", "t0_lo"), side("fr_s1", "s1_loi"), side("fr_s1", "t0_lo"), side("fr_s1", "t1_lo")
+    side("fr_fb", "cowl_lo"), side("fr_cowl", "cowl_mid")
+    side("rr_tail", "rr_N", "rr_K", "rr_J", "rr_bb")
+    side("rr_tail", "tail_lo"), side("rr_N", "N"), side("rr_N", "rn_lo"), side("rr_K", "K"), side("rr_K", "rk_lo"), side("rr_J", "J")
+    side("rr_bb", "bb_lo"), side("rr_bb", "mh_lo"), side("rr_bb", "bb_hi"), side("rr_J", "bb_lo"), side("rr_K", "rn_hi")
+    for k in ("fr_nose", "fr_cowl", "rr_tail", "rr_bb"):
+        M.append((k, k, True))
+    M.append(("cowl_mid", "cowl_mid", True))
+    M += [("cowl_lo", "cowl_hi", "X"), ("bb_lo", "bb_hi", "X")]
     # cross members (left to right). The battery tunnel and rear bay have NO top cross members, so
     # modules lift out from above under plain (non-structural) lids: George, 2026-12-06, home service
     for k in ("nose_lo", "nose_hi", "fa_lo", "fa_hi", "fd_hi", "fb_lo", "fb_hi", "cowl_lo", "cowl_hi", "s2_lo", "mh_lo", "mh_hi", "mh_top", "ap_top",
@@ -270,7 +301,7 @@ def render(out, path):
     xyz0, members, sizes = out["xyz0"], out["members"], out["sizes"]
     tubes = [r.tube(tuple(xyz0[a]), tuple(xyz0[b]), sizes[m][0]) for m, (a, b) in enumerate(members)]
     parts = [p for p in r.build() if not p.name.startswith(("frame", "body outline", "misc"))]
-    frame = c.Part(f"frame v3 (FEA-sized, {out['mass'] * 1.25:.0f} kg)", cq.Compound.makeCompound(tubes), out["mass"] * 1.25, "#e67e22")
+    frame = c.Part(f"frame v4 (crash-sized, {out['mass'] * 1.25:.0f} kg)", cq.Compound.makeCompound(tubes), out["mass"] * 1.25, "#e67e22")
     marks = []
     for k in FRONT_MOUNTS + REAR_MOUNTS + ["D", "L"]:
         for s in (1, -1):
@@ -278,7 +309,7 @@ def render(out, path):
             marks.append(cq.Solid.makeSphere(22, cq.Vector(x, s * y, z)))
     mk = c.Part("ND subframe mounts and damper tops", cq.Compound.makeCompound(marks), 0.0, "#e84393")
     c.render([frame, mk] + parts, path, x_range=(r.X_NOSE - 250, r.X_NOSE - 250 + 4900),
-             heading="07-011 roadster frame v3: braced ends, battery opens from above (no top cross members)")
+             heading="07-011 roadster frame v4: crash rails, box sills, bulkheads; battery still opens from above")
     return frame, mk
 
 

@@ -27,7 +27,8 @@ Part, box, tube, cyl_x, cyl_y = c.Part, c.box, c.tube, c.cyl_x, c.cyl_y
 ARCH = "mid"
 WHEELBASE = 2700.0  # "front"; "mid" sets it from the packaging below
 TRACK_F, TRACK_R = 1495.0, 1505.0  # Mazda MX-5 ND subframes, bolted in whole (D15, George 2026-12-06)
-BODY_L_TARGET, BODY_W, BODY_H = 4460.0, 1820.0, 1270.0  # narrower stance accepted with the ND track
+REAR_CRUSH_EXTRA = 275.0  # D20 (George 2026-12-06: "Length ok"): rear overhang +250-300 mm for rear crush space
+BODY_L_TARGET, BODY_W, BODY_H = 4460.0 + REAR_CRUSH_EXTRA, 1860.0, 1270.0  # R16: no wider than a Lexus NX (~1,865 mm)
 TIRE_OD, TIRE_W = 618.0, 205.0  # 205/45R17 (ND 17" size, est.); 4x100 hubs
 WHEEL_R = TIRE_OD / 2
 RIM_R = 17 * 25.4 / 2
@@ -54,9 +55,9 @@ import os
 N_MODULES = int(os.environ.get("N_MODULES", 16))  # D14: 10 in series (~228 V) or 16 (~365 V)
 TUNNEL_COLS = int(os.environ.get("TUNNEL_COLS", 4))  # modules on edge side by side in the tunnel
 TUNNEL_HALF = TUNNEL_COLS * (c.MOD_T + 6) / 2 + 12  # battery tunnel: modules on edge + walls
-SEAT_Y = TUNNEL_HALF + 15 + HIP_HALF + 20
-COCKPIT_HALF = SEAT_Y + HIP_HALF + 40
-SILL = 100.0  # side-impact structure (sill) outboard of the cockpit
+SEAT_Y = TUNNEL_HALF + 15 + HIP_HALF + 10  # D20: cockpit clearances trimmed for side crush space
+COCKPIT_HALF = SEAT_Y + HIP_HALF + 20
+SILL = 150.0  # box sill (side-impact structure) outboard of the cockpit: inner face at COCKPIT_HALF
 FRAME_HALF = COCKPIT_HALF + SILL
 NOSE_HALF = 360.0  # front suspension box
 REAR_HALF = 450.0
@@ -80,7 +81,7 @@ else:
 X_FH = HIP_X - 820  # windscreen base / A-pillar hoop, ahead of the steering wheel
 X_NOSE = -700.0 if ARCH == "mid" else -BODY_L_TARGET + (WHEELBASE + 760)  # front crash structure end; "mid" keeps the nose short (Evija), the tail takes the length
 CHAIN_C = c.WHEELBASE - c.motor_x()
-X_RB = WHEELBASE + 320  # frame end behind the drive unit; the rest of the tail is luggage space
+X_RB = WHEELBASE + 320 + REAR_CRUSH_EXTRA  # frame end: rear crush rails behind the drive unit (D20)
 MH_HALF = COCKPIT_HALF + 40  # main hoop and battery bay sides; the rear tires (inner edge ~698) start behind them
 MH_TOP_Z = HEAD_TOP_Z + 60  # rollover hoop / roof line over the occupants' heads
 FH_TOP_Z = MH_TOP_Z - 120
@@ -277,10 +278,10 @@ def body_outline() -> Part:
 def systems() -> list[Part]:
     """HV box and charger ahead of the footwells (long-nose bay), radiator at the nose, LV at the
     rear. Positions are packaging guesses."""
-    bay = (X_COWL + X_FW) / 2 if ARCH == "front" else -420.0  # "mid": in the nose, ahead of the axle
+    bay = (X_COWL + X_FW) / 2 if ARCH == "front" else 250.0  # "mid": behind the front axle above the crossmember, out of the front crush zone (D20)
     return [
-        Part("HV box (contactors, fuse, IMD, BMS)", box(bay - 180, bay + 40, -150, 150, FLOOR_Z + 150, FLOOR_Z + 310), 6.0, "#c0392b"),
-        Part("charger 6.6 kW + J1772 inlet (est.)", box(bay - 180, bay + 30, -150, 150, FLOOR_Z + 30, FLOOR_Z + 130), 8.0, "#e17055"),
+        Part("HV box (contactors, fuse, IMD, BMS)", box(bay - 180, bay + 40, -150, 150, FLOOR_Z + 290, FLOOR_Z + 450), 6.0, "#c0392b"),
+        Part("charger 6.6 kW + J1772 inlet (est.)", box(bay - 180, bay + 30, -150, 150, FLOOR_Z + 170, FLOOR_Z + 270), 8.0, "#e17055"),
         Part("radiator + fan, nose-mounted (est.)", box(X_NOSE + 50, X_NOSE + 90, -260, 260, 200, 460), 6.0, "#3498db"),
         Part("coolant pump + lines (est.)", cyl_x(X_NOSE + 200, 260, 240, 35, 120), 4.0, "#3498db"),
         Part("DC-DC + 12 V battery", box(WHEELBASE + 140, WHEELBASE + 260, 200, 255, FLOOR_Z + 260, FLOOR_Z + 400), 3.5, "#27ae60"),
