@@ -53,6 +53,31 @@ look, or parts tied to the donor's crash structure (air bags).
 | Charge port                                       | **Maybe**     | NACS/J1772 inlet                                                        | With DC fast charging later                                       |
 | HV contactors, fuses, junction box                | **Maybe**     | Yes                                                                     | Compare with EV200/FWH parts in D16                               |
 
+## Mazda CX-90 PHEV (e-SKYACTIV PHEV), 2025: hybrid parts indexed
+
+George, 2026-12-06: pull hybrid-system components "in the case we can use donor components for
+anything". From the MGSS index (titles only; no pages copied) the CX-90 PHEV carries standalone EV
+parts the MX-5 doesn't:
+
+| Part                                                    | Manual document                                                 | Possible use here                                              |
+| ------------------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------- |
+| Onboard charger (with a heater-hose coolant connection) | ONBOARD CHARGER REMOVAL/INSTALLATION                            | Instead of the Elcon charger                                   |
+| Charge port + charging-port electrical supply unit      | CHARGE PORT …; CHARGE PORT-ELECTRICAL SUPPLY UNIT …             | J1772/CCS inlet with its control unit _(check which standard)_ |
+| 1500 W PSU (HV-to-12 V DC-DC)                           | 1500W PSU REMOVAL/INSTALLATION                                  | Instead of the Brusa DC-DC                                     |
+| Power disconnection relay                               | POWER DISCONNECTION RELAY REMOVAL/INSTALLATION                  | HV contactor/precharge box                                     |
+| Service plug                                            | SERVICE PLUG REMOVAL/INSTALLATION                               | Manual HV disconnect                                           |
+| Electric A/C compressor                                 | ELECTRIC COMPRESSOR REMOVAL/INSTALLATION [e-SKYACTIV PHEV]      | Cabin A/C                                                      |
+| Water heater (HV coolant heater)                        | WATER HEATER REMOVAL/INSTALLATION [e-SKYACTIV PHEV]             | Cabin heat through the ND heater core                          |
+| Electric water pump No.2                                | ELECTRIC WATER PUMP No.2 REMOVAL/INSTALLATION [e-SKYACTIV PHEV] | Coolant loop                                                   |
+
+**The catch: voltage.** These parts (like the Model S's own charger, compressor and heater) are
+built for the donor's high-voltage pack, roughly 300–400 V class _(check the CX-90 PHEV and Model S
+figures)_. Our pack is ~198–252 V (D14). Many HV accessories won't run below their design range (the
+openinverter wiki warns the Tesla Gen2 charger fails "much under 200v"). Before borrowing any HV
+accessory, confirm its operating voltage range. Options if they don't fit: accessories built for
+~200–250 V or wide-range units (the Elcon HK-LF and Brusa DC-DC in D16 cover it), or a
+higher-voltage pack (more modules in series: heavier).
+
 ## What this means for the build
 
 - Two donor cars' worth of parts: an ND (accident-damaged, front and rear intact) and a Model S
