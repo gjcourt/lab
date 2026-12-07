@@ -50,6 +50,27 @@ over 85% battery-to-wheel efficiency, 90% of the 53 kWh pack usable. All inputs 
 - **0–60 mph:** ~4.8 s with a driver, launch traction-limited at ~0.66 g (rear-drive, 57% rear).
 - **AC charge** 10–100% at 6.6 kW: ~8 h.
 
+### 16 modules (~365 V) and a first stress check (`road_fea.py`)
+
+George, 2026-12-06: leaning to the higher-voltage pack for donor accessories and charging. 16 Tesla
+modules in series is the Model S's own 96s layout (~297–403 V), the window the Model S drive unit,
+charger and DC-DC (and Webasto/Sanden aftermarket parts) are built for (road-car-research.md).
+Packed as 8 on edge in a 363 mm tunnel + 8 flat, 4 high, behind the seats: wheelbase unchanged
+(2,808 mm), frame 1,673 mm wide at the cockpit, ~881 kg without occupants (est.), F/R 44/56. Budget:
+~421 mi mixed, ~293 mi at 70 mph, SF–Healdsburg round trip leaves ~53%, ~164 kW, 0–60 ~4.4 s
+(estimates).
+
+**First stress check of the outline frame: it fails.** `road_fea.py` solves road_layout's outline
+frame as a beam frame (masses lumped at nodes, wheel loads at the suspension-box nodes standing in
+for the ND subframe mounts, inertia relief) for 3 g bump, 1.2 g cornering, 1.2 g braking and 0.9 g +
+0.9 g. Even after stepping tubes up to 44.45 × 3.05 mm: torsion ~1,500 N·m/° and six tubes still
+over the 180 MPa weld limit, with ~119 kg of tube. The worst are (1) the 1.6 m tunnel top rails
+carrying the eight tunnel modules unsupported, and (2) the rear box between the battery bay and the
+rear axle. That is a topology problem, not tube size: the next frame needs a structural battery
+enclosure (tunnel and rear bay as triangulated boxes with cross-members), a rear box triangulated
+around the measured ND subframe mounts, and triangulated sills. As with the track car, every load
+point gets a node.
+
 A **layout model**, not an engineered frame. Draft 1 (2026-12-06) placed the chosen parts from the
 component write-ups; draft 2 adds aero ([aero-options.md](../aero-options.md)) and a 1750 mm
 wheelbase; draft 3 (2026-12-06) adds suspension kinematics and re-sizes the frame for the real

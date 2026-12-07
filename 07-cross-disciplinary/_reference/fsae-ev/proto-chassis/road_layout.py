@@ -50,7 +50,10 @@ PEDAL_REACH = HEEL_DX + 250  # hip to the pedal box front
 HEAD_TOP_Z = HIP_Z - 90 + SIT_H * math.cos(math.radians(RECLINE))
 BACK_DEPTH = 480.0  # hip to the seat-back bulkhead (reclined shell top clears it)
 
-TUNNEL_HALF = 95.0  # battery tunnel: 2 modules on edge side by side
+import os
+N_MODULES = int(os.environ.get("N_MODULES", 16))  # D14: 10 in series (~228 V) or 16 (~365 V)
+TUNNEL_COLS = int(os.environ.get("TUNNEL_COLS", 4))  # modules on edge side by side in the tunnel
+TUNNEL_HALF = TUNNEL_COLS * (c.MOD_T + 6) / 2 + 12  # battery tunnel: modules on edge + walls
 SEAT_Y = TUNNEL_HALF + 15 + HIP_HALF + 20
 COCKPIT_HALF = SEAT_Y + HIP_HALF + 40
 SILL = 100.0  # side-impact structure (sill) outboard of the cockpit
@@ -61,8 +64,8 @@ REAR_HALF = 450.0
 # Cockpit between the axles: the wide section ends ahead of the rear tires and starts behind the
 # front tires' swept corners; the rest of the wheelbase becomes a long nose (Aston proportions).
 X_COWL = max(WHEEL_R + 90, 0.0)  # front of the wide section (front tire + steering sweep)
-REAR_ROWS = 1  # "mid": rear block of modules lying flat, long side across the car (665 mm)
-REAR_LAYERS = 3
+REAR_LAYERS = int(os.environ.get("REAR_LAYERS", 4))  # "mid": rear block, modules flat, long side across the car
+REAR_ROWS = max(0, -(-(N_MODULES - 2 * TUNNEL_COLS) // (2 * REAR_LAYERS)))  # rows of 2 x REAR_LAYERS behind the seats
 if ARCH == "mid":
     X_FW = X_COWL + 30  # footwell right behind the front wheels' swept path
     HIP_X = X_FW + 40 + PEDAL_REACH
@@ -97,10 +100,12 @@ def frame() -> tuple[Part, float]:
         "fh": (X_FH, FRAME_HALF), "mh": (X_MH, MH_HALF), "ra": (WHEELBASE - 70, REAR_HALF), "rb": (X_RB, 360),
     }
     if X_BATT_REAR is not None:  # battery bay behind the seats: full width until the block ends
-        n = {**{k: v for k, v in n.items() if k not in ("ra", "rb")}, "bk": (X_BATT_REAR + REAR_ROWS * (c.MOD_W + 10) + 15, MH_HALF),
-             "ra": n["ra"], "rb": n["rb"]}
+        x_bk = X_BATT_REAR + REAR_ROWS * (c.MOD_W + 10) + 15
+        tire_in = TRACK_R / 2 - TIRE_W / 2 - 30  # stay inboard of the rear tires from here back
+        n = {**{k: v for k, v in n.items() if k not in ("ra", "rb")}, "bk": (x_bk, MH_HALF),
+             "bn": (max(x_bk + 30, WHEELBASE - WHEEL_R - 30), min(MH_HALF, tire_in)), "ra": n["ra"], "rb": n["rb"]}
     lo = {k: FLOOR_Z for k in n}
-    hi = {k: (720 if k in ("ra", "rb") else 480) for k in n}
+    hi = {k: (720 if k in ("ra", "rb", "bn") else 480) for k in n}
     hi["mh"] = hi.get("mh", 480)
     order = list(n)
     tubes, length = [], 0.0
@@ -178,18 +183,25 @@ def occupants() -> list[Part]:
 
 
 def battery() -> list[Part]:
-    """Tunnel: four modules on their long edge, two side by side, two in a row. "mid" adds a block
-    behind the seats: modules lying flat, long side across the car, REAR_LAYERS high."""
+    """Tunnel: TUNNEL_COLS modules on their long edge side by side, two in a row. "mid" adds a block
+    behind the seats: modules lying flat, long side across the car, REAR_LAYERS high, REAR_ROWS deep,
+    until N_MODULES are placed."""
     L, W, T = c.MOD_L, c.MOD_W, c.MOD_T
     x0 = X_FW + 20  # tunnel runs from the footwell bulkhead, between the occupants' legs
     parts = []
-    for i, x in enumerate((x0, x0 + L + 10)):
-        for j, y0 in enumerate((-T - 3, 3)):
+    y_start = -TUNNEL_COLS * (T + 6) / 2 + 3
+    for x in (x0, x0 + L + 10):
+        for j in range(TUNNEL_COLS):
+            if len(parts) >= N_MODULES:
+                break
+            y0 = y_start + j * (T + 6)
             parts.append(Part(f"module {len(parts) + 1} (tunnel)", box(x, x + L, y0, y0 + T, FLOOR_Z + 15, FLOOR_Z + 15 + W), c.MOD_MASS, "#c0392b"))
     if X_BATT_REAR is not None:
         for r in range(REAR_ROWS):
             for k in range(REAR_LAYERS):
                 for y0 in (-L - 5, 5):
+                    if len(parts) >= N_MODULES:
+                        break
                     x = X_BATT_REAR + r * (W + 10)
                     z = FLOOR_Z + 15 + k * (T + 6)
                     parts.append(Part(f"module {len(parts) + 1} (behind seats)", box(x, x + W, y0, y0 + L, z, z + T), c.MOD_MASS, "#c0392b"))
