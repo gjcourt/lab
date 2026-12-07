@@ -168,7 +168,7 @@ def occupant(y: float, who: str) -> list[Part]:
     bx = HIP_X + CHEST_D / 2 + 10
     back = cq.Solid.makeBox(40, 2 * HIP_HALF, 700, cq.Vector(bx, y - HIP_HALF, HIP_Z - 60))
     back = back.rotate(cq.Vector(bx, y, HIP_Z - 60), cq.Vector(bx, y + 1, HIP_Z - 60), RECLINE)
-    seat = Part(f"{who} seat + 3-point belt (est.)", cq.Compound.makeCompound([base, back]), 9.0, "#7f8c8d")
+    seat = Part(f"{who} ND seat with side air bag + pre-tensioner belt (donor, est. mass)", cq.Compound.makeCompound([base, back]), 15.0, "#7f8c8d")
     return [body, seat]
 
 
@@ -177,7 +177,7 @@ def occupants() -> list[Part]:
     wc = cq.Vector(HIP_X - 470, SEAT_Y, HIP_Z + 330)
     wheel = cq.Solid.makeCylinder(185, 30, wc, cq.Vector(1, 0, 0.35).normalized())
     column = tube(tuple(wc), (0, 200, 200), 22)  # to the rack ahead of the front axle
-    out.append(Part("steering wheel + column (est.)", cq.Compound.makeCompound([wheel, column]), 6.0, "#34495e"))
+    out.append(Part("ND steering wheel with driver air bag, column, clock spring (donor, est. mass)", cq.Compound.makeCompound([wheel, column]), 9.0, "#34495e"))
     px = HIP_X - PEDAL_REACH
     out.append(Part("pedal box (est.)", box(px - 150, px + 10, SEAT_Y - 150, SEAT_Y + 150, HEEL_Z, HEEL_Z + 280), 5.0, "#e74c3c"))
     return out
@@ -290,9 +290,34 @@ def systems() -> list[Part]:
     ]
 
 
+def cabin_systems() -> list[Part]:
+    """R17 (George 2026-12-07): HVAC and air bags from donors, not custom. MX-5 ND parts follow the
+    ND's own arrangement (manual: HVAC BASIC SYSTEM LOCATION INDEX SM1664650): A/C unit (evaporator +
+    heater core) under the scuttle ahead of the passenger, blower outboard of it, air distribution unit
+    on the centreline over the tunnel. Electric-drive substitutes in the front bay: HV electric A/C
+    compressor and HV coolant heater (donor TBD: Tesla or CX-90 PHEV). Sizes and masses are estimates
+    until measured on a donor; positions are packaging, not Mazda's coordinates."""
+    py = -SEAT_Y  # passenger side (LHD)
+    bay = 250.0
+    return [
+        Part("ND A/C unit: evaporator + heater core (donor, est. size)", box(X_FW + 40, X_FW + 330, py - 115, py + 245, FLOOR_Z + 170, FLOOR_Z + 430), 8.0, "#00b894"),
+        Part("ND blower + blower fan controller (donor, est. size)", box(X_FW + 70, X_FW + 290, -COCKPIT_HALF + 25, py - 115, FLOOR_Z + 190, FLOOR_Z + 410), 3.0, "#00b894"),
+        Part("ND air distribution unit + ducts (donor, est. size)", box(X_FW + 90, X_FW + 350, -200, 200, FLOOR_Z + 350, FLOOR_Z + 490), 2.0, "#00b894"),
+        Part("ND passenger air bag module (donor, est. size)", box(X_FH + 225, X_FH + 335, py - 150, py + 150, FLOOR_Z + 590, FLOOR_Z + 670), 3.0, "#e84393"),
+        Part("ND SAS (air bag) control module on the tunnel (donor)", box(HIP_X - 440, HIP_X - 330, -60, 60, FLOOR_Z + 345, FLOOR_Z + 390), 0.6, "#e84393"),
+        Part("ND crash zone sensor, nose (donor)", box(X_NOSE + 100, X_NOSE + 140, -40, 40, 420, 470), 0.3, "#e84393"),
+        Part("ND side air bag sensors in the sills (donor)", cq.Compound.makeCompound([box(HIP_X - 40, HIP_X + 40, s * (COCKPIT_HALF + 75) - 30, s * (COCKPIT_HALF + 75) + 30, FLOOR_Z + 120, FLOOR_Z + 200) for s in (1, -1)]), 0.4, "#e84393"),
+        Part("dash: column bracket, air bag and HVAC mounts (est.)", box(X_FH + 175, X_FH + 225, -COCKPIT_HALF, COCKPIT_HALF, FLOOR_Z + 550, FLOOR_Z + 590), 2.0, "#636e72"),
+        Part("HV electric A/C compressor (donor TBD, est.)", box(bay - 190, bay + 50, -340, -170, FLOOR_Z + 170, FLOOR_Z + 340), 8.0, "#00b894"),
+        Part("HV coolant heater for the heater core (donor TBD, est.)", box(bay - 190, bay + 50, 170, 340, FLOOR_Z + 300, FLOOR_Z + 420), 4.0, "#00b894"),
+        Part("A/C condenser + receiver-drier, nose (est.)", box(X_NOSE + 15, X_NOSE + 45, -260, 260, 200, 460), 4.0, "#00b894"),
+        Part("refrigerant + heater lines through the footwell bulkhead (est.)", cq.Compound.makeCompound([tube((X_NOSE + 45, -200, 300), (bay - 190, -250, FLOOR_Z + 250), 16), tube((bay + 50, -250, FLOOR_Z + 250), (X_FW + 40, py, FLOOR_Z + 300), 16), tube((bay + 50, 250, FLOOR_Z + 360), (X_FW + 40, py + 200, FLOOR_Z + 250), 16)]), 2.0, "#00b894"),
+    ]
+
+
 def build() -> list[Part]:
     fr, _ = frame()
-    return [fr] + battery() + occupants() + wheels() + drivetrain() + road_equipment() + [body_outline()] + systems()
+    return [fr] + battery() + occupants() + wheels() + drivetrain() + road_equipment() + [body_outline()] + systems() + cabin_systems()
 
 
 def clashes(parts: list[Part]) -> list[str]:

@@ -76,6 +76,12 @@ def geometry():
         n[tag + "_lo"], n[tag + "_mid"], n[tag + "_hi"] = (x, sill, lo), (x, sill, lo + 220), (x, sill - 20, hi)
     n.update({"mh_lo": (x_mh, r.MH_HALF, lo), "mh_mid": (x_mh, r.MH_HALF, lo + 220), "mh_hi": (x_mh, r.MH_HALF - 40, hi),
               "mh_top": (x_mh, r.FRAME_HALF - 180, r.MH_TOP_Z), "ap_top": (r.X_FH_TOP, r.FRAME_HALF - 160, r.FH_TOP_Z)})
+    # R17: cross-car dash beam under the dash top, behind the windscreen base, tied to the A-pillar
+    # brace (s1_hi, ap_top); it carries the ND steering column and passenger air bag, with two struts
+    # down to the tunnel's side walls (they stand on the wall line, clear of the module lift-out path)
+    dz = r.FLOOR_Z + 570
+    n["dash"] = (r.X_FH + 200, r.COCKPIT_HALF + 55, dz)
+    n["dash_c"] = (r.X_FH + 200, th, dz)
     # battery tunnel: a box, stations at the footwell, the module joint and the seat back
     t_x = [x_fw + 20, x_fw + 20 + c.MOD_L + 5, x_mh]
     for i, x in enumerate(t_x):
@@ -116,7 +122,7 @@ def geometry():
     for a, b in zip(st, st[1:]):
         side(f"{a}_lo", f"{b}_mid"), side(f"{a}_mid", f"{b}_hi")
     # A-pillar hoop, roof rail, main hoop
-    side("cowl_hi", "ap_top"), side("ap_top", "mh_top"), side("mh_hi", "mh_top"), side("s1_hi", "ap_top")
+    side("cowl_hi", "ap_top"), side("ap_top", "mh_top"), side("mh_hi", "mh_top"), side("s1_hi", "ap_top"), side("s1_hi", "dash", "ap_top")
     # tunnel box: lower and upper rails, posts, side diagonals; floor ties from tunnel to sills
     side("t0_lo", "t1_lo", "t2_lo"), side("t0_hi", "t1_hi", "t2_hi")
     for i in range(3):
@@ -157,6 +163,8 @@ def geometry():
     for k in ("fr_nose", "fr_cowl", "rr_tail", "rr_bb"):
         M.append((k, k, True))
     M.append(("cowl_mid", "cowl_mid", True))
+    side("dash", "dash_c"), side("dash_c", "t1_hi")  # R17 dash beam and its tunnel struts
+    M.append(("dash_c", "dash_c", True))
     M += [("cowl_lo", "cowl_hi", "X"), ("bb_lo", "bb_hi", "X")]
     # cross members (left to right). The battery tunnel and rear bay have NO top cross members, so
     # modules lift out from above under plain (non-structural) lids: George, 2026-12-06, home service

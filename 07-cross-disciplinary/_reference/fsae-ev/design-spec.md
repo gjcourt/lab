@@ -69,6 +69,7 @@ choice below is judged on those four.
 | R14 | Ground clearance for public roads                                                                                                                                                       | _(proposed)_ ≥ 100 mm loaded, nothing below the wheel rims                                                         |
 | R15 | Crash protection for road traffic beyond FSAE: front and rear crush structure, side structure for car-to-car impacts                                                                    | _(proposed)_ no test standard applies; set by calculation (principle 4)                                            |
 | R16 | Body no wider than a 2025 Lexus NX (~1,865 mm) so the car fits George's garage (George, 2026-12-06: "I don't want the car to be wider than the nx otherwise it won't fit in my garage") | Measure the garage and the NX's mirror-to-mirror width; folding mirrors if needed                                  |
+| R17 | Heating, A/C and air bags, using donor parts rather than custom ones (George, 2026-12-07: "I would like to have room for things like HVAC, air bags, and be able to use donor versions of these so we don't have to custom design/build them") | Layout reserves space for the MX-5 ND HVAC unit, blower, air distribution unit, driver/passenger/seat-side air bags, SAS control module and sensors, plus a high-voltage electric compressor and coolant heater; the frame carries a cross-car dash beam. Air bag deployment timing is unvalidated (see D21) |
 
 R1, R3, R4 and R8 were rewritten for the road car on 2026-12-06 (George adopted the proposals).
 
@@ -439,6 +440,19 @@ George decides these; the spec does not assume an answer.
   NX), so 1,860 mm with box sills, a cockpit trim and sill-to-tunnel ties (George: "Let's go with
   that for now"). First crash pass: frame v4 in proto-chassis/README.md. The HV box and charger move
   out of the front crush zone.
+- **D21. HVAC and air bags (R17):** 2026-12-07, George: "Fold this in". Donor: the MX-5 ND, packaged
+  the way the ND does it (A/C unit under the scuttle ahead of the passenger, blower outboard, air
+  distribution unit on the centreline over the tunnel; air bag control module on the tunnel). Electric
+  drive swaps the belt compressor for an HV electric compressor and engine heat for an HV coolant heater
+  feeding the ND heater core (donor TBD: Tesla or CX-90 PHEV; check the compressor's minimum voltage
+  against the 16-module pack's low end). Frame: a cross-car dash beam behind the windscreen base with
+  struts to the tunnel walls. **Open risks:** (1) the ND's SAS module is calibrated to the ND's crash
+  pulse; ours will differ, and a late deployment can be worse than none. Target: match the ND's
+  frontal pulse if NHTSA publishes its test traces; otherwise George decides whether to fit
+  unvalidated air bags. (2) The first row of tunnel modules now sits under the HVAC unit and dash
+  beam: it slides back along the tunnel after the second row is lifted out, rather than lifting
+  straight up. (3) Whether SPCNS registration requires air bags or HVAC: not yet checked. Manual
+  pages: `~/src/mazda-nd-manual/INDEX-HVAC-AIRBAGS-SEATS.md` (local only).
 
 ## References to gather (Phase 0)
 

@@ -457,3 +457,26 @@ Pickup brackets, rod ends and arm tubes; the uprights themselves; drivetrain mou
 diff, chain tension); buckling; the battery containers; wiring routes; body panels; and anything
 inside the HV box. The diffuser panel needs a relief where the rear lower arms pass through it
 (clash check, ~3 cm³ overlap).
+
+## HVAC and air bags (R17, D21), 2026-12-07
+
+Space reserved in `road_layout.py` (`cabin_systems()`) for MX-5 ND donor parts, arranged as in the ND:
+A/C unit (evaporator + heater core) under the scuttle ahead of the passenger, blower outboard of it,
+air distribution unit on the centreline over the tunnel, passenger air bag in the dash top, SAS air bag
+control module on the tunnel, crash zone sensor in the nose, side air bag sensors in the sills, ND seats
+with side air bags and pre-tensioner belts, ND steering wheel with air bag. Electric-drive parts in the
+front bay: HV electric A/C compressor and HV coolant heater (donors TBD); condenser in the nose. Sizes
+and masses are estimates (~52 kg added in all). No clashes with occupants, battery, glass or frame,
+except the steering column meeting its own bracket (intended).
+
+Frame: a cross-car dash beam (nodes `dash`, `dash_c`) behind the windscreen base, tied to the A-pillar
+braces, with struts from the tunnel walls to `t1_hi`. Re-run:
+
+| | Tube | Torsion (N·m/°) | Crash cases |
+|---|---|---|---|
+| driving loads only | 189 kg | 10,927 | n/a |
+| crash-sized, 1.2× mean force, 387 MPa | 242 kg | 17,514 | all hold |
+| crash-sized, 1.5× mean force, 305 MPa | 312 kg | 27,366 | all hold |
+
+Open: the first tunnel module row is now under the HVAC unit and dash beam (slides back to come out);
+air bag deployment timing is unvalidated (D21).
