@@ -26,7 +26,8 @@ cabin set back).
   design-spec D14).
 - **Seating:** 22° seat back, hip 260 mm above the heel, knees bent; a 6'2" occupant's head top at
   ~1,226 mm puts the rollover hoop at ~1,290 mm. Evija-low (1.12 m) would need reclined seating.
-- **Rear:** diff on the axle, motor behind it; HV box and charger in the nose.
+- **Rear:** a Tesla Model S small drive unit on the rear axle (D2; size and ~75 kg mass est.),
+  luggage space behind it; HV box and charger in the nose. Car ~730 kg est., F/R 43/57.
 - **Wheels:** 225/45R17 road tires (est.; D3 reopened).
 - Remaining overlaps are modelling artifacts (occupants in seats, a straight steering column).
 

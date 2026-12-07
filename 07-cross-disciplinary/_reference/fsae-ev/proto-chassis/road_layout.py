@@ -77,7 +77,7 @@ else:
 X_FH = HIP_X - 820  # windscreen base / A-pillar hoop, ahead of the steering wheel
 X_NOSE = -700.0 if ARCH == "mid" else -BODY_L_TARGET + (WHEELBASE + 760)  # front crash structure end; "mid" keeps the nose short (Evija), the tail takes the length
 CHAIN_C = c.WHEELBASE - c.motor_x()
-X_RB = WHEELBASE + CHAIN_C + c.MOTOR_D / 2 + 60  # frame end behind the motor
+X_RB = WHEELBASE + 320  # frame end behind the drive unit; the rest of the tail is luggage space
 MH_HALF = COCKPIT_HALF + 40  # main hoop and battery bay sides; the rear tires (inner edge ~698) start behind them
 MH_TOP_Z = HEAD_TOP_Z + 60  # rollover hoop / roof line over the occupants' heads
 FH_TOP_Z = MH_TOP_Z - 120
@@ -208,20 +208,20 @@ def wheels() -> list[Part]:
     return parts
 
 
+SDU_DIMS = (450.0, 620.0, 380.0)  # x, y, z envelope of a Tesla Model S small drive unit (est., not sourced)
+SDU_MASS = 75.0  # est.; mass not found in the 2026-12-06 search (design-spec D2)
+
+
 def drivetrain() -> list[Part]:
-    """Track-car motor, diff, chain, halfshafts and controller, mirrored so the motor sits behind
-    the rear axle, then moved to the new axle and up with the floor. Halfshafts are redrawn for the
-    wider rear track."""
-    keep = ("motor", "diff", "#520", "controller")
-    out = []
-    for p in c.drivetrain():
-        if p.name.startswith(keep):
-            sol = p.solid.mirror("YZ", cq.Vector(c.WHEELBASE, 0, 0)).translate(cq.Vector(WHEELBASE - c.WHEELBASE, 0, DIFF_Z - c.DIFF_Z))
-            out.append(Part(p.name + (" (behind the axle)" if p.name.startswith("motor") else ""), sol, p.mass, p.color))
+    """Tesla Model S small drive unit (D2): motor, inverter, reduction and diff in one, output on the
+    rear axle line, motor body ahead of the axle. Halfshafts to the rear hubs."""
+    dx, dy, dz = SDU_DIMS
+    zc = WHEEL_R + 25  # output slightly above the hub line: clears the rear floor cross member
+    sdu = box(WHEELBASE - dx + 120, WHEELBASE + 120, -dy / 2, dy / 2, zc - dz / 2, zc + dz / 2)
     hub_y = TRACK_R / 2 - 110
-    shafts = [tube((WHEELBASE, s * 75, DIFF_Z), (WHEELBASE, s * hub_y, WHEEL_R), 28) for s in (1, -1)]
-    out.append(Part("halfshafts + tripods", cq.Compound.makeCompound(shafts), 7.5, "#95a5a6"))
-    return out
+    shafts = [tube((WHEELBASE, s * dy / 2, zc), (WHEELBASE, s * hub_y, WHEEL_R), 28) for s in (1, -1)]
+    return [Part("Tesla Model S small drive unit (est. size, mass)", sdu, SDU_MASS, "#2c3e50"),
+            Part("halfshafts + CV joints", cq.Compound.makeCompound(shafts), 8.0, "#95a5a6")]
 
 
 def road_equipment() -> list[Part]:
@@ -270,8 +270,8 @@ def systems() -> list[Part]:
         Part("HV box (contactors, fuse, IMD, BMS)", box(bay - 180, bay + 40, -150, 150, FLOOR_Z + 150, FLOOR_Z + 310), 6.0, "#c0392b"),
         Part("charger 6.6 kW + J1772 inlet (est.)", box(bay - 180, bay + 30, -150, 150, FLOOR_Z + 30, FLOOR_Z + 130), 8.0, "#e17055"),
         Part("radiator + fan, nose-mounted (est.)", box(X_NOSE + 50, X_NOSE + 90, -260, 260, 200, 460), 6.0, "#3498db"),
-        Part("coolant pump + lines (est.)", cyl_x(X_NOSE + 200, 0, 240, 35, 120), 4.0, "#3498db"),
-        Part("DC-DC + 12 V battery", box(WHEELBASE + 130, WHEELBASE + 250, 200, 255, FLOOR_Z + 260, FLOOR_Z + 400), 3.5, "#27ae60"),
+        Part("coolant pump + lines (est.)", cyl_x(X_NOSE + 200, 260, 240, 35, 120), 4.0, "#3498db"),
+        Part("DC-DC + 12 V battery", box(WHEELBASE + 140, WHEELBASE + 260, 200, 255, FLOOR_Z + 260, FLOOR_Z + 400), 3.5, "#27ae60"),
         Part("interior: floor, tunnel cover, dash, trim (est.)", box(X_FW, X_MH, -5, 5, FLOOR_Z - 15, FLOOR_Z - 12), 20.0, "#dfe6e9"),
         Part("misc (HV/LV wiring, lines, fasteners) (est.)", cq.Solid.makeSphere(1, cq.Vector(X_MH, 0, 350)), 15.0, "#ffffff"),
     ]

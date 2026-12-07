@@ -400,11 +400,12 @@ George decides these; the spec does not assume an answer.
   ~70 mi each way, mostly US-101 freeway (distance not checked against a map). A round trip at a
   steady 65–70 mph is ~140 mi at ~250–260 Wh/mi, ~36 kWh: inside the 10-module pack's ~48 kWh usable
   (~190 mi at 70 mph), with ~25% left (est.).
-- **D15. Suspension donor and spring layout:** proposed 2026-12-06, not yet confirmed by George:
-  Mazda MX-5 NA/NB uprights, hubs and brakes all round (factory double wishbones front and rear,
-  rear-wheel drive, ~1,000–1,100 kg donor), a Wilwood big-brake kit for 17" wheels, new arms to the
-  car's own geometry, and coilovers on the lower arms instead of pushrods and rockers. To check:
-  parts prices and 4x100 17" wheel availability.
+- **D15. Suspension donor:** George, 2026-12-06: "Could we use the latest Miata geometry to get
+  benefits of OEM availability?" and "Multi link vs double wishbone is the same benefit". Direction:
+  **Mazda MX-5 ND** (2016 on) suspension parts: double wishbones at the front, multi-link at the
+  rear, 4x100 hubs. Open: bolt in ND front and rear subframes whole (OEM arms, bushings, rack; ND
+  track ~1.5 m, narrower than the 1.62 m in the model) or copy ND hardpoints onto the frame at the
+  car's own track. Coilovers, not pushrods, either way.
 
 ## References to gather (Phase 0)
 
