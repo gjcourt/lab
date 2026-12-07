@@ -375,6 +375,9 @@ George decides these; the spec does not assume an answer.
   enclosed cockpit, commute distance and whether it includes freeway.
 - **D12. Battery position:** decided 2026-12-06: on the centreline (not side pods). Exact location
   (behind the seats, under the floor, or a central tunnel) depends on the seating layout (D11).
+- **D13. Body and seating style:** George, 2026-12-06: "The design of the body should be between an
+  Aston Martin and a lotus", and "I'm looking for more upright seating like the evija or vantage".
+  Side by side (George, 2026-12-06). Open: roadster or coupé (roof).
 
 ## References to gather (Phase 0)
 

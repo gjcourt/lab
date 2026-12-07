@@ -662,7 +662,7 @@ def build() -> list[Part]:
     return parts
 
 
-def render(parts: list[Part], path: Path) -> None:
+def render(parts: list[Part], path: Path, x_range: tuple[float, float] = (-950, 2350), heading: str | None = None) -> None:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -681,10 +681,11 @@ def render(parts: list[Part], path: Path) -> None:
             ax.add_collection3d(
                 Poly3DCollection([[pts[a], pts[b], pts[c]] for a, b, c in tris], facecolor=p.color, edgecolor="none", alpha=0.92)
             )
-        ax.set_xlim(-950, 2350)
-        ax.set_ylim(-1650, 1650)
-        ax.set_zlim(0, 1650)
-        ax.set_box_aspect((3300, 3300, 1650), zoom=1.45)
+        span = x_range[1] - x_range[0]
+        ax.set_xlim(*x_range)
+        ax.set_ylim(-span / 2, span / 2)
+        ax.set_zlim(0, span / 2)
+        ax.set_box_aspect((span, span, span / 2), zoom=1.45)
         ax.view_init(elev=elev, azim=azim)
         ax.set_title(title)
         ax.set_axis_off()
@@ -697,7 +698,7 @@ def render(parts: list[Part], path: Path) -> None:
             label = "battery modules" if label.startswith("module") else label
             seen.setdefault(p.color, label)
     fig.legend(handles=[Patch(color=c, label=l) for c, l in seen.items()], loc="lower center", ncol=5, fontsize=9, frameon=False)
-    fig.suptitle(f"07-011 proto chassis, draft 2 ({LAYOUT}, aero: {AERO}); 6'2\" driver envelope shown", fontsize=13)
+    fig.suptitle(heading or f"07-011 proto chassis, draft 2 ({LAYOUT}, aero: {AERO}); 6'2\" driver envelope shown", fontsize=13)
     fig.tight_layout(rect=(0, 0.06, 1, 0.97))
     fig.savefig(path, dpi=110)
 
