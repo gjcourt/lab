@@ -463,7 +463,7 @@ inside the HV box. The diffuser panel needs a relief where the rear lower arms p
 Space reserved in `road_layout.py` (`cabin_systems()`) for MX-5 ND donor parts, arranged as in the ND:
 A/C unit (evaporator + heater core) under the scuttle ahead of the passenger, blower outboard of it,
 air distribution unit on the centreline over the tunnel, passenger air bag in the dash top, SAS air bag
-control module on the tunnel, crash zone sensor in the nose, side air bag sensors in the sills, ND seats
+control module behind the seats (centre back panel), two crash zone sensors at the front bumper corners, side air bag sensors in the sills, ND seats
 with side air bags and pre-tensioner belts, ND steering wheel with air bag. Electric-drive parts in the
 front bay: HV electric A/C compressor and HV coolant heater (donors TBD); condenser in the nose. Sizes
 and masses are estimates (~52 kg added in all). No clashes with occupants, battery, glass or frame,
@@ -478,5 +478,37 @@ braces, with struts from the tunnel walls to `t1_hi`. Re-run:
 | crash-sized, 1.2× mean force, 387 MPa | 242 kg | 17,514 | all hold |
 | crash-sized, 1.5× mean force, 305 MPa | 312 kg | 27,366 | all hold |
 
-Open: the first tunnel module row is now under the HVAC unit and dash beam (slides back to come out);
-air bag deployment timing is unvalidated (D21).
+Open: air bag deployment timing is unvalidated (D21). (The first tunnel row under the HVAC unit is
+resolved below.)
+
+## Every battery module lifts out from above (D21 option A), 2026-12-07
+
+George: "Front batteries should be easily accessible"; he chose option A. The four tunnel modules
+under the scuttle, HVAC unit and dash beam move to the rear stack:
+
+- **Tunnel:** one row of 4 modules on edge between the seats (x 1,124–1,790), under the console.
+- **Rear stack:** 12 modules lying flat, 2 rows x 3 layers (was 1 row x 4 layers), top at z 393.
+- **Wheelbase** 2,808 -> 3,120 mm; **overall length** ~5,054 mm (body kept 470 mm behind the frame
+  end). Car without occupants 944 kg (est.), F/R 41/59.
+- **Lift-out check** (`liftpath.py`: each module's footprint swept 450 mm up against
+  every part and frame tube): all 16 clear. Rear-stack modules come out top layer first.
+
+Frame changes: the rear-bay top rail runs at z 650 outboard of the module ends (a 3-layer stack top
+put it at z 424, and the rear crush load kinked down into it); a mid-bay station `bm` between the
+two rows (side posts, Warren diagonals, a floor tie under the 10 mm row gap); the `bc_hi-rk_hi`
+brace, which ran over the stack, removed.
+
+| | Tube | Torsion (N·m/°) | Crash cases |
+|---|---|---|---|
+| driving loads only | 198 kg | 6,219 | n/a |
+| crash-sized, 1.2× mean force, 387 MPa | 294 kg | 18,176 | all hold |
+| crash-sized, 1.5× mean force, 305 MPa | 368 kg | 29,025 | rear crush yields (331 MPa) |
+
+Compared with R17: +52 kg of tube at the 1.2× target (the longer rear bay carries the rear crush
+load), similar stiffness once crash-sized. A bolt-in X brace over the bay (`BAY_LID_BRACE=1`,
+removed to lift modules out) raises driving-load stiffness to 8,565 and crash-sized 1.2× to 20,902
+N·m/° for 286 kg; not adopted, since crash sizing already gives the stiffness. Range is unchanged
+(mixed ~407/386 mi, 70 mph ~289/283 mi, driver / two adults, est.): the layout mass model doesn't
+yet carry the FEA tube mass.
+
+Open: rear crush at the 1.5× check; the extra tube mass in the range model.

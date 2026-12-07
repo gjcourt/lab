@@ -54,6 +54,7 @@ BACK_DEPTH = 480.0  # hip to the seat-back bulkhead (reclined shell top clears i
 import os
 N_MODULES = int(os.environ.get("N_MODULES", 16))  # D14: 10 in series (~228 V) or 16 (~365 V)
 TUNNEL_COLS = int(os.environ.get("TUNNEL_COLS", 4))  # modules on edge side by side in the tunnel
+TUNNEL_ROWS = int(os.environ.get("TUNNEL_ROWS", 1))  # D21 (George 2026-12-07, option A): one row between the seats; the row under the scuttle moved to the rear stack
 TUNNEL_HALF = TUNNEL_COLS * (c.MOD_T + 6) / 2 + 12  # battery tunnel: modules on edge + walls
 SEAT_Y = TUNNEL_HALF + 15 + HIP_HALF + 10  # D20: cockpit clearances trimmed for side crush space
 COCKPIT_HALF = SEAT_Y + HIP_HALF + 20
@@ -65,8 +66,8 @@ REAR_HALF = 450.0
 # Cockpit between the axles: the wide section ends ahead of the rear tires and starts behind the
 # front tires' swept corners; the rest of the wheelbase becomes a long nose (Aston proportions).
 X_COWL = max(WHEEL_R + 90, 0.0)  # front of the wide section (front tire + steering sweep)
-REAR_LAYERS = int(os.environ.get("REAR_LAYERS", 4))  # "mid": rear block, modules flat, long side across the car
-REAR_ROWS = max(0, -(-(N_MODULES - 2 * TUNNEL_COLS) // (2 * REAR_LAYERS)))  # rows of 2 x REAR_LAYERS behind the seats
+REAR_LAYERS = int(os.environ.get("REAR_LAYERS", 3))  # "mid": rear block, modules flat, long side across the car
+REAR_ROWS = max(0, -(-(N_MODULES - TUNNEL_ROWS * TUNNEL_COLS) // (2 * REAR_LAYERS)))  # rows of 2 x REAR_LAYERS behind the seats
 if ARCH == "mid":
     X_FW = X_COWL + 30  # footwell right behind the front wheels' swept path
     HIP_X = X_FW + 40 + PEDAL_REACH
@@ -82,6 +83,8 @@ X_FH = HIP_X - 820  # windscreen base / A-pillar hoop, ahead of the steering whe
 X_NOSE = -700.0 if ARCH == "mid" else -BODY_L_TARGET + (WHEELBASE + 760)  # front crash structure end; "mid" keeps the nose short (Evija), the tail takes the length
 CHAIN_C = c.WHEELBASE - c.motor_x()
 X_RB = WHEELBASE + 320 + REAR_CRUSH_EXTRA  # frame end: rear crush rails behind the drive unit (D20)
+if ARCH == "mid":  # body grows with the wheelbase: keep the tail 470 mm behind the frame end (as at R16/D20)
+    BODY_L_TARGET = X_RB + 470 - (X_NOSE - 160)
 MH_HALF = COCKPIT_HALF + 40  # main hoop and battery bay sides; the rear tires (inner edge ~698) start behind them
 MH_TOP_Z = HEAD_TOP_Z + 60  # rollover hoop / roof line over the occupants' heads
 FH_TOP_Z = MH_TOP_Z - 120
@@ -184,14 +187,17 @@ def occupants() -> list[Part]:
 
 
 def battery() -> list[Part]:
-    """Tunnel: TUNNEL_COLS modules on their long edge side by side, two in a row. "mid" adds a block
-    behind the seats: modules lying flat, long side across the car, REAR_LAYERS high, REAR_ROWS deep,
-    until N_MODULES are placed."""
+    """Tunnel: TUNNEL_COLS modules on their long edge side by side, TUNNEL_ROWS rows, counted back
+    from the second tunnel slot (between the seats, clear of the scuttle, dash beam and HVAC, so they
+    lift straight up once the console cover is off; D21). "mid" adds a block behind the seats:
+    modules lying flat, long side across the car, REAR_LAYERS high, REAR_ROWS deep, until N_MODULES
+    are placed."""
     L, W, T = c.MOD_L, c.MOD_W, c.MOD_T
-    x0 = X_FW + 20  # tunnel runs from the footwell bulkhead, between the occupants' legs
+    x0 = X_FW + 20  # tunnel slot 1 (under the scuttle) starts at the footwell bulkhead
     parts = []
     y_start = -TUNNEL_COLS * (T + 6) / 2 + 3
-    for x in (x0, x0 + L + 10):
+    slots = [x0 + L + 10, x0]  # slot 2 (between the seats) fills first
+    for x in sorted(slots[:TUNNEL_ROWS]):
         for j in range(TUNNEL_COLS):
             if len(parts) >= N_MODULES:
                 break

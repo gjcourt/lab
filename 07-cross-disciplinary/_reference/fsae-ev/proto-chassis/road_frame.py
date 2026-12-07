@@ -60,8 +60,11 @@ def geometry():
     th, tz = r.TUNNEL_HALF, r.FLOOR_Z + 15 + c.MOD_W + 25  # tunnel top
     x_fw, x_mh = r.X_FW, r.X_MH
     xb0 = r.X_BATT_REAR
-    xb1 = xb0 + c.MOD_W + 25
-    bay_h = r.FLOOR_Z + 15 + r.REAR_LAYERS * (c.MOD_T + 6) + 25
+    xb1 = xb0 + r.REAR_ROWS * (c.MOD_W + 10) + 15  # rear bay bulkhead behind the last module row
+    # bay top rail: outboard of the modules' ends, so its height doesn't block lift-out; D21 sets it
+    # near the rear box top (rk_hi, z 700) so the rear crush load runs straight rather than kinking
+    # down to a 3-layer stack's top (z 424)
+    bay_h = float(__import__("os").environ.get("BAY_TOP_Z", 0)) or max(r.FLOOR_Z + 15 + r.REAR_LAYERS * (c.MOD_T + 6) + 25, 650.0)
     # front: crash box ahead of the subframe, a box around the front mounts and damper tops
     n.update({
         "nose_lo": (r.X_NOSE, 300, lo), "nose_hi": (r.X_NOSE, 300, 480),
@@ -87,6 +90,10 @@ def geometry():
     for i, x in enumerate(t_x):
         n[f"t{i}_lo"], n[f"t{i}_hi"] = (x, th, lo), (x, th, tz)
     # rear battery bay cage, then the rear box around the ND rear mounts and damper tops
+    # D21: a station between the two module rows (side-wall posts outboard of the module ends, a floor
+    # tie under the 10 mm row gap), so the longer bay isn't one long unbraced side panel
+    xm = xb0 + c.MOD_W + 10 + 5 if r.REAR_ROWS > 1 else (xb0 + xb1) / 2
+    n.update({"bm_lo": (xm, r.MH_HALF, lo), "bm_mid": (xm, r.MH_HALF, lo + 220), "bm_hi": (xm, r.MH_HALF, bay_h)})
     n.update({"bb_lo": (xb1, r.MH_HALF, lo), "bb_hi": (xb1, r.MH_HALF, bay_h), "bc_hi": (x_mh, r.MH_HALF - 40, bay_h),
               "rk_lo": (n["K"][0], 470, lo), "rk_hi": (n["L"][0], 470, 700),
               "rn_lo": (n["N"][0], 420, lo + 60), "rn_hi": (n["N"][0], 420, 700), "tail_lo": (r.X_RB, 380, lo + 60), "tail_hi": (r.X_RB, 380, 560)})
@@ -131,7 +138,8 @@ def geometry():
     side("cowl_lo", "t0_lo"), side("s2_lo", "t1_lo"), side("mh_lo", "t2_lo"), side("s1_lo", "t0_lo"), side("s3_lo", "t1_lo")
     side("cowl_mid", "t0_hi"), side("mh_mid", "t2_hi")
     # rear battery bay cage and the rear box
-    side("mh_lo", "bb_lo"), side("mh_hi", "bc_hi", "bb_hi"), side("bb_lo", "bb_hi"), side("mh_lo", "bb_hi"), side("mh_mid", "bc_hi")
+    side("mh_lo", "bm_lo", "bb_lo"), side("mh_hi", "bc_hi", "bm_hi", "bb_hi"), side("bb_lo", "bb_hi"), side("mh_mid", "bc_hi")
+    side("bm_lo", "bm_mid", "bm_hi"), side("mh_mid", "bm_mid", "bb_lo"), side("mh_lo", "bm_mid", "bb_hi"), side("bm_mid", "bc_hi")
     side("bb_lo", "J", "rk_lo", "K"), side("J", "K"), side("bb_hi", "rk_hi"), side("rk_lo", "rk_hi"), side("K", "rk_hi"), side("L", "rk_hi"), side("K", "L")
     side("rk_lo", "rn_lo", "N"), side("rk_hi", "rn_hi"), side("rn_lo", "rn_hi"), side("N", "rn_hi"), side("rk_lo", "rn_hi"), side("L", "rn_hi")
     side("rn_lo", "tail_lo"), side("rn_hi", "tail_hi"), side("tail_lo", "tail_hi"), side("rn_lo", "tail_hi")
@@ -143,7 +151,10 @@ def geometry():
     side("D", "cowl_hi"), side("D", "cowl_mid"), side("fd_hi", "cowl_hi"), side("E", "cowl_lo")
     side("t0_hi", "cowl_hi"), side("t0_lo", "cowl_mid"), side("t0_hi", "cowl_mid")
     side("t2_hi", "mh_hi"), side("t2_lo", "mh_mid")
-    side("bb_hi", "K"), side("bb_lo", "L"), side("bc_hi", "rk_hi"), side("J", "rk_hi")
+    side("bb_hi", "K"), side("bb_lo", "L"), side("J", "rk_hi")
+    # D21: bc_hi-rk_hi is gone (it ran over the rear stack and blocked module lift-out); the bay side
+    # walls are triangulated through the mid-bay station instead
+    side("bm_hi", "bb_lo")
     # v4 (D20 crash): box sills, sill-to-tunnel ties under the seats, cowl bulkhead, rear bulkhead
     # between the drive unit and the rear battery stack
     bs = ["cowl", "s1", "s2", "s3"]
@@ -169,12 +180,14 @@ def geometry():
     # cross members (left to right). The battery tunnel and rear bay have NO top cross members, so
     # modules lift out from above under plain (non-structural) lids: George, 2026-12-06, home service
     for k in ("nose_lo", "nose_hi", "fa_lo", "fa_hi", "fd_hi", "fb_lo", "fb_hi", "cowl_lo", "cowl_hi", "s2_lo", "mh_lo", "mh_hi", "mh_top", "ap_top",
-              "t0_lo", "t1_lo", "t2_lo", "bb_lo", "rk_lo", "rk_hi", "rn_lo", "rn_hi", "tail_lo", "tail_hi"):
+              "t0_lo", "t1_lo", "t2_lo", "bm_lo", "bb_lo", "rk_lo", "rk_hi", "rn_lo", "rn_hi", "tail_lo", "tail_hi"):
         M.append((k, k, True))
     # cross-car X's: tunnel and bay floors, front box faces and top, cockpit floor, main-hoop plane, bay into rear box
-    for a, b in (("t0_lo", "t1_lo"), ("t1_lo", "t2_lo"), ("mh_lo", "bb_lo"), ("fa_lo", "fb_lo"), ("rk_lo", "rn_lo"), ("cowl_lo", "s2_lo"), ("s2_lo", "mh_lo"),
-                 ("fd_hi", "fb_hi"), ("fa_hi", "fd_hi"), ("fb_lo", "fb_hi"), ("fa_lo", "fa_hi"), ("t2_hi", "mh_lo"), ("bb_hi", "rk_hi"), ("bb_lo", "rk_lo")):
+    for a, b in (("t0_lo", "t1_lo"), ("t1_lo", "t2_lo"), ("mh_lo", "bm_lo"), ("fa_lo", "fb_lo"), ("rk_lo", "rn_lo"), ("cowl_lo", "s2_lo"), ("s2_lo", "mh_lo"),
+                 ("fd_hi", "fb_hi"), ("fa_hi", "fd_hi"), ("fb_lo", "fb_hi"), ("fa_lo", "fa_hi"), ("t2_hi", "mh_lo"), ("bb_hi", "rk_hi"), ("bb_lo", "rk_lo"), ("bm_lo", "bb_lo")):
         M.append((a, b, "X"))
+    if __import__("os").environ.get("BAY_LID_BRACE"):  # experiment: bolt-in X over the rear bay (removed to lift modules out)
+        M += [("bc_hi", "bb_hi", "X"), ("bm_hi", "bm_hi", True)]
     return n, M
 
 

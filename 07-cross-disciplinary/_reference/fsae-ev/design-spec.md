@@ -457,7 +457,13 @@ George decides these; the spec does not assume an answer.
   pages: `~/src/mazda-nd-manual/INDEX-HVAC-AIRBAGS-SEATS.md` (US air bag system saved 2026-12-07);
   Tesla Model S counterpart for comparison: `~/src/tesla-model-s-reference/INDEX-HVAC-AIRBAGS.md`
   (both local only). (4) George 2026-12-07: "Front batteries should be easily accessible": the
-  sliding-row workaround in (2) is rejected; layout options pending.
+  sliding-row workaround in (2) is rejected. George chose option A the same day: the four modules
+  under the scuttle move to the rear stack, so every module lifts straight out from above. Tunnel:
+  one row of 4 on edge between the seats; rear stack: 12 flat, 2 rows x 3 layers. Wheelbase
+  2,808 -> 3,120 mm, body ~4.74 -> ~5.05 m (est.). Frame: rear-bay top rail raised to z 650
+  (outboard of the module ends), a mid-bay station between the rows, and the bc_hi-rk_hi brace
+  (over the stack) removed. Crash-sized at 1.2x all cases hold (tube 294 kg vs 242 kg at R17); at
+  the 1.5x check rear crush still yields (331 MPa vs 305), open.
 
 ## References to gather (Phase 0)
 
