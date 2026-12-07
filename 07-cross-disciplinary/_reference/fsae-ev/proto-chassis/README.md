@@ -489,7 +489,7 @@ under the scuttle, HVAC unit and dash beam move to the rear stack:
 - **Tunnel:** one row of 4 modules on edge between the seats (x 1,124–1,790), under the console.
 - **Rear stack:** 12 modules lying flat, 2 rows x 3 layers (was 1 row x 4 layers), top at z 393.
 - **Wheelbase** 2,808 -> 3,120 mm; **overall length** ~5,054 mm (body kept 470 mm behind the frame
-  end). Car without occupants 944 kg (est.), F/R 41/59.
+  end). Car without occupants ~1,142 kg with the crash-sized frame (est., below), F/R ~41/59.
 - **Lift-out check** (`liftpath.py`: each module's footprint swept 450 mm up against
   every part and frame tube): all 16 clear. Rear-stack modules come out top layer first.
 
@@ -500,15 +500,25 @@ brace, which ran over the stack, removed.
 
 | | Tube | Torsion (N·m/°) | Crash cases |
 |---|---|---|---|
-| driving loads only | 198 kg | 6,219 | n/a |
-| crash-sized, 1.2× mean force, 387 MPa | 294 kg | 18,176 | all hold |
-| crash-sized, 1.5× mean force, 305 MPa | 368 kg | 29,025 | rear crush yields (331 MPa) |
+| driving loads only | 199 kg | 6,086 | n/a |
+| crash-sized, 1.2× mean force, 387 MPa | 262 kg | 12,962 | all hold |
+| crash-sized, 1.5× mean force, 305 MPa | 329 kg | 20,914 | all hold |
 
-Compared with R17: +52 kg of tube at the 1.2× target (the longer rear bay carries the rear crush
-load), similar stiffness once crash-sized. A bolt-in X brace over the bay (`BAY_LID_BRACE=1`,
-removed to lift modules out) raises driving-load stiffness to 8,565 and crash-sized 1.2× to 20,902
-N·m/° for 286 kg; not adopted, since crash sizing already gives the stiffness. Range is unchanged
-(mixed ~407/386 mi, 70 mph ~289/283 mi, driver / two adults, est.): the layout mass model doesn't
-yet carry the FEA tube mass.
+The rear crush load first yielded the upper rear rail at the 1.5× check: the rail jogs ~280 mm inward
+from the bay side wall (y 746) to the rear box top (y 470). A cross member at `bb_hi`, behind the
+stack (30 mm aft of `bb_lo` so a ~64 mm tube clears the stack in plan), balances that jog. Compared
+with R17: +20 kg of tube at the 1.2× target, +17 kg at 1.5×; driving-load torsion is lower (no top
+cross members over the longer bay), crash-sized torsion 13,000–21,000 N·m/°. A bolt-in X over the bay
+(`BAY_LID_BRACE=1`, an experiment) adds stiffness; not adopted.
 
-Open: rear crush at the 1.5× check; the extra tube mass in the range model.
+**Range with the real frame mass.** The layout had been counting the frame from its outline tube
+length (~130 kg); it now uses the crash-sized FEA frame (`FRAME_KG`, 1.2×: 262 kg tube + 25% = 328
+kg). Car without occupants ~1,142 kg (est.):
+
+| | driver only | two adults |
+|---|---|---|
+| mixed (70% city / 30% at 65 mph) | 367 mi | 350 mi |
+| steady 70 mph | 277 mi | 271 mi |
+| 0–60 mph | ~4.7 s | |
+
+At the 1.5× sizing (412 kg frame): mixed 352/336 mi, 70 mph 272/267 mi. All estimates.

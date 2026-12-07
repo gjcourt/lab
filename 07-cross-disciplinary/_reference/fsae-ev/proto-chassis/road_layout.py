@@ -93,6 +93,10 @@ DIFF_Z = WHEEL_R + c.DIFF_RAISE
 
 TUBE_KG_M = 0.96  # track car: 50 kg of tube over ~52 m of frame (mixed sizes)
 CRASH_ALLOWANCE_KG = 15.0  # front/rear crush structure and sills for road impacts (est., R15)
+# D21: frame mass for the budget from the crash-sized FEA frame, not the outline's tube length:
+# crash.py at the 1.2x working target, 2026-12-07 = 262.3 kg of tube, +25% nodes/gussets/brackets.
+# Re-run crash.py and update this when the frame changes; FRAME_KG=0 falls back to the outline estimate.
+FRAME_KG = float(os.environ.get("FRAME_KG", 262.3 * 1.25))
 
 
 def frame() -> tuple[Part, float]:
@@ -145,8 +149,8 @@ def frame() -> tuple[Part, float]:
     add((X_MH, FRAME_HALF - 180, MH_TOP_Z), (X_MH, -(FRAME_HALF - 180), MH_TOP_Z))
     for s in (1, -1):  # floor diagonals in each cockpit bay
         add((X_COWL, s * FRAME_HALF, FLOOR_Z), (X_MH, -s * TUNNEL_HALF, FLOOR_Z))
-    mass = length / 1000 * TUBE_KG_M * 1.25 + CRASH_ALLOWANCE_KG
-    return Part(f"frame outline (est., {length / 1000:.0f} m of tube)", cq.Compound.makeCompound(tubes), round(mass, 1), "#e67e22"), length
+    mass = FRAME_KG or length / 1000 * TUBE_KG_M * 1.25 + CRASH_ALLOWANCE_KG
+    return Part(f"frame outline (est., {length / 1000:.0f} m of tube; mass {'crash-sized FEA' if FRAME_KG else 'from length'})", cq.Compound.makeCompound(tubes), round(mass, 1), "#e67e22"), length
 
 
 def occupant(y: float, who: str) -> list[Part]:

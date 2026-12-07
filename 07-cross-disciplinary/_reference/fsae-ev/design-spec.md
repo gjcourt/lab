@@ -462,8 +462,10 @@ George decides these; the spec does not assume an answer.
   one row of 4 on edge between the seats; rear stack: 12 flat, 2 rows x 3 layers. Wheelbase
   2,808 -> 3,120 mm, body ~4.74 -> ~5.05 m (est.). Frame: rear-bay top rail raised to z 650
   (outboard of the module ends), a mid-bay station between the rows, and the bc_hi-rk_hi brace
-  (over the stack) removed. Crash-sized at 1.2x all cases hold (tube 294 kg vs 242 kg at R17); at
-  the 1.5x check rear crush still yields (331 MPa vs 305), open.
+  (over the stack) removed. A cross member behind the stack (bb_hi) balances the upper rear rail's
+  inward jog: all crash cases hold at 1.2x (262 kg tube) and 1.5x (329 kg). The budget now uses the
+  crash-sized frame mass: car ~1,142 kg without occupants, mixed range ~367/350 mi, 70 mph ~277/271
+  mi (driver / two adults, est.).
 
 ## References to gather (Phase 0)
 

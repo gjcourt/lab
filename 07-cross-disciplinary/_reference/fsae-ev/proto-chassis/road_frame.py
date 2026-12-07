@@ -60,7 +60,7 @@ def geometry():
     th, tz = r.TUNNEL_HALF, r.FLOOR_Z + 15 + c.MOD_W + 25  # tunnel top
     x_fw, x_mh = r.X_FW, r.X_MH
     xb0 = r.X_BATT_REAR
-    xb1 = xb0 + r.REAR_ROWS * (c.MOD_W + 10) + 15  # rear bay bulkhead behind the last module row
+    xb1 = xb0 + r.REAR_ROWS * (c.MOD_W + 10) + 15  # rear bay bulkhead behind the last module row (ahead of the ND rear mount J)
     # bay top rail: outboard of the modules' ends, so its height doesn't block lift-out; D21 sets it
     # near the rear box top (rk_hi, z 700) so the rear crush load runs straight rather than kinking
     # down to a 3-layer stack's top (z 424)
@@ -94,7 +94,7 @@ def geometry():
     # tie under the 10 mm row gap), so the longer bay isn't one long unbraced side panel
     xm = xb0 + c.MOD_W + 10 + 5 if r.REAR_ROWS > 1 else (xb0 + xb1) / 2
     n.update({"bm_lo": (xm, r.MH_HALF, lo), "bm_mid": (xm, r.MH_HALF, lo + 220), "bm_hi": (xm, r.MH_HALF, bay_h)})
-    n.update({"bb_lo": (xb1, r.MH_HALF, lo), "bb_hi": (xb1, r.MH_HALF, bay_h), "bc_hi": (x_mh, r.MH_HALF - 40, bay_h),
+    n.update({"bb_lo": (xb1, r.MH_HALF, lo), "bb_hi": (xb1 + 30, r.MH_HALF, bay_h), "bc_hi": (x_mh, r.MH_HALF - 40, bay_h),
               "rk_lo": (n["K"][0], 470, lo), "rk_hi": (n["L"][0], 470, 700),
               "rn_lo": (n["N"][0], 420, lo + 60), "rn_hi": (n["N"][0], 420, 700), "tail_lo": (r.X_RB, 380, lo + 60), "tail_hi": (r.X_RB, 380, 560)})
     # v4 (D20 crash): straight main rails, front (nose to the s1 floor station) and rear (tail to the
@@ -177,10 +177,13 @@ def geometry():
     side("dash", "dash_c"), side("dash_c", "t1_hi")  # R17 dash beam and its tunnel struts
     M.append(("dash_c", "dash_c", True))
     M += [("cowl_lo", "cowl_hi", "X"), ("bb_lo", "bb_hi", "X")]
+    # D21: bb_hi is a cross member behind the rear stack (not over it; bb_hi sits 30 mm aft of bb_lo so a
+    # ~64 mm tube clears the stack in plan): it balances the inward jog of the
+    # upper rear rail (bay wall at y 746 -> rear box top at y 470) in rear crush
     # cross members (left to right). The battery tunnel and rear bay have NO top cross members, so
     # modules lift out from above under plain (non-structural) lids: George, 2026-12-06, home service
     for k in ("nose_lo", "nose_hi", "fa_lo", "fa_hi", "fd_hi", "fb_lo", "fb_hi", "cowl_lo", "cowl_hi", "s2_lo", "mh_lo", "mh_hi", "mh_top", "ap_top",
-              "t0_lo", "t1_lo", "t2_lo", "bm_lo", "bb_lo", "rk_lo", "rk_hi", "rn_lo", "rn_hi", "tail_lo", "tail_hi"):
+              "t0_lo", "t1_lo", "t2_lo", "bm_lo", "bb_lo", "bb_hi", "rk_lo", "rk_hi", "rn_lo", "rn_hi", "tail_lo", "tail_hi"):
         M.append((k, k, True))
     # cross-car X's: tunnel and bay floors, front box faces and top, cockpit floor, main-hoop plane, bay into rear box
     for a, b in (("t0_lo", "t1_lo"), ("t1_lo", "t2_lo"), ("mh_lo", "bm_lo"), ("fa_lo", "fb_lo"), ("rk_lo", "rn_lo"), ("cowl_lo", "s2_lo"), ("s2_lo", "mh_lo"),
