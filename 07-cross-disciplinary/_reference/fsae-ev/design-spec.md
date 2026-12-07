@@ -386,6 +386,9 @@ George decides these; the spec does not assume an answer.
   [road-car-research.md](road-car-research.md). Public DC chargers need ≥ ~150–200 V; 10 modules in
   series (~228 V) clears them, and a used Tesla Model 3 rear drive unit (motor, inverter, gearbox,
   diff) is the leading higher-voltage option. Insurance for commuting is the open risk to D11.
+  George, 2026-12-06: driving is "mostly city and limited freeway". On the mixed-driving estimate
+  (~135–140 Wh/mi), 200 mi needs ~32 kWh (6 modules) and 300 mi ~48 kWh (9); 10 modules in series
+  (53 kWh, ~228 V) gives ~300+ mi mixed and the voltage public DC chargers need (est.).
 
 ## References to gather (Phase 0)
 
