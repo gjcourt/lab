@@ -92,6 +92,37 @@ under plain, non-structural lids (~25 kg each, no car lift).
 
 Car without occupants ~918 kg (est.).
 
+### Frame v4: first crash pass (D20, 2026-12-06)
+
+Layout: body 1,860 mm wide (R16, no wider than a Lexus NX), rear overhang +275 mm, cockpit
+clearances trimmed 10–20 mm a side, HV box and charger moved behind the front axle above the
+crossmember (out of the front crush zone). Frame: straight front and rear main rails at floor level
+(nose to the s1 floor station; tail to the rear-bay bulkhead), 150 mm box sills, sill-to-tunnel ties
+under the seats, a cowl bulkhead X and a bulkhead between the drive unit and the rear battery stack.
+
+`crash.py`: first-order energy budgets, then a static check that the frame behind each crush zone
+carries k x the mean crush force (full rigid-body inertia relief; the earlier version balanced force
+only, which put false reactions at the rear mounts), and a sizing pass to the lightest tube that's
+strong enough. Not a crash simulation.
+
+| Case                                                           | Energy | Crush length | Mean force | Mean decel |
+| -------------------------------------------------------------- | ------ | ------------ | ---------- | ---------- |
+| Front, 56 km/h rigid wall                                      | 135 kJ | 800 mm       | 225 kN     | ~21 g      |
+| Rear, 80 km/h 1,368 kg barrier                                 | 152 kJ | 645 mm       | 314 kN     | ~29 g      |
+| Side, 54 km/h 1,500 kg barrier (50% to the barrier face, est.) | 36 kJ  | 244 mm       | 197 kN     | ~18 g      |
+| Side, 32 km/h pole                                             | 44 kJ  | 244 mm       | 242 kN     | ~22 g      |
+
+| Sizing criterion                             | Tube   | With nodes (+25%) | Torsion       | Car (est.) | Range mixed / 70 mph |
+| -------------------------------------------- | ------ | ----------------- | ------------- | ---------- | -------------------- |
+| v4 geometry, driving loads only              | 185 kg | 231 kg            | ~10,800 N·m/° | —          | —                    |
+| 1.2x mean, plastic reserve (387 MPa elastic) | 247 kg | 308 kg            | ~17,600 N·m/° | ~1,054 kg  | ~384 / 282 mi        |
+| 1.5x mean, first yield (305 MPa)             | 316 kg | 395 kg            | ~26,200 N·m/° | ~1,142 kg  | ~367 / 277 mi        |
+
+Open: the largest crash tubes (89–127 mm, in the tunnel walls and the tunnel-to-hoop joint) pass
+through battery modules, and floor tubes sit on node lines at floor height under the modules. Next
+pass: tunnel walls as plate or rectangular sections, floor members below the floor plane, and the
+inner sill rail clear of the seats.
+
 ### Drive layout: rear first (George, 2026-12-06)
 
 - **All 16 modules behind the seats** (tunnel removed): either a 3,120 mm wheelbase (4 high) or an

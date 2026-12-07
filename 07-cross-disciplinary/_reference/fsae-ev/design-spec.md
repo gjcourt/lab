@@ -435,8 +435,10 @@ George decides these; the spec does not assume an answer.
   crush, ~21 g mean at 56 km/h); rear too short (464 mm bumper to battery with the drive unit in
   between, ~40 g); side thin (~214 mm to the occupant, ~240 mm to the rear stack). The braced tube
   frame has no crash load paths yet (static check: 20–100x yield). **George: lengthen the rear
-  overhang ~250–300 mm** ("Length ok"; ~4.7–4.75 m overall). Body width: options under discussion.
-  The HV box and charger move out of the front crush zone.
+  overhang ~250–300 mm** ("Length ok"; ~4.7–4.75 m overall). Body width: R16 (no wider than a Lexus
+  NX), so 1,860 mm with box sills, a cockpit trim and sill-to-tunnel ties (George: "Let's go with
+  that for now"). First crash pass: frame v4 in proto-chassis/README.md. The HV box and charger move
+  out of the front crush zone.
 
 ## References to gather (Phase 0)
 
