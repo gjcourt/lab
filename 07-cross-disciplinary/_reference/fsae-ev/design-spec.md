@@ -388,7 +388,11 @@ George decides these; the spec does not assume an answer.
   diff) is the leading higher-voltage option. Insurance for commuting is the open risk to D11.
   George, 2026-12-06: driving is "mostly city and limited freeway". On the mixed-driving estimate
   (~135–140 Wh/mi), 200 mi needs ~32 kWh (6 modules) and 300 mi ~48 kWh (9); 10 modules in series
-  (53 kWh, ~228 V) gives ~300+ mi mixed and the voltage public DC chargers need (est.).
+  (53 kWh, ~228 V) gives ~300+ mi mixed and the voltage public DC chargers need (est.). George, same
+  day: "the optional range to healdsburg from S.F. should be possible". That is ~70 mi each way,
+  mostly US-101 freeway (distance not checked against a map). A round trip at a steady 65–70 mph is
+  ~140 mi at ~250–260 Wh/mi, ~36 kWh: inside the 10-module pack's ~48 kWh usable (~190 mi at 70
+  mph), with ~25% left (est.).
 
 ## References to gather (Phase 0)
 
