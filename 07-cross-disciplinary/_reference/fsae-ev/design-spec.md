@@ -352,7 +352,11 @@ George decides these; the spec does not assume an answer.
   norm)?
 - **D2. Motor/controller:** recommended Motenergy ME1616 + Sevcon Gen4 Size 6 (motor-options.md);
   George to confirm. **Reopened 2026-12-06** by D14 (~228 V pack); leading option a used Tesla Model
-  3 rear drive unit ([road-car-research.md](road-car-research.md)).
+  3 rear drive unit ([road-car-research.md](road-car-research.md)). **Decided 2026-12-06 (George):
+  "let's do model S small drive unit"**: a used Tesla Model S small drive unit (motor, inverter,
+  reduction gear and differential in one), controlled by the AEM Electronics SDU board or the
+  open-source openinverter board. To confirm before buying: mass and minimum operating voltage (not
+  found in the 2026-12-06 search).
 - **D3. Wheel size:** decided 2026-12-05: 13".
 - **D4. Rules posture:** follow the FSAE EV rules wherever they apply, or treat them as guidance?
 - **D5. Venues:** which autocross / track-day organizations, and do they accept a homebuilt EV?
@@ -396,6 +400,11 @@ George decides these; the spec does not assume an answer.
   ~70 mi each way, mostly US-101 freeway (distance not checked against a map). A round trip at a
   steady 65–70 mph is ~140 mi at ~250–260 Wh/mi, ~36 kWh: inside the 10-module pack's ~48 kWh usable
   (~190 mi at 70 mph), with ~25% left (est.).
+- **D15. Suspension donor and spring layout:** proposed 2026-12-06, not yet confirmed by George:
+  Mazda MX-5 NA/NB uprights, hubs and brakes all round (factory double wishbones front and rear,
+  rear-wheel drive, ~1,000–1,100 kg donor), a Wilwood big-brake kit for 17" wheels, new arms to the
+  car's own geometry, and coilovers on the lower arms instead of pushrods and rockers. To check:
+  parts prices and 4x100 17" wheel availability.
 
 ## References to gather (Phase 0)
 
