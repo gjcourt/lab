@@ -26,9 +26,9 @@ Part, box, tube, cyl_x, cyl_y = c.Part, c.box, c.tube, c.cyl_x, c.cyl_y
 # nose. ARCH "front": draft 2, cabin set back behind a long Aston-style nose, battery in the tunnel.
 ARCH = "mid"
 WHEELBASE = 2700.0  # "front"; "mid" sets it from the packaging below
-TRACK_F, TRACK_R = 1620.0, 1620.0
-BODY_L_TARGET, BODY_W, BODY_H = 4460.0, 1950.0, 1270.0
-TIRE_OD, TIRE_W = 634.0, 225.0  # 225/45R17 (est.; D3 reopened: 13" fits neither the look nor road tires)
+TRACK_F, TRACK_R = 1495.0, 1505.0  # Mazda MX-5 ND subframes, bolted in whole (D15, George 2026-12-06)
+BODY_L_TARGET, BODY_W, BODY_H = 4460.0, 1820.0, 1270.0  # narrower stance accepted with the ND track
+TIRE_OD, TIRE_W = 618.0, 205.0  # 205/45R17 (ND 17" size, est.); 4x100 hubs
 WHEEL_R = TIRE_OD / 2
 RIM_R = 17 * 25.4 / 2
 FLOOR_Z = 130.0  # frame floor rail centre; bottom ~117 mm, above the rim bottom (R14)
@@ -68,7 +68,7 @@ if ARCH == "mid":
     HIP_X = X_FW + 40 + PEDAL_REACH
     X_MH = HIP_X + BACK_DEPTH  # seat-back bulkhead
     X_BATT_REAR = X_MH + 30  # rear battery block, behind the bulkhead
-    WHEELBASE = X_BATT_REAR + REAR_ROWS * (c.MOD_W + 10) + 20 + WHEEL_R + 40  # block clears the rear tires
+    WHEELBASE = X_BATT_REAR + REAR_ROWS * (c.MOD_W + 10) + 20 + WHEEL_R + 70  # block and its frame bay clear the rear tires
 else:
     X_MH = WHEELBASE - WHEEL_R - 70  # main hoop / seat-back bulkhead
     HIP_X = X_MH - BACK_DEPTH
@@ -202,8 +202,8 @@ def wheels() -> list[Part]:
         for s in (1, -1):
             yc = s * tr / 2
             tire = cyl_y(x, yc, WHEEL_R, WHEEL_R, TIRE_W).cut(cyl_y(x, yc, WHEEL_R, RIM_R, TIRE_W + 2))
-            parts.append(Part(f"{tag} tire 225/45R17 (est.)", tire, 9.0, "#1e1e1e"))
-            parts.append(Part(f"{tag} wheel 17x8 (est.)", cyl_y(x, yc, WHEEL_R, RIM_R, TIRE_W - 20), 8.5, "#b2bec3"))
+            parts.append(Part(f"{tag} tire 205/45R17 (est.)", tire, 9.0, "#1e1e1e"))
+            parts.append(Part(f"{tag} wheel 17x7 4x100 (est.)", cyl_y(x, yc, WHEEL_R, RIM_R, TIRE_W - 20), 8.5, "#b2bec3"))
             parts.append(Part(f"{tag} upright, hub, brake, links, damper (est.)", box(x - 40, x + 40, yc - s * 160 - 20, yc - s * 160 + 20, WHEEL_R - 140, WHEEL_R + 140), 12.0, "#7f8c8d"))
     return parts
 

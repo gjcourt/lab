@@ -400,12 +400,12 @@ George decides these; the spec does not assume an answer.
   ~70 mi each way, mostly US-101 freeway (distance not checked against a map). A round trip at a
   steady 65–70 mph is ~140 mi at ~250–260 Wh/mi, ~36 kWh: inside the 10-module pack's ~48 kWh usable
   (~190 mi at 70 mph), with ~25% left (est.).
-- **D15. Suspension donor:** George, 2026-12-06: "Could we use the latest Miata geometry to get
-  benefits of OEM availability?" and "Multi link vs double wishbone is the same benefit". Direction:
-  **Mazda MX-5 ND** (2016 on) suspension parts: double wishbones at the front, multi-link at the
-  rear, 4x100 hubs. Open: bolt in ND front and rear subframes whole (OEM arms, bushings, rack; ND
-  track ~1.5 m, narrower than the 1.62 m in the model) or copy ND hardpoints onto the frame at the
-  car's own track. Coilovers, not pushrods, either way.
+- **D15. Suspension:** **decided 2026-12-06 (George)**: Mazda MX-5 ND parts ("use the latest Miata
+  geometry to get benefits of OEM availability"; "Multi link vs double wishbone is the same
+  benefit"), with ND front and rear subframes bolted in whole, and "Let's accept the narrower
+  stance": ND track 1,495 / 1,505 mm, body ~1.82 m wide (ND 1,735 mm). 4x100 hubs, 17" wheels
+  (205/45R17 est.), coilovers. The Tesla drive unit replaces the ND differential on the rear
+  subframe (custom mounts and halfshafts). Next: ND subframe mounting dimensions.
 
 ## References to gather (Phase 0)
 
