@@ -12,6 +12,7 @@ Run: ~/.venvs/cadquery/bin/python garage.py
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -254,6 +255,19 @@ def render_elevations(parts: list[Part], path: Path) -> None:
     fig.savefig(path, dpi=110)
 
 
+def render_viewer(parts: list[Part], path: Path) -> None:
+    """Interactive three.js viewer: viewer-template.html with every part's box injected as JSON."""
+    data = {
+        "parts": [
+            {"n": p.name, "m": p.material, "b": [round(v, 1) for v in p.box], "c": p.color, "t": p.model_only}
+            for p in parts
+        ],
+        "meta": {"W": W, "D": D, "H": height(), "levels": [(n, round(z, 1), round(h, 1)) for n, z, h in levels()]},
+    }
+    tpl = (Path(__file__).parent / "viewer-template.html").read_text()
+    path.write_text(tpl.replace("__DATA__", json.dumps(data)))
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     parts = build()
@@ -264,6 +278,7 @@ def main() -> None:
     asm.save(str(OUT / "garage.step"))
     render_views(parts, OUT / "garage-views.png")
     render_elevations(parts, OUT / "garage-elevations.png")
+    render_viewer(parts, OUT / "garage-3d.html")
     c = capacity()
     H = height()
     head = [

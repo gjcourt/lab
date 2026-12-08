@@ -10,6 +10,7 @@ Run: `~/.venvs/cadquery/bin/python garage.py`
 | `out/garage-elevations.png` | Front elevation and centre section, with level heights     |
 | `out/cut-list.md`           | Every part with cut sizes in inches and mm, and sheet area |
 | `out/garage.step`           | The assembly, for Onshape or any CAD tool                  |
+| `out/garage-3d.html`        | Interactive 3-D viewer (open in a browser; uses three.js)  |
 
 ![views](out/garage-views.png)
 
