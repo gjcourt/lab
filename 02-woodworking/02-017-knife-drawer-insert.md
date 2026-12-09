@@ -38,6 +38,8 @@ inspiration photo. 3-D model, all three designs plus the block types side by sid
   rounded nose. Kerfs alternate 64 deep (low lanes) and 29 deep (raised lanes), so every other knife
   rides 35 higher and handles stack, as in draft 6.
 - Stock: 12/4, or 4/4 boards glued face to face.
+- Construction is open: each block from one piece with deep kerf cuts, or from multiple pieces glued
+  up with the same profile (as draft 6's dividers and floor strips).
 - Checks with stand-in knives: raised handles overlap the face by 8, low handles by 43; a raised
   blade is held 11 deep at the back end.
 
@@ -83,7 +85,7 @@ room in front for handles and none for the shears.
 - [ ] Short block: bunka and nakiri, handle front to tip, are 175 or less
 - [ ] Kerf width: thickest spine at the heel fits the kerf (3.2 in the model)
 - [ ] Raised handles: 8 mm of face overlap is enough with the real handles
-- [ ] How many blocks each section is made from, and where they split
+- [ ] Construction: one piece with deep kerfs, or multiple pieces glued up
 - [ ] Deep kerfs: 64 on the table saw (10" blade limit) or the band saw
 
 Settled in draft 6: rock-back (rest bars), slot depth (82), long block (311 longest, 17 clear),
