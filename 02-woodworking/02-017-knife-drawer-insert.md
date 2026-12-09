@@ -4,7 +4,7 @@ number: '02-017'
 category: 'woodworking'
 difficulty: 'Medium'
 time_commitment: '1-4 weeks'
-target_skills: 'Resawing, Thin-Stock Lamination, Mitred Splined Boxes, Prototyping in Plywood'
+target_skills: 'Deep Kerfing, Face Lamination, Mitred Splined Boxes, Prototyping in Plywood'
 status: 'In Progress'
 depends_on:
   - hardware/table-saw
@@ -24,7 +24,24 @@ drawer closes.
 
 Drawer: 666 x 507 inside, 83 sides, 125 clearance above the drawer bottom.
 
-## Design (draft 6, 2026-11-14)
+## Decision (2026-12-09): hybrid
+
+George chose the hybrid, "with the option to create multiple blocks". It keeps draft 6's layout and
+builds each block from solid wood with a saw kerf per knife, like the walnut insert in his
+inspiration photo. 3-D model, all three designs plus the block types side by side:
+[`_reference/knife-drawer-insert/knife-drawer-3d.html`](_reference/knife-drawer-insert/knife-drawer-3d.html)
+(live: [artifact](https://claude.ai/artifact/Xd2oGHFGFz1KKgJXwe4pND)).
+
+- Three blocks at draft 6's depths, pitches and positions (190, 270, 328 deep; 35 knives), with the
+  same rest bars, rod channels and shears tray.
+- Each block is solid: 70 tall for 40 behind the face, sloping to 52 at the back wall, with a
+  rounded nose. Kerfs alternate 64 deep (low lanes) and 29 deep (raised lanes), so every other knife
+  rides 35 higher and handles stack, as in draft 6.
+- Stock: 12/4, or 4/4 boards glued face to face.
+- Checks with stand-in knives: raised handles overlap the face by 8, low handles by 43; a raised
+  blade is held 11 deep at the back end.
+
+## Earlier design: draft 6 (2026-11-14)
 
 Shop drawing:
 [`_reference/knife-drawer-insert/shop-drawing-draft-6.html`](_reference/knife-drawer-insert/shop-drawing-draft-6.html)
@@ -56,15 +73,18 @@ is a single stepped block: a 60 mm front step, then a second 60 mm step that the
 rest against on a 22 mm floor strip. As cut it is 375 long, which leaves 110 in front for handles
 that need 135-142; shortened to 347, a 300 gyuto tip ends 32 short of the back wall.
 
-Which design goes forward is not yet recorded.
+Superseded by the hybrid. A 3-D model of it showed one block depth for every lane leaves too little
+room in front for handles and none for the shears.
 
 ## Open before cutting maple
 
-- [ ] Choose: three slot blocks (draft 6) or the stepped block (template)
+- [x] Choose a design: hybrid (2026-12-09)
 - [ ] Medium block: biggest 240 gyuto, handle front to tip, is 255 or less (estimated, not measured)
 - [ ] Short block: bunka and nakiri, handle front to tip, are 175 or less
-- [ ] Stepped block: 22 mm floor strip is enough for the lowest-handled short knife
-- [ ] Stepped block: 342 rather than 347, so the yanagiba handle (about 142) clears the drawer front
+- [ ] Kerf width: thickest spine at the heel fits the kerf (3.2 in the model)
+- [ ] Raised handles: 8 mm of face overlap is enough with the real handles
+- [ ] How many blocks each section is made from, and where they split
+- [ ] Deep kerfs: 64 on the table saw (10" blade limit) or the band saw
 
 Settled in draft 6: rock-back (rest bars), slot depth (82), long block (311 longest, 17 clear),
 handle widths (widest 25), counts.
@@ -81,7 +101,8 @@ handle widths (widest 25), counts.
 - [x] Drawer measured; knife counts and handle widths (2026-11)
 - [x] Shop drawing, draft 6 (2026-11-14)
 - [x] Stepped-block template profiled (2026-11-15)
-- [ ] Open measurements and design choice
+- [x] 3-D model; design chosen: hybrid (2026-12-09)
+- [ ] Open measurements
 - [ ] Plywood prototype
 - [ ] Build
 
