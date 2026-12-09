@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Stepped Block Profiles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap">
+<style>
+/* layout: one column of two same-scale side profiles, notes under each */
+:root{--bg:#f6f4ef;--fg:#23201b;--muted:#6d665a;--maple:#e3c896;--edge:#a9844c;--steel:#8d9aa0;--handle:#4a3222;--clash:#c0392b;--ok:#2e7d4f;--rule:#d8d1c3;
+--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1b18;--fg:#ece6da;--muted:#a49b8b;--maple:#6b5634;--edge:#b8955a;--steel:#9fb0b6;--handle:#c49a72;--clash:#ff6b5a;--ok:#6fd39a;--rule:#3a352d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1b18;--fg:#ece6da;--muted:#a49b8b;--maple:#6b5634;--edge:#b8955a;--steel:#9fb0b6;--handle:#c49a72;--clash:#ff6b5a;--ok:#6fd39a;--rule:#3a352d;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5}
+main{max-width:900px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+h1{font-size:1.5rem;margin:0;text-wrap:balance} h2{font-size:1.1rem;margin:0}
+p,li{max-width:68ch;margin:0} .lede{color:var(--muted)}
+section{display:grid;gap:10px;min-width:0}
+.fig{overflow-x:auto;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding-block:6px}
+svg{display:block;min-width:640px;width:100%;height:auto;font-family:var(--mono)}
+.wood{fill:var(--maple);stroke:var(--edge);stroke-width:1.2} .wall{fill:var(--maple);stroke:var(--edge)}
+.steel{fill:var(--steel);fill-opacity:.85;stroke:var(--fg);stroke-width:.6} .handle{fill:var(--handle);stroke:var(--fg);stroke-width:.6}
+.steel2{fill:none;stroke:var(--steel);stroke-width:1.4;stroke-dasharray:5 3} .handle2{fill:none;stroke:var(--handle);stroke-width:1.6;stroke-dasharray:5 3}
+.clash{fill:var(--clash);fill-opacity:.35;stroke:var(--clash);stroke-width:1}
+.floor{stroke:var(--fg);stroke-width:1.5} .clear{stroke:var(--muted);stroke-dasharray:2 4} .strip{stroke:var(--ok);stroke-width:2}
+text{fill:var(--fg);font-size:11px} .small{fill:var(--muted);font-size:10.5px} .dim{font-size:11px;font-weight:600}
+.warn{fill:var(--clash);font-size:11px;font-weight:600} .ok{fill:var(--ok);font-size:11px;font-weight:600}
+ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.tag{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+</style>
+<main>
+<header style="display:grid;gap:6px">
+<h1>Stepped block: your template, before and after</h1>
+<p class="lede">Side view of one long-knife slot, with the large petty from your photo drawn in outline in the next slot. The front of the drawer is on the left, and the back wall is fixed. Both drawings use your template's heights, to the same scale in mm.</p>
+</header>
+<section><span class="tag">Before · template as cut, 375 long</span>
+<div class="fig"><svg viewBox="0 0 794 254" role="img"><line class="floor" x1="18.6" y1="214.0" x2="770.4" y2="214.0"/><polygon class="wall"  points="4.7,214.0 18.6,214.0 18.6,128.8 4.7,128.8"/><polygon class="wall"  points="770.4,214.0 784.3,214.0 784.3,128.8 770.4,128.8"/><line class="clear" x1="0.0" y1="34.2" x2="793.6" y2="34.2"/><text class="small" x="787.4" y="31.1" text-anchor="end">drawer clearance 125 above drawer bottom</text><polygon class="wood"  points="189.1,214.0 189.1,121.0 468.1,167.5 468.1,121.0 770.4,178.3 770.4,214.0"/><polygon class="steel"  points="189.1,214.0 589.5,214.0 677.4,191.4 482.1,133.4 189.1,133.4"/><polygon class="handle"  points="-27.9,195.4 189.1,195.4 189.1,156.7 -27.9,156.7"/><line class="strip" x1="468.1" y1="179.9" x2="770.4" y2="179.9"/><polygon class="steel2"  points="468.1,179.9 649.1,179.9 694.4,176.8 592.6,125.7 468.1,125.7"/><polygon class="handle2"  points="468.1,150.4 468.1,121.0 297.6,102.4 297.6,133.4"/><text class="" x="232.5" y="232.6" text-anchor="middle"></text><text class="small" x="80.6" y="232.6" text-anchor="middle">300 gyuto handle</text><text class="small" x="421.6" y="232.6" text-anchor="middle">300 gyuto blade (its own lane)</text><text class="small" x="576.6" y="86.9" text-anchor="middle">large petty, next lane: level, heel against the step</text><text class="small" x="584.4" y="190.8" text-anchor="middle">22 mm floor strip</text><text class="dim" x="195.3" y="114.8" text-anchor="start">60</text><text class="dim" x="477.4" y="114.8" text-anchor="start">60</text><text class="dim" x="458.8" y="178.3" text-anchor="end">30</text><text class="dim" x="764.1" y="172.2" text-anchor="end">23</text><text class="small" x="739.4" y="254.3" text-anchor="end">block 375 · 300 tip 60 from back wall · petty tip 49</text></svg></div>
+<ul><li>The petty lies level, as in your photo. Its edge rides about 22 mm up, its spine meets the 60 mm step top at the heel, and its handle clears the front slope.</li>
+<li>At 375, the block leaves only 110 mm in front of it, which is too little for the long knives' handles (about 135–142).</li></ul>
+</section>
+<section><span class="tag">After · 28 mm shorter, 347 long</span>
+<div class="fig"><svg viewBox="0 0 794 254" role="img"><line class="floor" x1="18.6" y1="214.0" x2="770.4" y2="214.0"/><polygon class="wall"  points="4.7,214.0 18.6,214.0 18.6,128.8 4.7,128.8"/><polygon class="wall"  points="770.4,214.0 784.3,214.0 784.3,128.8 770.4,128.8"/><line class="clear" x1="0.0" y1="34.2" x2="793.6" y2="34.2"/><text class="small" x="787.4" y="31.1" text-anchor="end">drawer clearance 125 above drawer bottom</text><polygon class="wood"  points="232.5,214.0 232.5,121.0 490.7,167.5 490.7,121.0 770.4,178.3 770.4,214.0"/><polygon class="steel"  points="232.5,214.0 632.9,214.0 720.8,191.4 525.5,133.4 232.5,133.4"/><polygon class="handle"  points="15.5,195.4 232.5,195.4 232.5,156.7 15.5,156.7"/><line class="strip" x1="490.7" y1="179.9" x2="770.4" y2="179.9"/><polygon class="steel2"  points="490.7,179.9 671.7,179.9 717.0,176.8 615.1,125.7 490.7,125.7"/><polygon class="handle2"  points="490.7,150.4 490.7,121.0 320.2,102.4 320.2,133.4"/><text class="" x="232.5" y="232.6" text-anchor="middle"></text><text class="small" x="124.0" y="232.6" text-anchor="middle">300 gyuto handle</text><text class="small" x="465.0" y="232.6" text-anchor="middle">300 gyuto blade (its own lane)</text><text class="small" x="599.2" y="86.9" text-anchor="middle">large petty, next lane: level, heel against the step</text><text class="small" x="606.9" y="190.8" text-anchor="middle">22 mm floor strip</text><text class="dim" x="238.7" y="114.8" text-anchor="start">60</text><text class="dim" x="500.0" y="114.8" text-anchor="start">60</text><text class="dim" x="481.4" y="178.3" text-anchor="end">30</text><text class="dim" x="764.1" y="172.2" text-anchor="end">23</text><text class="small" x="739.4" y="254.3" text-anchor="end">block 347 · 300 tip 32 from back wall · petty tip 34</text></svg></div>
+<ul><li>Same heights, all lengths scaled by 347/375. The step moves to 167 from the block front.</li>
+<li>A 300 mm gyuto's tip ends 32 mm short of the back wall, and the petty's 34 mm.</li>
+<li>Short slots get a 22 mm floor strip behind the step, so the petty sits at the height your photo shows. Long slots have no strip; those blades sit on the floor.</li></ul>
+</section>
+<section><h2>To check</h2>
+<ul><li>I read the petty's position off your photo: edge about 22 mm up, the bottom of the handle about 41–52 mm up. Wa-handled pettys often sit lower relative to the edge. Lay your lowest-handled short knife on the cardboard the same way to see if 22 mm is enough.</li>
+<li>347 leaves 138 mm in front of the block. The yanagiba's handle, about 142 mm, would touch the drawer front, so 342 is safer.</li></ul>
+</section>
+</main>
+</body></html>
