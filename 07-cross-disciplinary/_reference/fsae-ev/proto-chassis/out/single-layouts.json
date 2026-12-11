@@ -18,6 +18,7 @@
    "yes, straight up once the pod top is off"
   ],
   "side_zone": "battery",
+  "battery_kg": 400,
   "parts": [
    {
     "name": "17\" wheel + tyre (ND)",
@@ -633,6 +634,7 @@
    "yes, straight up with the rear deck off"
   ],
   "side_zone": "frame + air",
+  "battery_kg": 400,
   "parts": [
    {
     "name": "17\" wheel + tyre (ND)",
@@ -1249,6 +1251,7 @@
    "yes, straight up once the pod top is off"
   ],
   "side_zone": "battery",
+  "battery_kg": 400,
   "parts": [
    {
     "name": "17\" wheel + tyre (ND)",
@@ -1842,6 +1845,668 @@
     "kg": 25.0,
     "color": "#c0392b",
     "lift": "yes, straight up once the pod top is off"
+   }
+  ]
+ },
+ {
+  "key": "B-V",
+  "title": "Behind the driver, Volt pack",
+  "wheelbase": 2292,
+  "length": 3202,
+  "width": 1710,
+  "body_width": 1120,
+  "car_kg": 609,
+  "with_driver_kg": 709,
+  "front_pct": 39,
+  "rear_pct": 61,
+  "cg_z": 333,
+  "cg_z_car": 321,
+  "battery_cg_z": 312,
+  "frame_kg": 92.3,
+  "lift": [
+   "yes, as one block or by section once the rear deck is off (sections unconfirmed)"
+  ],
+  "side_zone": "frame + air",
+  "battery_kg": 183,
+  "parts": [
+   {
+    "name": "17\" wheel + tyre (ND)",
+    "group": "wheel",
+    "wheel": true,
+    "x": [
+     -309.0,
+     309.0
+    ],
+    "y": [
+     645.0,
+     850.0
+    ],
+    "z": [
+     0,
+     618.0
+    ],
+    "kg": 17.0,
+    "color": "#222"
+   },
+   {
+    "name": "17\" wheel + tyre (ND)",
+    "group": "wheel",
+    "wheel": true,
+    "x": [
+     -309.0,
+     309.0
+    ],
+    "y": [
+     -850.0,
+     -645.0
+    ],
+    "z": [
+     0,
+     618.0
+    ],
+    "kg": 17.0,
+    "color": "#222"
+   },
+   {
+    "name": "17\" wheel + tyre (ND)",
+    "group": "wheel",
+    "wheel": true,
+    "x": [
+     1983.0,
+     2601.0
+    ],
+    "y": [
+     650.0,
+     855.0
+    ],
+    "z": [
+     0,
+     618.0
+    ],
+    "kg": 17.0,
+    "color": "#222"
+   },
+   {
+    "name": "17\" wheel + tyre (ND)",
+    "group": "wheel",
+    "wheel": true,
+    "x": [
+     1983.0,
+     2601.0
+    ],
+    "y": [
+     -855.0,
+     -650.0
+    ],
+    "z": [
+     0,
+     618.0
+    ],
+    "kg": 17.0,
+    "color": "#222"
+   },
+   {
+    "name": "ND front subframe + suspension + brakes + rack (donor, est.)",
+    "group": "chassis",
+    "x": [
+     -250,
+     250
+    ],
+    "y": [
+     -560,
+     560
+    ],
+    "z": [
+     120,
+     420
+    ],
+    "kg": 60.0,
+    "color": "#2980b9",
+    "lift": null
+   },
+   {
+    "name": "ND rear subframe + suspension + brakes (donor, est.)",
+    "group": "chassis",
+    "x": [
+     2042.0,
+     2542.0
+    ],
+    "y": [
+     -560,
+     560
+    ],
+    "z": [
+     120,
+     420
+    ],
+    "kg": 50.0,
+    "color": "#2980b9",
+    "lift": null
+   },
+   {
+    "name": "Tesla small drive unit (est. size + mass)",
+    "group": "drive",
+    "x": [
+     1962.0,
+     2412.0
+    ],
+    "y": [
+     -310.0,
+     310.0
+    ],
+    "z": [
+     144.0,
+     524.0
+    ],
+    "kg": 75.0,
+    "color": "#2c3e50",
+    "lift": null
+   },
+   {
+    "name": "frame (placeholder, ~46 m of tube)",
+    "group": "frame",
+    "x": [
+     -450.0,
+     2692.0
+    ],
+    "y": [
+     -560.0,
+     560.0
+    ],
+    "z": [
+     70.0,
+     560
+    ],
+    "kg": 92.3,
+    "color": "#e67e22",
+    "lift": null,
+    "wire": true
+   },
+   {
+    "name": "main hoop line",
+    "group": "frame",
+    "x": [
+     1330.0,
+     1360.0
+    ],
+    "y": [
+     -300,
+     300
+    ],
+    "z": [
+     70.0,
+     1045.1695667788872
+    ],
+    "kg": 0.0,
+    "color": "#e67e22",
+    "lift": null,
+    "wire": true
+   },
+   {
+    "name": "body panels (est.)",
+    "group": "body",
+    "x": [
+     -450.0,
+     2692.0
+    ],
+    "y": [
+     -575.0,
+     575.0
+    ],
+    "z": [
+     65.0,
+     600
+    ],
+    "kg": 23.3,
+    "color": "#bdc3c7",
+    "lift": null,
+    "wire": true,
+    "hidden": true
+   },
+   {
+    "name": "HV box, BMS, DC-DC, 12 V, cooling (est.)",
+    "group": "chassis",
+    "x": [
+     2172.0,
+     2552.0
+    ],
+    "y": [
+     -250,
+     250
+    ],
+    "z": [
+     470,
+     600
+    ],
+    "kg": 45.0,
+    "color": "#8e44ad",
+    "lift": null
+   },
+   {
+    "name": "driver legs (6'2\", est.)",
+    "group": "driver",
+    "x": [
+     90.0,
+     950.0
+    ],
+    "y": [
+     -170,
+     170
+    ],
+    "z": [
+     142.0,
+     382.0
+    ],
+    "kg": 32.0,
+    "color": "#f0b27a",
+    "lift": null
+   },
+   {
+    "name": "driver torso",
+    "group": "driver",
+    "x": [
+     800.0,
+     1260.0
+    ],
+    "y": [
+     -230,
+     230
+    ],
+    "z": [
+     122.0,
+     742.0
+    ],
+    "kg": 60.0,
+    "color": "#f0b27a",
+    "lift": null
+   },
+   {
+    "name": "driver head + helmet",
+    "group": "driver",
+    "x": [
+     790.0,
+     1050.0
+    ],
+    "y": [
+     -130,
+     130
+    ],
+    "z": [
+     705.1695667788871,
+     985.1695667788871
+    ],
+    "kg": 8.0,
+    "color": "#f5cba7",
+    "lift": null
+   },
+   {
+    "name": "seat",
+    "group": "chassis",
+    "x": [
+     820.0,
+     1300.0
+    ],
+    "y": [
+     -280.0,
+     280.0
+    ],
+    "z": [
+     107.0,
+     132.0
+    ],
+    "kg": 12.0,
+    "color": "#7f8c8d",
+    "lift": null
+   },
+   {
+    "name": "Chevy Volt gen 2 pack, re-boxed (183 kg; block size est.)",
+    "group": "battery",
+    "x": [
+     1390.0,
+     1910.0
+    ],
+    "y": [
+     -500.0,
+     500.0
+    ],
+    "z": [
+     82.0,
+     542.0
+    ],
+    "kg": 183.0,
+    "color": "#c0392b",
+    "lift": "yes, as one block or by section once the rear deck is off (sections unconfirmed)"
+   }
+  ]
+ },
+ {
+  "key": "B-V2",
+  "title": "Behind, Volt, HV in nose",
+  "wheelbase": 2292,
+  "length": 3202,
+  "width": 1710,
+  "body_width": 1120,
+  "car_kg": 609,
+  "with_driver_kg": 709,
+  "front_pct": 46,
+  "rear_pct": 54,
+  "cg_z": 333,
+  "cg_z_car": 321,
+  "battery_cg_z": 312,
+  "frame_kg": 92.3,
+  "lift": [
+   "yes, as one block or by section once the rear deck is off (sections unconfirmed)"
+  ],
+  "side_zone": "frame + air",
+  "battery_kg": 183,
+  "parts": [
+   {
+    "name": "17\" wheel + tyre (ND)",
+    "group": "wheel",
+    "wheel": true,
+    "x": [
+     -309.0,
+     309.0
+    ],
+    "y": [
+     645.0,
+     850.0
+    ],
+    "z": [
+     0,
+     618.0
+    ],
+    "kg": 17.0,
+    "color": "#222"
+   },
+   {
+    "name": "17\" wheel + tyre (ND)",
+    "group": "wheel",
+    "wheel": true,
+    "x": [
+     -309.0,
+     309.0
+    ],
+    "y": [
+     -850.0,
+     -645.0
+    ],
+    "z": [
+     0,
+     618.0
+    ],
+    "kg": 17.0,
+    "color": "#222"
+   },
+   {
+    "name": "17\" wheel + tyre (ND)",
+    "group": "wheel",
+    "wheel": true,
+    "x": [
+     1983.0,
+     2601.0
+    ],
+    "y": [
+     650.0,
+     855.0
+    ],
+    "z": [
+     0,
+     618.0
+    ],
+    "kg": 17.0,
+    "color": "#222"
+   },
+   {
+    "name": "17\" wheel + tyre (ND)",
+    "group": "wheel",
+    "wheel": true,
+    "x": [
+     1983.0,
+     2601.0
+    ],
+    "y": [
+     -855.0,
+     -650.0
+    ],
+    "z": [
+     0,
+     618.0
+    ],
+    "kg": 17.0,
+    "color": "#222"
+   },
+   {
+    "name": "ND front subframe + suspension + brakes + rack (donor, est.)",
+    "group": "chassis",
+    "x": [
+     -250,
+     250
+    ],
+    "y": [
+     -560,
+     560
+    ],
+    "z": [
+     120,
+     420
+    ],
+    "kg": 60.0,
+    "color": "#2980b9",
+    "lift": null
+   },
+   {
+    "name": "ND rear subframe + suspension + brakes (donor, est.)",
+    "group": "chassis",
+    "x": [
+     2042.0,
+     2542.0
+    ],
+    "y": [
+     -560,
+     560
+    ],
+    "z": [
+     120,
+     420
+    ],
+    "kg": 50.0,
+    "color": "#2980b9",
+    "lift": null
+   },
+   {
+    "name": "Tesla small drive unit (est. size + mass)",
+    "group": "drive",
+    "x": [
+     1962.0,
+     2412.0
+    ],
+    "y": [
+     -310.0,
+     310.0
+    ],
+    "z": [
+     144.0,
+     524.0
+    ],
+    "kg": 75.0,
+    "color": "#2c3e50",
+    "lift": null
+   },
+   {
+    "name": "frame (placeholder, ~46 m of tube)",
+    "group": "frame",
+    "x": [
+     -450.0,
+     2692.0
+    ],
+    "y": [
+     -560.0,
+     560.0
+    ],
+    "z": [
+     70.0,
+     560
+    ],
+    "kg": 92.3,
+    "color": "#e67e22",
+    "lift": null,
+    "wire": true
+   },
+   {
+    "name": "main hoop line",
+    "group": "frame",
+    "x": [
+     1330.0,
+     1360.0
+    ],
+    "y": [
+     -300,
+     300
+    ],
+    "z": [
+     70.0,
+     1045.1695667788872
+    ],
+    "kg": 0.0,
+    "color": "#e67e22",
+    "lift": null,
+    "wire": true
+   },
+   {
+    "name": "body panels (est.)",
+    "group": "body",
+    "x": [
+     -450.0,
+     2692.0
+    ],
+    "y": [
+     -575.0,
+     575.0
+    ],
+    "z": [
+     65.0,
+     600
+    ],
+    "kg": 23.3,
+    "color": "#bdc3c7",
+    "lift": null,
+    "wire": true,
+    "hidden": true
+   },
+   {
+    "name": "HV box, BMS, DC-DC, 12 V, cooling (est.)",
+    "group": "chassis",
+    "x": [
+     -420.0,
+     -40.0
+    ],
+    "y": [
+     -250,
+     250
+    ],
+    "z": [
+     470,
+     600
+    ],
+    "kg": 45.0,
+    "color": "#8e44ad",
+    "lift": null
+   },
+   {
+    "name": "driver legs (6'2\", est.)",
+    "group": "driver",
+    "x": [
+     90.0,
+     950.0
+    ],
+    "y": [
+     -170,
+     170
+    ],
+    "z": [
+     142.0,
+     382.0
+    ],
+    "kg": 32.0,
+    "color": "#f0b27a",
+    "lift": null
+   },
+   {
+    "name": "driver torso",
+    "group": "driver",
+    "x": [
+     800.0,
+     1260.0
+    ],
+    "y": [
+     -230,
+     230
+    ],
+    "z": [
+     122.0,
+     742.0
+    ],
+    "kg": 60.0,
+    "color": "#f0b27a",
+    "lift": null
+   },
+   {
+    "name": "driver head + helmet",
+    "group": "driver",
+    "x": [
+     790.0,
+     1050.0
+    ],
+    "y": [
+     -130,
+     130
+    ],
+    "z": [
+     705.1695667788871,
+     985.1695667788871
+    ],
+    "kg": 8.0,
+    "color": "#f5cba7",
+    "lift": null
+   },
+   {
+    "name": "seat",
+    "group": "chassis",
+    "x": [
+     820.0,
+     1300.0
+    ],
+    "y": [
+     -280.0,
+     280.0
+    ],
+    "z": [
+     107.0,
+     132.0
+    ],
+    "kg": 12.0,
+    "color": "#7f8c8d",
+    "lift": null
+   },
+   {
+    "name": "Chevy Volt gen 2 pack, re-boxed (183 kg; block size est.)",
+    "group": "battery",
+    "x": [
+     1390.0,
+     1910.0
+    ],
+    "y": [
+     -500.0,
+     500.0
+    ],
+    "z": [
+     82.0,
+     542.0
+    ],
+    "kg": 183.0,
+    "color": "#c0392b",
+    "lift": "yes, as one block or by section once the rear deck is off (sections unconfirmed)"
    }
   ]
  }

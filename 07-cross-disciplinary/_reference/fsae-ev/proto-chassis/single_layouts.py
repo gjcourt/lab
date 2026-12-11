@@ -178,8 +178,34 @@ def layout_C():
     return "C", "Under the driver + pods", drv + under + mods, wb, head, bulk
 
 
-def stats(key, title, parts, wb, head, bulk):
+# --- Chevy Volt gen 2 pack (D22, George 2026-12-11: "Volt that we just researched") -------------
+# 96s2p LG Chem 26 Ah cells (52 Ah), ~355 V nominal, 18.4 kWh, 183 kg with its case (TU Delft).
+# The OEM pack is a ~1.6 m T. Assumption, unverified: its (probably three) sections can be re-boxed
+# into one block behind the driver. Block size is an estimate from the OEM envelope
+# (63 x 15.75 x 11.8 in tunnel + 35.4 in rear T, secondary source).
+VOLT_KG = 183.0
+VOLT_BLOCK = (520.0, 1000.0, 460.0)  # x, y, z (est.)
+
+
+def layout_B_volt(hv_nose=False):
+    """B with the Volt pack re-boxed behind the driver."""
+    drv, bulk, head = driver(FLOOR + TRAY)
+    x0 = bulk + 30
+    bx, by, bz = VOLT_BLOCK
+    pack = [box("Chevy Volt gen 2 pack, re-boxed (183 kg; block size est.)", "battery", x0, x0 + bx, -by / 2, by / 2, FLOOR + TRAY, FLOOR + TRAY + bz, VOLT_KG, "#c0392b",
+                "yes, as one block or by section once the rear deck is off (sections unconfirmed)")]
+    block_end = x0 + bx + TRAY
+    wb = max(block_end + 40 + SDU_AHEAD, block_end + R + 60)
+    key, title = ("B-V2", "Behind, Volt, HV in nose") if hv_nose else ("B-V", "Behind the driver, Volt pack")
+    return key, title, drv + pack, wb, head, bulk
+
+
+def stats(key, title, parts, wb, head, bulk, hv_nose=False):
     extra, width = frame_and_body(title, parts, wb, head)
+    if hv_nose:
+        for p in extra:
+            if p["name"].startswith("HV box"):
+                p["x"] = [-420.0, -40.0]
     allp = common(wb, extra) + parts
     car = [p for p in allp if p["group"] != "driver"]
     def cg(ps):
@@ -200,21 +226,23 @@ def stats(key, title, parts, wb, head, bulk):
         front_pct=round(100 - rear_pct), rear_pct=round(rear_pct), cg_z=round(c_all[2]), cg_z_car=round(c_car[2]),
         battery_cg_z=round(c_b[2]), frame_kg=frame["kg"], lift=lifts,
         side_zone="battery" if key in ("A", "C") else "frame + air",
+        battery_kg=round(m_b),
         parts=allp,
     )
 
 
 def main():
     res = [stats(*f()) for f in (layout_A, layout_B, layout_C)]
-    print(f"{'':26s}" + "".join(f"{r['key'] + ' ' + r['title']:>26s}" for r in res))
+    res += [stats(*layout_B_volt()), stats(*layout_B_volt(True), hv_nose=True)]
+    print(f"{'':26s}" + "".join(f"{r['key']:>14s}" for r in res))
     rows = [
         ("wheelbase, mm", "wheelbase"), ("length (est.), mm", "length"), ("frame/body width, mm", "body_width"),
         ("car mass (est.), kg", "car_kg"), ("with 100 kg driver, kg", "with_driver_kg"),
         ("front % (with driver)", "front_pct"), ("CG height w/ driver, mm", "cg_z"), ("battery CG height, mm", "battery_cg_z"),
-        ("frame placeholder, kg", "frame_kg"),
+        ("battery, kg", "battery_kg"), ("frame placeholder, kg", "frame_kg"),
     ]
     for label, k in rows:
-        print(f"{label:26s}" + "".join(f"{r[k]:>26}" for r in res))
+        print(f"{label:26s}" + "".join(f"{r[k]:>14}" for r in res))
     for r in res:
         print(f"{r['key']}: modules lift out: {'; '.join(r['lift'])}")
     out = Path(__file__).parent / "out" / "single-layouts.json"

@@ -496,6 +496,17 @@ George decides these; the spec does not assume an answer.
   for ~1,050 kg. Still to decide, one at a time: where the 16 modules go, run time (R2 returns to
   30/60 min?), venues and transport (R8), and budget (R10).
 
+- **D22 update (2026-12-11): battery switched to a Chevrolet Volt gen 2 pack (George: "Volt that we
+  just researched"), layout B (behind the driver; George: "I prefer b").** Volt gen 2: 96s2p LG Chem
+  26 Ah cells (52 Ah), ~355 V nominal, 18.4 kWh (14 usable as GM ran it), 183 kg with its case,
+  liquid-cooled, ~120 kW pack power (GM, 2015). It replaces the 16 Tesla modules (400 kg). Layout B
+  with the pack re-boxed behind the driver (proto-chassis/single_layouts.py, est.): car ~609 kg,
+  ~709 kg with driver, 39/61 front/rear, or 46/54 with the HV box and cooling in the nose (proposed,
+  not decided). Consequences: drive unit power capped near the pack's ~120 kW in the controller;
+  Orion BMS 2 vs GM's BECM undecided. Open risks: no continuous power rating published; whether the
+  (probably three) sections can be separated and re-boxed; used-pack health (no confirmed sold
+  prices). Research: [battery-options.md](battery-options.md) §Volt gen 2.
+
 ## References to gather (Phase 0)
 
 - Current FSAE rulebook (SAE International) and FS Germany rules for comparison.

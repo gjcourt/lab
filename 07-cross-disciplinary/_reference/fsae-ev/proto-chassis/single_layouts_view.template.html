@@ -55,8 +55,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 <div class="wrap">
   <header>
     <div class="eyebrow">07-011 · single-seat racer · D22</div>
-    <h1>Where do 16 Tesla modules go?</h1>
-    <p class="lede">Three layouts for the ~400 V pack (16 Model S modules, 400 kg) on MX-5 ND suspension. Boxes for the big masses only. Every mass marked est. is an estimate, and the frame is a placeholder, so read differences of a few percent as a tie.</p>
+    <h1>Where does the battery go?</h1>
+    <p class="lede">Layouts for the ~400 V pack on MX-5 ND suspension: three with 16 Tesla Model S modules (400 kg), and the chosen layout B with a Chevy Volt gen 2 pack (183 kg; George switched to it on 2026-12-11). The Volt block size assumes its sections can be re-boxed, which is unconfirmed. Boxes for the big masses only. Every mass marked est. is an estimate, and the frame is a placeholder, so read differences of a few percent as a tie.</p>
   </header>
 
   <div class="tablebox"><table id="cmp"></table></div>
@@ -77,8 +77,9 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   </section>
 
   <div class="notes">
-    <p><b>Lift-out:</b> A and B lift every module straight up once a panel is off. C's four under-seat modules need the seat and cockpit floor out first.</p>
-    <p><b>Side impacts:</b> in A and C the battery is the side zone, with only the pod skin and one tube outside it. B keeps the battery inside the frame behind the driver.</p>
+    <p><b>Lift-out:</b> A, B and the Volt layouts lift every module or section straight up once a panel is off. C's four under-seat modules need the seat and cockpit floor out first.</p>
+    <p><b>Side impacts:</b> in A and C the battery is the side zone, with only the pod skin and one tube outside it. B and the Volt layouts keep the battery inside the frame behind the driver.</p>
+    <p><b>Volt pack:</b> about 120 kW of pack power (GM, 2015), so the drive unit gets capped near that in the controller. No continuous rating is published, and GM's battery controller is unproven outside the car.</p>
     <p><b>Not modelled yet:</b> real frame tubes and their mass, drive unit size and mass (unconfirmed), brake and cooling lines, the driver's kinematic model from drafts 0–3. Source: proto-chassis/single_layouts.py.</p>
   </div>
 </div>
@@ -87,11 +88,12 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 const DATA = /*DATA*/;
-const GROUPS = { battery: ["#c0392b", "Battery module (25 kg)"], drive: ["#2c3e50", "Tesla drive unit (est.)"], chassis: ["#2980b9", "ND suspension, seat, HV box"],
+const GROUPS = { battery: ["#c0392b", "Battery (Tesla module 25 kg; Volt pack 183 kg)"], drive: ["#2c3e50", "Tesla drive unit (est.)"], chassis: ["#2980b9", "ND suspension, seat, HV box"],
   driver: ["#e59866", "Driver, 6'2\" 100 kg (est.)"], wheel: ["#333333", "17\" wheel + tyre"], frame: ["#e67e22", "Frame outline (placeholder)"], body: ["#95a5a6", "Body outline"] };
 
 // ---- comparison table -------------------------------------------------------------
 const rows = [
+  ["Battery", r => r.battery_kg, "kg", "min"],
   ["Car mass (est.)", r => r.car_kg, "kg", "min"],
   ["With driver", r => r.with_driver_kg, "kg", "min"],
   ["Weight front / rear", r => `${r.front_pct} / ${r.rear_pct}`, "%", r => Math.abs(r.front_pct - 45)],
@@ -100,11 +102,11 @@ const rows = [
   ["Wheelbase", r => r.wheelbase, "mm", null],
   ["Length (est.)", r => r.length, "mm", "min"],
   ["Frame width", r => r.body_width, "mm", "min"],
-  ["Modules lift out from above", r => r.lift.length === 1 ? "All 16" : "12 of 16", "", r => r.lift.length],
+  ["Modules lift out from above", r => r.key.startsWith("B-V") ? "Whole pack" : r.lift.length === 1 ? "All 16" : "12 of 16", "", r => r.lift.length],
   ["Side impact zone", r => r.side_zone === "battery" ? "Battery" : "Frame", "", r => r.side_zone === "battery" ? 1 : 0],
 ];
 const t = document.getElementById("cmp");
-t.innerHTML = `<thead><tr><th></th>${DATA.map(r => `<th>${r.key}. ${r.title}<small>${r.key === "A" ? "8 per side, 4 high" : r.key === "B" ? "2 × 2 × 4 block" : "4 under seat + 6 per side"}</small></th>`).join("")}</tr></thead>`;
+t.innerHTML = `<thead><tr><th></th>${DATA.map(r => `<th>${r.key}. ${r.title}<small>${({A:"16 Tesla, 8 per side",B:"16 Tesla, 2 × 2 × 4 block",C:"16 Tesla, 4 under seat + 6 per side","B-V":"Volt gen 2, re-boxed","B-V2":"Volt gen 2, HV box in nose"})[r.key]}</small></th>`).join("")}</tr></thead>`;
 const tb = document.createElement("tbody");
 for (const [label, f, unit, rule] of rows) {
   const vals = DATA.map(f);
@@ -134,12 +136,12 @@ controls.enableDamping = true;
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.9));
 const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(-3000, 6000, 4000); scene.add(sun);
 
-const GAPZ = 2600; // spacing between the cars, mm
+const GAPZ = 2400; // spacing between the cars, mm
 const meshes = [], byGroup = {}, tags = [];
 const mx = Math.max(...DATA.map(r => r.wheelbase));
 DATA.forEach((r, i) => {
   const car = new THREE.Group();
-  car.position.set(-r.wheelbase / 2, 0, (i - 1) * GAPZ);
+  car.position.set(-r.wheelbase / 2, 0, (i - (DATA.length - 1) / 2) * GAPZ);
   scene.add(car);
   for (const p of r.parts) {
     const [x0, x1] = p.x, [y0, y1] = p.y, [z0, z1] = p.z;
@@ -167,11 +169,11 @@ DATA.forEach((r, i) => {
     (byGroup[p.group] ||= []).push(obj);
   }
   const el = document.createElement("div"); el.className = "tag"; el.textContent = `${r.key}. ${r.title}`; stage.appendChild(el);
-  tags.push({ el, pos: new THREE.Vector3(0, 1250, (i - 1) * GAPZ) });
+  tags.push({ el, pos: new THREE.Vector3(0, 1250, (i - (DATA.length - 1) / 2) * GAPZ) });
 });
 const grid = new THREE.GridHelper(9000, 18, 0x9aa8b6, 0xc9d3dc); grid.material.transparent = true; grid.material.opacity = .35; scene.add(grid);
 
-const CAMS = { iso: [[-6800, 5200, 8400], [0, 300, 0]], side: [[0, 700, 12500], [0, 400, 0]], top: [[0, 12500, 1], [0, 0, 0]], front: [[-7500, 900, 0], [0, 400, 0]] };
+const CAMS = { iso: [[-8800, 6800, 11000], [0, 300, 0]], side: [[0, 700, 16500], [0, 400, 0]], top: [[0, 15500, 1], [0, 0, 0]], front: [[-7500, 900, 0], [0, 400, 0]] };
 function setCam(k) {
   const [p, t2] = CAMS[k]; camera.position.set(...p); controls.target.set(...t2); controls.update();
   document.querySelectorAll("[data-cam]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cam === k)));
