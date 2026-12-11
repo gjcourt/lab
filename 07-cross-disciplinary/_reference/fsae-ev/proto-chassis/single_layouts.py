@@ -33,13 +33,31 @@ R = TIRE_OD / 2
 FLOOR = 70.0  # underside of the floor/battery trays: track-car ride height (est.)
 TRAY = 12.0  # tray floor and wall allowance under/around each module stack
 
-# Driver: 6'2" (1880 mm), 100 kg, FSAE-style reclined seating (drafts 0-3: 28 deg back angle).
-# Simplified envelope; the drafts' kinematic driver model replaces this once a layout is picked.
+# Driver: 6'2" (1880 mm), 100 kg. Seating model from drafts 0-3 (chassis.py): 28 deg recline, head
+# centre = hip + torso direction x (0.52*stature - 2*helmet_r + 40), main hoop 465 mm behind the hip,
+# hip-to-sole 0.59*stature. Fixed 2026-12-11: the earlier box model put the head ahead of the hip and
+# ran the legs through the ND front crossmember. Legs now rise steeply enough to pass over the
+# crossmember (George 2026-12-11: legs over the crossmember, "Yes go ahead").
 DRIVER_KG = 100.0
-HEEL_X = 150.0  # heels just behind the front axle, as in drafts 0-3
-HEEL_TO_HIP = 950.0  # legs out, knees slightly raised (est. for 1880 mm)
-HIP_TO_BULKHEAD = 260.0  # hip to the seat-back bulkhead (reclined back, est.)
-SIT_H = 0.52 * 1880 * math.cos(math.radians(28))  # seat surface to head top, reclined
+STATURE = 1880.0
+RECLINE = math.radians(28)
+HELMET_R = 150.0
+LEG_LEN = 0.59 * STATURE  # hip to sole
+SOLE_X = -380.0  # soles ahead of the front axle, as in draft 3 (-397)
+HIP_ABOVE_SEAT = 110.0  # hip point above the seat floor (est.)
+HIP_TO_HOOP = 465.0  # draft 3
+LEG_HALF_T = 70.0  # leg axis to underside (thigh/calf, est.)
+LEG_DEG = 20  # working leg rise (2026-12-11): 12 deg -> ~2,680 mm wheelbase, 20 -> ~2,310, 30 -> ~2,140 (B-V2, est.)
+LEG_CLEAR = 45.0  # leg underside above the crossmember top: footwell floor tube + gap (est.)
+# ND front crossmember envelope relative to the front wheel centre (estimated 2026-12-11 from the
+# underbody mount heights - C +15, E -20, F -65 mm vs a stock wheel centre - and the steering-gear
+# exploded view: the rack hangs under the front cross-tube; corner towers are outboard).
+XMEM = [  # (x0, x1, half-width y0..y1, z_bottom, z_top) with z relative to the wheel centre
+    (-250.0, 100.0, 0.0, 330.0, -160.0, 20.0),  # front cross-tube + centre, rack below it
+    (100.0, 250.0, 0.0, 330.0, -160.0, -20.0),  # centre section behind the axle (E mount -20)
+    (250.0, 420.0, 0.0, 330.0, -160.0, -65.0),  # rear of the centre section (F mount -65)
+    (-250.0, 450.0, 330.0, 560.0, -160.0, 120.0),  # side rails + corner towers (outboard)
+]
 COCKPIT_HALF = 300.0  # cockpit inner half-width at the hips (FSAE template ~ +-275, est.)
 FRAME_SIDE = 30.0  # side frame tube between cockpit and pods
 
@@ -57,18 +75,57 @@ def box(name, group, x0, x1, y0, y1, z0, z1, kg, color, lift=None):
     return dict(name=name, group=group, x=[x0, x1], y=[y0, y1], z=[z0, z1], kg=kg, color=color, lift=lift)
 
 
+def leg_clearance(theta, hip_z, sole_x=SOLE_X):
+    """Worst gap between the leg underside and the crossmember top (centre pieces only, |y| < 330)."""
+    hip_x = sole_x + LEG_LEN * math.cos(theta)
+    worst = 1e9
+    for x0, x1, y0, _y1, _zb, zt in XMEM:
+        if y0 > 0:
+            continue
+        for x in (x0, x1):
+            if sole_x <= x <= hip_x:
+                under = hip_z + (hip_x - x) * math.tan(theta) - LEG_HALF_T
+                worst = min(worst, under - (R + zt))
+    return worst
+
+
 def driver(floor_z):
-    """Driver envelope boxes from the seat floor height. Returns parts and the bulkhead x."""
-    hip_x = HEEL_X + HEEL_TO_HIP
-    seat_z = floor_z + 40
-    head_top = seat_z + SIT_H
-    parts = [
-        box("driver legs (6'2\", est.)", "driver", HEEL_X - 60, hip_x - 150, -170, 170, seat_z + 20, seat_z + 260, DRIVER_KG * 0.32, "#f0b27a"),
-        box("driver torso", "driver", hip_x - 300, hip_x + 160, -230, 230, seat_z, seat_z + 620, DRIVER_KG * 0.6, "#f0b27a"),
-        box("driver head + helmet", "driver", hip_x - 310, hip_x - 50, -130, 130, head_top - 280, head_top, DRIVER_KG * 0.08, "#f5cba7"),
-        box("seat", "chassis", hip_x - 280, hip_x + 200, -COCKPIT_HALF + 20, COCKPIT_HALF - 20, seat_z - 15, seat_z + 10, SEAT_KG, "#7f8c8d"),
+    """Driver envelope from the seat floor height. Returns parts, firewall x, head top, leg info."""
+    hip_z = floor_z + HIP_ABOVE_SEAT
+    # flattest legs that clear the crossmember (comfort, pedal reach), then the most forward hip
+    best = None
+    for d in (LEG_DEG,):
+        th = math.radians(d)
+        for sx in range(-400, 201, 10):
+            if leg_clearance(th, hip_z, sx) >= LEG_CLEAR:
+                hx = sx + LEG_LEN * math.cos(th)
+                if best is None or hx < best[0] - 1:
+                    best = (hx, th, sx)
+                break
+    hip_x, theta, sole_x = best
+    reach = 0.52 * STATURE - 2 * HELMET_R + 40
+    head_x = hip_x + reach * math.sin(RECLINE)
+    head_z = hip_z + reach * math.cos(RECLINE)
+    head_top = head_z + HELMET_R
+    hoop_x = hip_x + HIP_TO_HOOP
+    parts = []
+    # legs as three boxes along the leg line (thigh, shin, feet)
+    for i, (f0, f1, kg) in enumerate(((0.0, 0.45, 20.0), (0.45, 0.9, 9.0), (0.9, 1.0, 3.0))):
+        xa = hip_x - LEG_LEN * math.cos(theta) * f0
+        xb = hip_x - LEG_LEN * math.cos(theta) * f1
+        za = hip_z + LEG_LEN * math.sin(theta) * f0
+        zb = hip_z + LEG_LEN * math.sin(theta) * f1
+        name = ("driver thighs", "driver shins", "driver feet")[i]
+        parts.append(box(f"{name} (6'2\", legs up {math.degrees(theta):.0f} deg, est.)", "driver", xb, xa, -170, 170,
+                         min(za, zb) - LEG_HALF_T, max(za, zb) + LEG_HALF_T * (1.6 if i == 2 else 1), kg, "#f0b27a"))
+    parts += [
+        box("driver torso (28 deg recline)", "driver", hip_x - 120, head_x - 40, -230, 230, hip_z - 60, head_z - 120, 60.0, "#f0b27a"),
+        box("driver head + helmet", "driver", head_x - HELMET_R, head_x + HELMET_R, -HELMET_R, HELMET_R, head_z - HELMET_R, head_top, 8.0, "#f5cba7"),
+        box("seat", "chassis", hip_x - 250, hip_x + 260, -COCKPIT_HALF + 20, COCKPIT_HALF - 20, floor_z, floor_z + 25, SEAT_KG, "#7f8c8d"),
     ]
-    return parts, hip_x + HIP_TO_BULKHEAD, head_top
+    info = dict(leg_deg=round(math.degrees(theta)), hip_x=round(hip_x), head_top=round(head_top), hoop_x=round(hoop_x),
+                leg_clear=round(leg_clearance(theta, hip_z, sole_x)), sole_x=round(sole_x))
+    return parts, hoop_x + 30, head_top, info
 
 
 def modules_grid(prefix, x0, y0, z0, nx, ny, nz, along_x=True, lift="from above"):
@@ -98,7 +155,10 @@ def common(wb, frame_parts):
             yc = s * t / 2
             hub.append(dict(name="17\" wheel + tyre (ND)", group="wheel", wheel=True, x=[x - R, x + R], y=[yc - TIRE_W / 2, yc + TIRE_W / 2], z=[0, TIRE_OD], kg=WHEEL_KG, color="#222"))
     nd = [
-        box("ND front subframe + suspension + brakes + rack (donor, est.)", "chassis", -250, 250, -560, 560, 120, 420, ND_FRONT_KG, "#2980b9"),
+        *[box("ND front crossmember / rack zone (envelope est. from drawings)", "chassis", x0, x1,
+              (-y1 if y0 == 0 else (y0 if s_ > 0 else -y1)), (y1 if (y0 == 0 or s_ > 0) else -y0),
+              R + zb, R + zt, ND_FRONT_KG * (0.5 / sum(1 for q in XMEM if q[2] == 0) if y0 == 0 else 0.25), "#2980b9")
+          for (x0, x1, y0, y1, zb, zt) in XMEM for s_ in ((1,) if y0 == 0 else (1, -1))],
         box("ND rear subframe + suspension + brakes (donor, est.)", "chassis", wb - 250, wb + 250, -560, 560, 120, 420, ND_REAR_KG, "#2980b9"),
     ]
     zc = R + 25
@@ -138,7 +198,7 @@ def parts_bulkhead(parts):
 
 def layout_A():
     """Side pods: 8 per side, flat, long side along the car, 2 long x 1 across x 4 high."""
-    drv, bulk, head = driver(FLOOR + TRAY)
+    drv, bulk, head, dinfo = driver(FLOOR + TRAY)
     y_in = COCKPIT_HALF + FRAME_SIDE + TRAY
     x0 = R + 70  # pods start behind the front tyre
     mods = []
@@ -147,24 +207,24 @@ def layout_A():
         mods += modules_grid("side-pod", x0, y0, FLOOR + TRAY, 2, 1, 4, True, "yes, straight up once the pod top is off")
     pod_end = x0 + 2 * MOD_L + GAP + TRAY
     wb = max(pod_end + R + 70, bulk + 40 + SDU_AHEAD)
-    return "A", "Side pods", drv + mods, wb, head, bulk
+    return "A", "Side pods", drv + mods, wb, head, bulk, dinfo
 
 
 def layout_B():
     """Behind the driver: modules flat with the long side across the car, 2 across x 2 rows x 4 high."""
-    drv, bulk, head = driver(FLOOR + TRAY)
+    drv, bulk, head, dinfo = driver(FLOOR + TRAY)
     x0 = bulk + 30
     mods = modules_grid("rear-block", x0, -(MOD_L + GAP / 2), FLOOR + TRAY, 2, 2, 4, False, "yes, straight up with the rear deck off")
     block_end = x0 + 2 * MOD_W + GAP + TRAY
     wb = max(block_end + 40 + SDU_AHEAD, block_end + R + 60)  # drive unit behind; block also clears the rear tyres
-    return "B", "Behind the driver", drv + mods, wb, head, bulk
+    return "B", "Behind the driver", drv + mods, wb, head, bulk, dinfo
 
 
 def layout_C():
     """Floor + pods: 4 flat under the driver (2 long x 2 across), 6 per side in pods 2 long x 3 high."""
     floor_top = FLOOR + TRAY + MOD_T + 10
-    drv, bulk, head = driver(floor_top)
-    hip_x = HEEL_X + HEEL_TO_HIP
+    drv, bulk, head, dinfo = driver(floor_top)
+    hip_x = dinfo["hip_x"]
     under = modules_grid("under-seat", hip_x - 2 * MOD_L - GAP + 220, -(MOD_W + GAP / 2), FLOOR + TRAY, 2, 2, 1, True,
                          "no: the seat and cockpit floor come out first (or drop from below)")
     y_in = COCKPIT_HALF + FRAME_SIDE + TRAY
@@ -175,7 +235,7 @@ def layout_C():
         mods += modules_grid("side-pod", x0, y0, FLOOR + TRAY, 2, 1, 3, True, "yes, straight up once the pod top is off")
     pod_end = x0 + 2 * MOD_L + GAP + TRAY
     wb = max(pod_end + R + 70, bulk + 40 + SDU_AHEAD)
-    return "C", "Under the driver + pods", drv + under + mods, wb, head, bulk
+    return "C", "Under the driver + pods", drv + under + mods, wb, head, bulk, dinfo
 
 
 # --- Chevy Volt gen 2 pack (D22, George 2026-12-11: "Volt that we just researched") -------------
@@ -189,7 +249,7 @@ VOLT_BLOCK = (520.0, 1000.0, 460.0)  # x, y, z (est.)
 
 def layout_B_volt(hv_nose=False):
     """B with the Volt pack re-boxed behind the driver."""
-    drv, bulk, head = driver(FLOOR + TRAY)
+    drv, bulk, head, dinfo = driver(FLOOR + TRAY)
     x0 = bulk + 30
     bx, by, bz = VOLT_BLOCK
     pack = [box("Chevy Volt gen 2 pack, re-boxed (183 kg; block size est.)", "battery", x0, x0 + bx, -by / 2, by / 2, FLOOR + TRAY, FLOOR + TRAY + bz, VOLT_KG, "#c0392b",
@@ -197,10 +257,10 @@ def layout_B_volt(hv_nose=False):
     block_end = x0 + bx + TRAY
     wb = max(block_end + 40 + SDU_AHEAD, block_end + R + 60)
     key, title = ("B-V2", "Behind, Volt, HV in nose") if hv_nose else ("B-V", "Behind the driver, Volt pack")
-    return key, title, drv + pack, wb, head, bulk
+    return key, title, drv + pack, wb, head, bulk, dinfo
 
 
-def stats(key, title, parts, wb, head, bulk, hv_nose=False):
+def stats(key, title, parts, wb, head, bulk, dinfo, hv_nose=False):
     extra, width = frame_and_body(title, parts, wb, head)
     if hv_nose:
         for p in extra:
@@ -226,7 +286,7 @@ def stats(key, title, parts, wb, head, bulk, hv_nose=False):
         front_pct=round(100 - rear_pct), rear_pct=round(rear_pct), cg_z=round(c_all[2]), cg_z_car=round(c_car[2]),
         battery_cg_z=round(c_b[2]), frame_kg=frame["kg"], lift=lifts,
         side_zone="battery" if key in ("A", "C") else "frame + air",
-        battery_kg=round(m_b),
+        battery_kg=round(m_b), **dinfo,
         parts=allp,
     )
 
@@ -239,7 +299,8 @@ def main():
         ("wheelbase, mm", "wheelbase"), ("length (est.), mm", "length"), ("frame/body width, mm", "body_width"),
         ("car mass (est.), kg", "car_kg"), ("with 100 kg driver, kg", "with_driver_kg"),
         ("front % (with driver)", "front_pct"), ("CG height w/ driver, mm", "cg_z"), ("battery CG height, mm", "battery_cg_z"),
-        ("battery, kg", "battery_kg"), ("frame placeholder, kg", "frame_kg"),
+        ("legs up, deg", "leg_deg"), ("leg-crossmember gap, mm", "leg_clear"), ("hip x, mm", "hip_x"),
+        ("main hoop x, mm", "hoop_x"), ("helmet top z, mm", "head_top"), ("battery, kg", "battery_kg"), ("frame placeholder, kg", "frame_kg"),
     ]
     for label, k in rows:
         print(f"{label:26s}" + "".join(f"{r[k]:>14}" for r in res))

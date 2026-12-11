@@ -80,7 +80,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
     <p><b>Lift-out:</b> A, B and the Volt layouts lift every module or section straight up once a panel is off. C's four under-seat modules need the seat and cockpit floor out first.</p>
     <p><b>Side impacts:</b> in A and C the battery is the side zone, with only the pod skin and one tube outside it. B and the Volt layouts keep the battery inside the frame behind the driver.</p>
     <p><b>Volt pack:</b> about 120 kW of pack power (GM, 2015), so the drive unit gets capped near that in the controller. No continuous rating is published, and GM's battery controller is unproven outside the car.</p>
-    <p><b>Not modelled yet:</b> real frame tubes and their mass, drive unit size and mass (unconfirmed), brake and cooling lines, the driver's kinematic model from drafts 0–3. Source: proto-chassis/single_layouts.py.</p>
+    <p><b>Driver and front crossmember (fixed 2026-12-11):</b> the driver now uses the drafts' seating model, with the head behind the hip and the main hoop 465 mm behind the hip. The legs rise 20° to clear the MX-5 front crossmember, whose height is estimated from the underbody drawings. Flatter legs make the car longer (12° gives ~2,680 mm wheelbase), steeper ones shorter (30° gives ~2,140 mm).</p>
+    <p><b>Not modelled yet:</b> real frame tubes and their mass, drive unit size and mass (unconfirmed), brake and cooling lines. Source: proto-chassis/single_layouts.py.</p>
   </div>
 </div>
 
@@ -100,6 +101,7 @@ const rows = [
   ["CG height, with driver", r => r.cg_z, "mm", "min"],
   ["Battery CG height", r => r.battery_cg_z, "mm", "min"],
   ["Wheelbase", r => r.wheelbase, "mm", null],
+  ["Legs over the crossmember", r => `${r.leg_deg}° up, ${r.leg_clear} mm clear`, "", null],
   ["Length (est.)", r => r.length, "mm", "min"],
   ["Frame width", r => r.body_width, "mm", "min"],
   ["Modules lift out from above", r => r.key.startsWith("B-V") ? "Whole pack" : r.lift.length === 1 ? "All 16" : "12 of 16", "", r => r.lift.length],
