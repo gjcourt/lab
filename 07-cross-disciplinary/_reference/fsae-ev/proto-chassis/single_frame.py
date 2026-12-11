@@ -89,6 +89,12 @@ def mh_top_z():
 Z_MH_TOP = mh_top_z()
 
 
+# tubes removed by the weight-saving pass (single_lighten.py, out/single-lighten.json); FRAME_VARIANT overrides
+_LIGHT = HERE / "out" / "single-lighten.json"
+VARIANT = json.loads(__import__("os").environ.get("FRAME_VARIANT", "null")) or (
+    {"remove": json.loads(_LIGHT.read_text())["removed"]} if _LIGHT.exists() else {})
+
+
 def geometry():
     n = {k: nd_point(k) for k in ("C", "D", "E", "F", "J", "K", "L", "N")}
     t = WB + 400.0  # tail
@@ -149,6 +155,8 @@ def geometry():
     side("other", "fu_D", "fw1")
     side("other", "fh_sis", "fl")
     cross("other", "fw1", "fw2x", "fu_F")
+    if VARIANT.get("front_top_cross", False):
+        cross("other", "fu_D")  # ties the front damper tops across, over the driver's feet
     # front hoop (rule: hoop) and its bracing forward to the bulkhead structure
     side("hoop", "fh_lo", "fh_sis", "fh_top")
     cross("hoop", "fh_top")
@@ -165,8 +173,9 @@ def geometry():
     side("other", "fh_sis", "s_hi")
     # cockpit floor: cross ties and an X under the seat
     cross("other", "s_lo", "mh_lo")
-    M.append(("s_lo", "mh_lo", "x", "other"))
-    M.append(("fh_lo", "s_lo", "x", "other"))
+    if VARIANT.get("cockpit_floor_x", True):
+        M.append(("s_lo", "mh_lo", "x", "other"))
+        M.append(("fh_lo", "s_lo", "x", "other"))
     # main hoop (rule: hoop), shoulder harness bar, main hoop braces rearward in the y = MH_Y plane
     side("hoop", "mh_lo", "mh_sis", "mh_sh", "mh_br", "mh_top")  # tapers in above the shoulder bar
     cross("hoop", "mh_top")
@@ -185,8 +194,9 @@ def geometry():
     side("other", "mh_sis", "bm_hi")
     side("other", "bm_hi", "bb_sis")
     cross("other", "bm_lo", "bb_lo", "bb_hi", "bb_sis")
-    M.append(("mh_lo", "bm_lo", "x", "other"))
-    M.append(("bm_lo", "bb_lo", "x", "other"))
+    if VARIANT.get("bay_floor_x", False):  # dropped 2026-12-11 (George): ~3 kg, no loss; the pack tray closes the bay
+        M.append(("mh_lo", "bm_lo", "x", "other"))
+        M.append(("bm_lo", "bb_lo", "x", "other"))
     M.append(("bb_lo", "bb_hi", "x", "other"))  # rear bay bulkhead X (behind the block)
     side("other", "bb_c", "du_f", "bb_hi")
     side("other", "bb_sis", "du_f", "bb_lo")
@@ -209,6 +219,8 @@ def geometry():
     side("other", "bb_lo", "J")
     cross("other", "J", "L", "tail_lo", "tail_hi", "bb_c")
     M.append(("tail_lo", "tail_hi", "x", "other"))
+    gone = set(VARIANT.get("remove", []))
+    M = [t for t in M if f"{t[0]}|{t[1]}|{t[2]}" not in gone]
     return n, M
 
 
@@ -337,7 +349,13 @@ def analyse(sizes, verbose=False):
     masses = lumps(xyz0, idx)
     cases, m_tot = load_cases(xyz, idx, masses)
     support = {idx["J_L"]: (0, 1, 2), idx["J_R"]: (0, 2), idx["C_L"]: (2,)}
-    res = {name: rf.solve(xyz, elems, sizes, loads, support)[1] for name, loads in cases.items()}
+    res, buck = {}, {}
+    for name, loads in cases.items():
+        u_c, st = rf.solve(xyz, elems, sizes, loads, support)
+        res[name] = st
+        for m, n_c in axial_compression(xyz, elems, sizes, u_c).items():  # buckling, as a utilisation
+            b = n_c / (buckling_load(sizes[m], np.linalg.norm(xyz0[members[m][1]] - xyz0[members[m][0]])) / BUCKLE_SF[name])
+            buck[m] = max(buck.get(m, 0), b)
     yd = nd_point("D")[1]
     tl = {idx["D_L"]: np.array([0, 0, 1000e3 / (2 * yd)]), idx["D_R"]: np.array([0, 0, -1000e3 / (2 * yd)])}
     fixed = {idx[k + s]: (0, 1, 2) for k in ("J", "K", "N") for s in ("_L", "_R")}
@@ -352,8 +370,39 @@ def analyse(sizes, verbose=False):
                 crash_other[m] = max(crash_other.get(m, 0), u)  # reported, not sized (open item)
                 continue
             util[m] = max(util.get(m, 0), u)
+    for m, b in buck.items():
+        util[m] = max(util.get(m, 0), b)
     return dict(n=n, M=M, xyz0=xyz0, idx=idx, members=members, roles=roles, sizes=sizes, res=res, util=util,
-                mass=rf.mass_of(xyz, elems, sizes), kt=kt, m_tot=m_tot, crash_other=crash_other)
+                mass=rf.mass_of(xyz, elems, sizes), kt=kt, m_tot=m_tot, crash_other=crash_other, buck=buck)
+
+
+# --- buckling: each member as a column between its end nodes (Johnson below the Euler transition) ------
+SY_TUBE = 305.0  # MPa, tube yield
+K_EFF = 0.9  # effective length factor for welded space-frame members (est.; 1.0 = pinned, 0.7 = fixed-pinned)
+BUCKLE_SF = {"bump_3g": 1.7, "corner_1.2g": 1.7, "brake_1.2g": 1.7, "brake+corner": 1.7, "crash_front": 1.0}  # running cases keep the 305/180 margin
+
+
+def buckling_load(t, length):
+    a, i, _ = rf.section(t)
+    slender = K_EFF * length / math.sqrt(i / a)
+    cc = math.sqrt(2 * math.pi**2 * rf.E / SY_TUBE)
+    s_cr = SY_TUBE - (SY_TUBE * slender / (2 * math.pi)) ** 2 / rf.E if slender < cc else math.pi**2 * rf.E / slender**2
+    return s_cr * a
+
+
+def axial_compression(xyz, elems, sizes, u):
+    """Largest compressive axial force (N) in each member, from the element end forces."""
+    from frame_fea import k_local, local_frame
+    out = {}
+    for i, j, m, _, _ in elems:
+        a, inertia, _ = rf.section(sizes[m])
+        R, L = local_frame(xyz[i], xyz[j])
+        T = np.kron(np.eye(4), R)
+        dofs = np.r_[6 * i : 6 * i + 6, 6 * j : 6 * j + 6]
+        n_c = (k_local(a, inertia, L) @ (T @ u[dofs]))[0]  # +: compression (force on end i along +x)
+        if n_c > 0:
+            out[m] = max(out.get(m, 0), n_c)
+    return out
 
 
 def size(max_iter=60):
@@ -450,9 +499,9 @@ def main():
         sched[f"{d} x {w}"] += lengths[m] / 1000
     worst = sorted(out["util"].items(), key=lambda kv: -kv[1])[:6]
     names = {v: k for k, v in out["idx"].items()}
-    print(f"frame v5.1 (single seat, B-V): {len(members)} members, {len(out['xyz0'])} nodes, sized in {out['iterations']} steps")
+    print(f"frame v5.3 (single seat, B-V): {len(members)} members, {len(out['xyz0'])} nodes, sized in {out['iterations']} steps")
     print(f"sprung mass lumped {out['m_tot']:.0f} kg; tube {out['mass']:.1f} kg, +25% nodes/brackets = {out['mass'] * 1.25:.0f} kg")
-    print(f"torsional stiffness {out['kt']:.0f} N m/deg (target 1,500-3,000)")
+    print(f"torsional stiffness {out['kt']:.0f} N m/deg (target >= 3,500, George 2026-12-11)")
     print(f"main hoop top z {Z_MH_TOP:.0f}; helmet {ck['helmet_gap']} mm under the hoop line (rule >= 50)")
     for name, st in out["res"].items():
         pk = max(max(a, b) for a, b, *_ in st)

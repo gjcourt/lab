@@ -690,3 +690,48 @@ George, 2026-12-11: "Let's do the crash box." `crash_box.py` sizes it and writes
   on the bulkhead, and a buckling check of the compressed rails.
 - Box candidates within 12–15 g (narrower and shorter, but they load the plate as a patch):
   3/8-5052-3.0 at 500 mm wide, 1/4-5052-3.4 at 400 mm, 1/8-5052-3.1 at 400 mm.
+
+### Weight and stress pass (frame v5.3, 2026-12-11)
+
+George, 2026-12-11: drop the battery-bay floor X, keep the cockpit floor X, "let's do a full stress
+/ weight saving pass", and "target torsional stiffness above 3500".
+
+- **Buckling check added** (`single_frame.py`): each compressed tube is a column between its end
+  nodes, effective length factor 0.9 (est.), Johnson below the Euler transition, 305 MPa tube yield.
+  Running cases keep the 1.7 margin (305/180); the crash case uses 1.0. Buckling doesn't govern any
+  tube: the worst is 0.74 of its limit (front box upper rail). Bending interaction isn't included.
+- **Greedy removal pass** (`single_lighten.py`, `out/single-lighten.json`). Each round tries
+  removing every non-rule tube, re-sizes the whole frame for every case (stress and buckling), and
+  keeps the removal that saves the most mass while torsion stays ≥ 3,500 N·m/°, no new clash
+  appears, the pack still lifts out and no node drops below 3 tubes. `single_frame.py` now applies
+  the result by default.
+- **Kept out of the pass**, because they do jobs the load cases don't model:
+  - the FSAE rule tubes (hoops, braces, side impact, bulkhead, shoulder bar, bulkhead crash rails);
+  - the rear box, tail and battery-bay rear bulkhead (rear impact on the HV box and pack);
+  - the battery bay side walls (side impact on the pack);
+  - the seat cross ties and the cockpit floor X.
+- **Removed (10 groups):**
+  - the main hoop plane X and its z 360 cross tube;
+  - the drive unit mount diagonals to the bay bulkhead top and bottom;
+  - the battery bay mid floor cross tie;
+  - the ND rear J cross tie (the ND rear subframe spans it);
+  - two front box diagonals (fu_F–fw2, fu_F–F);
+  - the front hoop floor tie;
+  - the footwell cross tie at the soles (z 360).
+- **Not modelled after the pass:** the pedal box, steering column and seat mounts. The footwell and
+  front hoop floor ties that went may come back as their mounts.
+
+| Result (est.)                        | v5.2          | v5.3          |
+| ------------------------------------ | ------------- | ------------- |
+| Members                              | 204           | 185           |
+| Tube mass / with 25%                 | 99.4 / 124 kg | 86.0 / 108 kg |
+| Torsional stiffness (target ≥ 3,500) | ~4,600 N·m/°  | ~4,190 N·m/°  |
+| Peak, 3 g bump / 1.2 g corner        | 108 / 100 MPa | 116 / 93 MPa  |
+| Frontal crash peak (tube yield 305)  | 305 MPa       | 301 MPa       |
+| Worst buckling (fraction of limit)   | not checked   | 0.74          |
+
+The pass stopped because no single further removal kept every tube under its allowable; stiffness
+(~4,190) wasn't the limit. Every tube that the pass left at its rule minimum is there for the rules,
+not the loads (25 tubes run under a quarter of their allowable). A first run without the rear bay
+bulkhead protected took that bulkhead out too (81.8 kg); it's the pack's wall against the drive unit
+in a rear hit, which the model doesn't load, so it stays.
