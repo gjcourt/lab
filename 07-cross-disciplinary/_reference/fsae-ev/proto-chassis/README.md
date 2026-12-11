@@ -460,23 +460,24 @@ inside the HV box. The diffuser panel needs a relief where the rear lower arms p
 
 ## HVAC and air bags (R17, D21), 2026-12-07
 
-Space reserved in `road_layout.py` (`cabin_systems()`) for MX-5 ND donor parts, arranged as in the ND:
-A/C unit (evaporator + heater core) under the scuttle ahead of the passenger, blower outboard of it,
-air distribution unit on the centreline over the tunnel, passenger air bag in the dash top, SAS air bag
-control module behind the seats (centre back panel), two crash zone sensors at the front bumper corners, side air bag sensors in the sills, ND seats
-with side air bags and pre-tensioner belts, ND steering wheel with air bag. Electric-drive parts in the
-front bay: HV electric A/C compressor and HV coolant heater (donors TBD); condenser in the nose. Sizes
-and masses are estimates (~52 kg added in all). No clashes with occupants, battery, glass or frame,
-except the steering column meeting its own bracket (intended).
+Space reserved in `road_layout.py` (`cabin_systems()`) for MX-5 ND donor parts, arranged as in the
+ND: A/C unit (evaporator + heater core) under the scuttle ahead of the passenger, blower outboard of
+it, air distribution unit on the centreline over the tunnel, passenger air bag in the dash top, SAS
+air bag control module behind the seats (centre back panel), two crash zone sensors at the front
+bumper corners, side air bag sensors in the sills, ND seats with side air bags and pre-tensioner
+belts, ND steering wheel with air bag. Electric-drive parts in the front bay: HV electric A/C
+compressor and HV coolant heater (donors TBD); condenser in the nose. Sizes and masses are estimates
+(~52 kg added in all). No clashes with occupants, battery, glass or frame, except the steering
+column meeting its own bracket (intended).
 
-Frame: a cross-car dash beam (nodes `dash`, `dash_c`) behind the windscreen base, tied to the A-pillar
-braces, with struts from the tunnel walls to `t1_hi`. Re-run:
+Frame: a cross-car dash beam (nodes `dash`, `dash_c`) behind the windscreen base, tied to the
+A-pillar braces, with struts from the tunnel walls to `t1_hi`. Re-run:
 
-| | Tube | Torsion (N·m/°) | Crash cases |
-|---|---|---|---|
-| driving loads only | 189 kg | 10,927 | n/a |
-| crash-sized, 1.2× mean force, 387 MPa | 242 kg | 17,514 | all hold |
-| crash-sized, 1.5× mean force, 305 MPa | 312 kg | 27,366 | all hold |
+|                                       | Tube   | Torsion (N·m/°) | Crash cases |
+| ------------------------------------- | ------ | --------------- | ----------- |
+| driving loads only                    | 189 kg | 10,927          | n/a         |
+| crash-sized, 1.2× mean force, 387 MPa | 242 kg | 17,514          | all hold    |
+| crash-sized, 1.5× mean force, 305 MPa | 312 kg | 27,366          | all hold    |
 
 Open: air bag deployment timing is unvalidated (D21). (The first tunnel row under the HVAC unit is
 resolved below.)
@@ -490,36 +491,36 @@ under the scuttle, HVAC unit and dash beam move to the rear stack:
 - **Rear stack:** 12 modules lying flat, 2 rows x 3 layers (was 1 row x 4 layers), top at z 393.
 - **Wheelbase** 2,808 -> 3,120 mm; **overall length** ~5,054 mm (body kept 470 mm behind the frame
   end). Car without occupants ~1,150 kg with the crash-sized frame (est., below), F/R ~41/59.
-- **Lift-out check** (`liftpath.py`: each module's footprint swept 450 mm up against
-  every part and frame tube): all 16 clear. Rear-stack modules come out top layer first.
+- **Lift-out check** (`liftpath.py`: each module's footprint swept 450 mm up against every part and
+  frame tube): all 16 clear. Rear-stack modules come out top layer first.
 
 Frame changes: the rear-bay top rail runs at z 650 outboard of the module ends (a 3-layer stack top
 put it at z 424, and the rear crush load kinked down into it); a mid-bay station `bm` between the
 two rows (side posts, Warren diagonals, a floor tie under the 10 mm row gap); the `bc_hi-rk_hi`
 brace, which ran over the stack, removed.
 
-| | Tube | Torsion (N·m/°) | Crash cases |
-|---|---|---|---|
-| driving loads only | 199 kg | 6,086 | n/a |
-| crash-sized, 1.2× mean force, 387 MPa | 262 kg | 12,962 | all hold |
-| crash-sized, 1.5× mean force, 305 MPa | 329 kg | 20,914 | all hold |
+|                                       | Tube   | Torsion (N·m/°) | Crash cases |
+| ------------------------------------- | ------ | --------------- | ----------- |
+| driving loads only                    | 199 kg | 6,086           | n/a         |
+| crash-sized, 1.2× mean force, 387 MPa | 262 kg | 12,962          | all hold    |
+| crash-sized, 1.5× mean force, 305 MPa | 329 kg | 20,914          | all hold    |
 
-The rear crush load first yielded the upper rear rail at the 1.5× check: the rail jogs ~280 mm inward
-from the bay side wall (y 746) to the rear box top (y 470). A cross member at `bb_hi`, behind the
-stack (30 mm aft of `bb_lo` so a ~64 mm tube clears the stack in plan), balances that jog. Compared
-with R17: +20 kg of tube at the 1.2× target, +17 kg at 1.5×; driving-load torsion is lower (no top
-cross members over the longer bay), crash-sized torsion 13,000–21,000 N·m/°. A bolt-in X over the bay
-(`BAY_LID_BRACE=1`, an experiment) adds stiffness; not adopted.
+The rear crush load first yielded the upper rear rail at the 1.5× check: the rail jogs ~280 mm
+inward from the bay side wall (y 746) to the rear box top (y 470). A cross member at `bb_hi`, behind
+the stack (30 mm aft of `bb_lo` so a ~64 mm tube clears the stack in plan), balances that jog.
+Compared with R17: +20 kg of tube at the 1.2× target, +17 kg at 1.5×; driving-load torsion is lower
+(no top cross members over the longer bay), crash-sized torsion 13,000–21,000 N·m/°. A bolt-in X
+over the bay (`BAY_LID_BRACE=1`, an experiment) adds stiffness; not adopted.
 
 **Range with the real frame mass.** The layout had been counting the frame from its outline tube
-length (~130 kg); it now uses the crash-sized FEA frame (`FRAME_KG`, 1.2×: 269 kg tube after the clash fixes below, + 25% = 337 kg). Car without
-occupants ~1,150 kg (est.):
+length (~130 kg); it now uses the crash-sized FEA frame (`FRAME_KG`, 1.2×: 269 kg tube after the
+clash fixes below, + 25% = 337 kg). Car without occupants ~1,150 kg (est.):
 
-| | driver only | two adults |
-|---|---|---|
-| mixed (70% city / 30% at 65 mph) | 365 mi | 348 mi |
-| steady 70 mph | 276 mi | 271 mi |
-| 0–60 mph | ~4.7 s | |
+|                                  | driver only | two adults |
+| -------------------------------- | ----------- | ---------- |
+| mixed (70% city / 30% at 65 mph) | 365 mi      | 348 mi     |
+| steady 70 mph                    | 276 mi      | 271 mi     |
+| 0–60 mph                         | ~4.7 s      |            |
 
 At the 1.5× sizing (412 kg frame): mixed 352/336 mi, 70 mph 272/267 mi. All estimates.
 
@@ -533,15 +534,16 @@ layout part). Fixed:
 - seats: inner sill rails 30 mm further outboard;
 - air distribution unit: bottom raised 15 mm, clear of the tunnel top rail.
 
-After the fixes (1.2×: 269 kg tube, 13,248 N·m/°; 1.5×: 341 kg, 21,725 N·m/°; all crash cases
-hold; all 16 modules still lift out):
+After the fixes (1.2×: 269 kg tube, 13,248 N·m/°; 1.5×: 341 kg, 21,725 N·m/°; all crash cases hold;
+all 16 modules still lift out):
 
 - **Open, needs a decision:** the pedal box (est. 160 mm deep) reaches ~110 mm forward through the
   footwell bulkhead into the front box around the ND subframe's rear mounts (F); 14 driver-side
   bulkhead and front-box tubes run through it.
-- Intended: the dash beam tubes inside the dash bracket part; refrigerant lines through the bulkhead.
+- Intended: the dash beam tubes inside the dash bracket part; refrigerant lines through the
+  bulkhead.
 - Contact level (1–4 cm3, ~1 mm): tunnel wall diagonal vs module 4, rn_lo cross member vs the drive
   unit's rear face, fd_hi–cowl_hi vs the front tyre top, tunnel top rail vs the windscreen. The
   front-tyre one ignores steering lock; check it with the swept tyre.
-- Floor tubes under the modules must stay ≤ ~28 mm diameter (module bottoms are 15 mm above the floor
-  rail centre); at both sizings they do.
+- Floor tubes under the modules must stay ≤ ~28 mm diameter (module bottoms are 15 mm above the
+  floor rail centre); at both sizings they do.

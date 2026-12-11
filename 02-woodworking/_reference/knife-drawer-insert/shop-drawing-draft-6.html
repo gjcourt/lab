@@ -1,0 +1,324 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Knife Drawer Insert</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: shop-drawing sheet: title, top view, end section, profile, budgets, cut list, build order, open checks */
+:root{
+  --paper:#eef1f0; --sheet:#f8faf9; --ink:#1d2a2e; --muted:#5b6b70; --line:#9fb0b4;
+  --maple:#e3c896; --maple-edge:#b8955a; --strip:#c9a467; --ply:#cfc3a8; --blade:#7d8c92; --long:#24566b; --short:#a2532c; --tool:#4d6a3a;
+  --f-display:"Archivo",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#12181a; --sheet:#1a2225; --ink:#e4ecee; --muted:#9aabb0; --line:#3d4d52;
+  --maple:#6b5634; --maple-edge:#a8854c; --strip:#8f7343; --ply:#4f4a3e; --blade:#9fb0b6; --long:#6fb3cf; --short:#e08a5e; --tool:#9cc480; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#12181a; --sheet:#1a2225; --ink:#e4ecee; --muted:#9aabb0; --line:#3d4d52;
+  --maple:#6b5634; --maple-edge:#a8854c; --strip:#8f7343; --ply:#4f4a3e; --blade:#9fb0b6; --long:#6fb3cf; --short:#e08a5e; --tool:#9cc480; color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font:15px/1.55 var(--f-display);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:22px}
+header{display:grid;gap:6px}
+.eyebrow{font:600 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font:800 clamp(28px,5vw,42px)/1.05 var(--f-display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.lede{color:var(--muted);max-width:72ch;margin:0}
+.sheet{background:var(--sheet);border:1px solid var(--line);padding:18px;display:grid;gap:12px;min-width:0;align-content:start}
+h2{font:800 17px/1.2 var(--f-display);margin:0;text-wrap:balance}
+.cap{font:12px/1.5 var(--f-mono);color:var(--muted);margin:0}
+.draw{overflow-x:auto}
+.draw svg{display:block;width:100%;min-width:440px;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font:12px var(--f-mono);color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:6px;display:inline-block}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:22px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:13px var(--f-mono);font-variant-numeric:tabular-nums}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.total td{font-weight:600;border-bottom:2px solid var(--ink)}
+tr.grp td{font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding-top:14px}
+ul,ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.tag{font:600 11px var(--f-mono);padding:2px 6px;border:1px solid currentColor;border-radius:2px;letter-spacing:.06em}
+.open{color:var(--short)}
+svg text{font-family:var(--f-mono);fill:var(--muted)}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Shop drawing · draft 6 · 2026-11-14 · all dimensions mm</div>
+  <h1>Knife drawer insert</h1>
+  <p class="lede">Hard maple, resawn from rough 4/4. A 3/8" mitred tray with a 1/4" plywood floor holds two rod channels and three drop-in slot blocks. Each block is a glued stack of strips, with no notches or fins. All three blocks sit against the back wall, so the open space is at the front where your hand goes. Tips are protected: every handle is wider than its slot, so the handle stops against the block face and the tip stays at least 15 mm short of the back wall, however hard the drawer slams. Every other slot lifts its knife 35 mm, so handles stack instead of colliding. A plain maple bar under the low handles, like the one in your photo, stops them rocking back. Holds 35 knives (16 short, 14 medium, 5 long), two rods and the shears.</p>
+</header>
+
+<div class="legend">
+  <span><i class="sw" style="background:var(--long)"></i>medium and long knives</span>
+  <span><i class="sw" style="background:var(--short)"></i>short knives</span>
+  <span><i class="sw" style="background:var(--tool)"></i>rods and shears</span>
+  <span><i class="sw" style="background:var(--strip)"></i>floor strips</span>
+  <span>faded handle = high slot</span>
+</div>
+
+<section class="sheet">
+  <h2>Top view</h2>
+  <p class="cap">Front of the drawer at the bottom. Left to right: rod channels, the short block with the shears tray in front of it, the medium block, then the long block on the right for a right-handed reach. Blocks are 190, 270 and 328 deep from the back wall. Push each knife in until its handle meets the block face. The handle is the stop, the tip ends 15+ short of the back wall, and the handle hangs over open floor. A rest bar across each section, 40 deep and 18 tall, sits under the rear half of the low handles.</p>
+  <div class="draw"><svg id="b" viewBox="0 0 700 560" role="img" aria-label="Top view of the insert"></svg></div>
+</section>
+
+<div class="grid2">
+<section class="sheet">
+  <h2>End section through the medium block</h2>
+  <p class="cap">Looking from the front, seven slots. Dividers and floor strips are glued face to face. The floor strips set the slot width and the height of each knife's edge. Handles (dashed) are in front of the block: low ones at about 30–55, high ones at 65–90, with a 10 mm gap between. Dividers are 82 tall, so high slots hold 41 of the blade and low slots 76.</p>
+  <div class="draw"><svg id="end" viewBox="0 0 560 400" role="img" aria-label="End section of the slot block"></svg></div>
+</section>
+<section class="sheet">
+  <h2>Profile along one slot</h2>
+  <p class="cap">Medium block, front at left. The edge rests on the floor strip from heel to tip; the handle stops against the block face and hangs free in front of it. There's 15 or more of space behind the tip. The high knife (dashed) is the same, 35 higher. Its spine reaches about 100: above the 83 drawer sides, under the 125 clearance.</p>
+  <div class="draw"><svg id="side" viewBox="0 0 600 190" role="img" aria-label="Slot profile"></svg></div>
+  <ul class="cap">
+    <li>Block face: the handle stop. Keep it flat and square, with just a 2 mm roundover. A strip of thin leather glued across the face (slit at each slot) softens the knock on wooden handles</li>
+    <li>Slot backs open. Nothing ever touches the back wall; the space behind the tips is how they're protected</li>
+    <li>Blocks drop in with about 1 mm side clearance and lift out for cleaning</li>
+  </ul>
+</section>
+</div>
+
+<div class="grid2">
+<section class="sheet">
+  <h2>Width budget</h2>
+  <div class="tbl"><table>
+    <tr><th>Left to right</th><th class="n">mm</th></tr>
+    <tr><td>Rod channel</td><td class="n">45</td></tr>
+    <tr><td>Divider, 3/8"</td><td class="n">9.5</td></tr>
+    <tr><td>Rod channel</td><td class="n">45</td></tr>
+    <tr><td>Divider, 3/8"</td><td class="n">9.5</td></tr>
+    <tr><td>Short block, 16 × 14</td><td class="n">224</td></tr>
+    <tr><td>Medium block, 14 × 16</td><td class="n">224</td></tr>
+    <tr><td>Long block, 5 × 16</td><td class="n">80</td></tr>
+    <tr><td>Clearance (≈1 per block)</td><td class="n">4</td></tr>
+    <tr class="total"><td>Inside width (660 − 2 × 9.5)</td><td class="n">641</td></tr>
+  </table></div>
+  <p class="cap">Each block's outer dividers are half thickness, so where two blocks meet they add up to one full divider.</p>
+</section>
+<section class="sheet">
+  <h2>Heights</h2>
+  <div class="tbl"><table>
+    <tr><th>Part</th><th class="n">From bottom</th></tr>
+    <tr><td>Plywood floor, groove 3 up</td><td class="n">3–9</td></tr>
+    <tr><td>Low edge (1/4" strip)</td><td class="n">15</td></tr>
+    <tr><td>High edge (41 strip)</td><td class="n">50</td></tr>
+    <tr><td>Tray walls</td><td class="n">55</td></tr>
+    <tr><td>Handle rest bar top (18 tall)</td><td class="n">27</td></tr>
+    <tr><td>Divider tops (82 tall)</td><td class="n">91</td></tr>
+    <tr><td>Drawer sides</td><td class="n">83</td></tr>
+    <tr><td>High spine, 50 blade (55 for the 12")</td><td class="n">100–105</td></tr>
+    <tr class="total"><td>Clearance</td><td class="n">125</td></tr>
+  </table></div>
+  <p class="cap">The lift went from 27 to 35. Now that the edge sets each knife's height, handles that sit higher or lower on the blade still clear their neighbours.</p>
+</section>
+</div>
+
+<section class="sheet">
+  <h2>Cut list · hard maple, finished sizes</h2>
+  <div class="tbl"><table>
+    <tr><th>Part</th><th>Thick</th><th>L × W</th><th class="n">Qty</th></tr>
+    <tr class="grp"><td colspan="4">Tray</td></tr>
+    <tr><td>Front and back walls, mitred</td><td>3/8"</td><td>660 × 55</td><td class="n">2</td></tr>
+    <tr><td>Side walls, mitred</td><td>3/8"</td><td>503 × 55</td><td class="n">2</td></tr>
+    <tr><td>Rod dividers, in 3 deep dadoes</td><td>3/8"</td><td>490 × 55</td><td class="n">2</td></tr>
+    <tr><td>Floor, in 3 deep grooves</td><td>1/4" maple ply</td><td>647 × 490</td><td class="n">1</td></tr>
+    <tr><td>Shears stop, 150 from front</td><td>3/8"</td><td>224 × 20</td><td class="n">1</td></tr>
+    <tr><td>Handle rest bars, glued to floor (short, medium)</td><td>18 (from 4/4)</td><td>224 × 40</td><td class="n">2</td></tr>
+    <tr><td>Handle rest bar (long)</td><td>18 (from 4/4)</td><td>80 × 40</td><td class="n">1</td></tr>
+    <tr><td>Mitre splines</td><td>1/8"</td><td>contrasting, e.g. walnut</td><td class="n">8</td></tr>
+    <tr class="grp"><td colspan="4">Short block · 190 long</td></tr>
+    <tr><td>Dividers</td><td>7.65 (5/16" planed)</td><td>190 × 82</td><td class="n">15</td></tr>
+    <tr><td>Outer dividers</td><td>3.8</td><td>190 × 82</td><td class="n">2</td></tr>
+    <tr><td>Low floor strips</td><td>1/4"</td><td>190 × 6.35</td><td class="n">8</td></tr>
+    <tr><td>High floor strips</td><td>1/4"</td><td>190 × 41</td><td class="n">8</td></tr>
+    <tr class="grp"><td colspan="4">Medium block · 270 long</td></tr>
+    <tr><td>Dividers</td><td>9.65 (3/8")</td><td>270 × 82</td><td class="n">13</td></tr>
+    <tr><td>Outer dividers</td><td>4.8 (3/16")</td><td>270 × 82</td><td class="n">2</td></tr>
+    <tr><td>Low floor strips</td><td>1/4"</td><td>270 × 6.35</td><td class="n">7</td></tr>
+    <tr><td>High floor strips</td><td>1/4"</td><td>270 × 41</td><td class="n">7</td></tr>
+    <tr class="grp"><td colspan="4">Long block · 328 long</td></tr>
+    <tr><td>Dividers</td><td>9.65 (3/8")</td><td>328 × 82</td><td class="n">4</td></tr>
+    <tr><td>Outer dividers</td><td>4.8 (3/16")</td><td>328 × 82</td><td class="n">2</td></tr>
+    <tr><td>Low floor strips</td><td>1/4"</td><td>328 × 6.35</td><td class="n">3</td></tr>
+    <tr><td>High floor strips</td><td>1/4"</td><td>328 × 41</td><td class="n">2</td></tr>
+  </table></div>
+  <p class="cap">About 10 board feet of rough 4/4 hard maple, with waste. Buy it rough, not surfaced: rough 4/4 (25–27) yields two 3/8" leaves after the kerf and planing; 13/16" surfaced stock doesn't. Plane the 1/4" strips from 3/8" offcuts. Where the slot is 6.35 and the divider 9.65, a 3/8" leaf sanded to fit is close enough. Fit the stack to the block width, not to the numbers.</p>
+</section>
+
+<div class="grid2">
+<section class="sheet">
+  <h2>Build order</h2>
+  <ol>
+    <li>Resaw, sticker for a few days, then plane to thickness. Resawn maple moves.</li>
+    <li>Rip dividers 82 wide and floor strips 6.35 and 41, then crosscut each block's parts to one length together.</li>
+    <li>Pre-finish the slot faces: everything above the floor strips. Mask the glue zones. You can't reach inside a 1/4" slot afterwards.</li>
+    <li>Glue each block in groups of 3–4 strips, flat on waxed melamine with cauls. Glue only the floor-strip faces, and go light so little squeezes out. Then join the groups.</li>
+    <li>Flatten each block's bottom; square the front faces, which are the handle stops.</li>
+    <li>Tray: groove walls for the floor, dado front and back for the rod dividers, mitre, glue up around the floor (leave the ply unglued in its groove or spot-glue the centre), then cut and fit the splines.</li>
+    <li>Fit the blocks with about 1 mm side clearance. Finish everything in hardwax oil.</li>
+  </ol>
+</section>
+<section class="sheet">
+  <h2>Plywood prototype</h2>
+  <div class="tbl"><table>
+    <tr><th>Part</th><th>Stock</th><th>Size</th><th class="n">Qty</th></tr>
+    <tr><td>Medium/long test block, 8 slots</td><td>3/8" ply</td><td>328 × 82</td><td class="n">9</td></tr>
+    <tr><td>Floor strips, low</td><td>1/4" hardboard</td><td>328 × 6</td><td class="n">4</td></tr>
+    <tr><td>Floor strips, high</td><td>1/4" hardboard</td><td>328 × 41</td><td class="n">4</td></tr>
+    <tr><td>Short test block, 6 slots</td><td>1/4" ply</td><td>190 × 82</td><td class="n">7</td></tr>
+    <tr><td>Short floor strips</td><td>1/4" hardboard</td><td>190 × 6 / 41</td><td class="n">3 / 3</td></tr>
+  </table></div>
+  <ol>
+    <li><b>Tips:</b> push every knife in hard. The handle stops at the face and the tip clears the back.</li>
+    <li><b>Rest height:</b> with each low knife's handle against the block face, its handle should sit 0–3 above the rest bar. Plane the bar or shim it to suit your lowest-hanging handle.</li>
+    <li>Fattest handle low, beside the 12" gyuto high: no contact.</li>
+    <li>Each knife lifts out with one hand from the front.</li>
+    <li>Nothing above about 105, and the drawer closes. High knives feel solid in their 41 mm of slot.</li>
+  </ol>
+</section>
+</div>
+
+<section class="sheet">
+  <h2>Before cutting maple</h2>
+  <ol>
+    <li><b>Rock-back: settled.</b> The rest bars catch the low handles. The high knives rely on the full-length edge support and 41 mm of slot. If one still tips in the prototype, extend its high floor strip forward under the handle.</li>
+    <li><b>Slot depth: settled.</b> At 70 the dividers held only 29 of a high knife's blade, which is loose for a 50–55 tall gyuto. At 82 they hold 41. The top is at 91, still under the 125 clearance.</li>
+    <li><span class="tag open">open</span> <b>Medium: handle front to tip ≤ 255.</b> Measure the biggest 240 from where its handle or bolster widens past 6 mm to the tip. I estimated 255 from 395 overall; the medium block is 270.</li>
+    <li><span class="tag open">open</span> <b>Short: handle front to tip ≤ 175.</b> The short block is 190. Bunka and nakiri are the ones to check.</li>
+    <li><b>Long: settled.</b> Longest is 311 (12¼") bolster to tip; the long block is 328, so the tip sits 17 short of the back wall.</li>
+    <li><b>Handle widths: settled.</b> Widest is 25. Low handles sit in a 25.6 gap between their neighbours' high handles.</li>
+    <li><b>Counts: settled.</b> 5 long, 14 medium (11 owned plus spares), 16 short.</li>
+  </ol>
+</section>
+</div>
+
+<script>
+(function(){
+  const NS="http://www.w3.org/2000/svg";
+  const el=(p,tag,a,txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e;};
+  const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const IW=641, ID=484, SLOT=6.35;
+  function frame(s){
+    s.innerHTML="";
+    const OX=17,OY=17,IX=OX+12.5,IY=OY+11.5;
+    el(s,"rect",{x:OX,y:OY,width:666,height:507,fill:"none",stroke:css("--ink"),"stroke-width":1.5});
+    el(s,"rect",{x:OX+3,y:OY+2,width:660,height:503,fill:css("--maple"),stroke:css("--maple-edge")});
+    el(s,"rect",{x:IX,y:IY,width:IW,height:ID,fill:css("--sheet"),stroke:css("--maple-edge")});
+    el(s,"line",{x1:OX,y1:OY+521,x2:OX+666,y2:OY+521,stroke:css("--ink"),"stroke-width":.8});
+    el(s,"text",{x:OX+333,y:OY+536,"text-anchor":"middle","font-size":11,style:"fill:"+css("--ink")},"666 × 507 drawer inside · FRONT");
+    return {IX,IY,FRONT:IY+ID};
+  }
+  const wall=(s,x,y,w,h)=>el(s,"rect",{x,y,width:w,height:h,fill:css("--maple")});
+  function rod(s,x1,y1,x2,y2){ el(s,"line",{x1,y1,x2,y2,stroke:css("--blade"),"stroke-width":10,"stroke-linecap":"round"}); }
+  // block: x0 left edge (svg), n slots, pitch P, len (from back wall), kind
+  function block(s,x0,n,P,len,kind,FRONT,blades,hl){
+    const yF=FRONT-ID, top=yF, face=FRONT-(ID-len)+0;  // svg y of back wall and block face
+    const bf=yF+len; // block front face svg y
+    el(s,"rect",{x:x0,y:yF,width:n*P,height:len,fill:css("--maple"),stroke:css("--maple-edge"),"stroke-width":.6});
+    const c=kind==="short"?css("--short"):css("--long");
+    for(let i=0;i<n;i++){
+      const cx=x0+P*(i+.5), high=i%2===1;
+      el(s,"rect",{x:cx-SLOT/2,y:yF,width:SLOT,height:len,fill:high?css("--strip"):css("--sheet")});
+      const bl=Math.min(blades[i%blades.length],len-3);
+      el(s,"line",{x1:cx,y1:bf,x2:cx,y2:bf-bl,stroke:css("--blade"),"stroke-width":2.4});
+      const hw=kind==="short"?21:25;
+      el(s,"rect",{x:cx-hw/2,y:bf,width:hw,height:hl,rx:4,fill:c,opacity:high?.5:1});
+    }
+    el(s,"text",{x:x0+n*P/2,y:yF+14,"text-anchor":"middle","font-size":9,style:"fill:"+css("--ink")},len+" deep");
+  }
+  function drawB(){
+    const s=document.getElementById("b"); const {IX,IY,FRONT}=frame(s);
+    // rods 0..45, 54.5..99.5, dividers 45 and 99.5
+    [22.5,77].forEach(cx=>{ rod(s,IX+cx,FRONT-470,IX+cx,FRONT-160); el(s,"rect",{x:IX+cx-14,y:FRONT-160,width:28,height:145,rx:12,fill:css("--tool")}); });
+    wall(s,IX+45,IY,9.5,ID); wall(s,IX+99.5,IY,9.5,ID);
+    el(s,"text",{x:IX+50,y:IY+14,"text-anchor":"middle","font-size":9},"rods");
+    // short block 110..334, 180 long; shears tray 0..150 with stop
+    const SX=IX+110;
+    wall(s,SX,FRONT-159.5,224,9.5);
+    el(s,"rect",{x:SX+2,y:FRONT-140,width:220,height:85,rx:12,fill:"none",stroke:css("--tool"),"stroke-width":3});
+    el(s,"text",{x:SX+112,y:FRONT-93,"text-anchor":"middle","font-size":9},"shears");
+    el(s,"text",{x:SX+112,y:FRONT-25,"text-anchor":"middle","font-size":9},"thermometer · tweezers");
+    block(s,SX,16,14,190,"short",FRONT,[170,150,120,95],125);
+    block(s,IX+335,14,16,270,"mid",FRONT,[255,225,215],140);
+    block(s,IX+560,5,16,328,"long",FRONT,[311,300,305],150);
+    // handle rest bars under the low handles: 70-110 in front of each block face
+    const rest=(x,w,face)=>el(s,"rect",{x,y:FRONT-(face-70),width:w,height:40,fill:"none",stroke:css("--ink"),"stroke-width":1.2,"stroke-dasharray":"4 3"});
+    rest(SX,224,294); rest(IX+335,224,214); rest(IX+560,80,156);
+    // front gap callouts
+    const t=(x,y,txt)=>el(s,"text",{x,y,"text-anchor":"middle","font-size":9},txt);
+    t(IX+447,FRONT-40,"open · ~75");
+  }
+  function drawEnd(){
+    const s=document.getElementById("end"); s.innerHTML="";
+    const k=3.4, X0=30, Y0=385, P=16, D=P-SLOT, N=7;
+    const X=x=>X0+x*k, Y=z=>Y0-z*k;
+    const R=(x,z,w,h,a)=>el(s,"rect",Object.assign({x:X(x),y:Y(z+h),width:w*k,height:h*k},a));
+    const W=N*P;
+    // floor ply 3..9
+    R(-4,3,W+8,6,{fill:css("--ply"),stroke:css("--maple-edge"),"stroke-width":.6});
+    // dividers: outer halves and inner
+    R(0,9,D/2,82,{fill:css("--maple"),stroke:css("--maple-edge"),"stroke-width":.6});
+    for(let i=0;i<N-1;i++) R(D/2+SLOT+i*P,9,D,82,{fill:css("--maple"),stroke:css("--maple-edge"),"stroke-width":.6});
+    R(W-D/2,9,D/2,82,{fill:css("--maple"),stroke:css("--maple-edge"),"stroke-width":.6});
+    for(let i=0;i<N;i++){
+      const cx=i*P+P/2, high=i%2===1, h=high?41:6.35, edge=9+h;
+      R(cx-SLOT/2,9,SLOT,h,{fill:css("--strip"),stroke:css("--maple-edge"),"stroke-width":.6});
+      R(cx-1.2,edge,2.4,50,{fill:css("--blade")});
+      R(cx-12.5,edge+15,25,25,{rx:5*k,fill:"none",stroke:css("--long"),"stroke-width":1.4,"stroke-dasharray":high?"5 3":"none"});
+    }
+    el(s,"line",{x1:X(-6),y1:Y(83),x2:X(W+6),y2:Y(83),stroke:css("--line"),"stroke-dasharray":"3 3"});
+    el(s,"line",{x1:X(-6),y1:Y(0),x2:X(W+6),y2:Y(0),stroke:css("--ink")});
+    const t=(z,txt)=>el(s,"text",{x:X(W)+14,y:Y(z)+3,"font-size":10},txt);
+    t(98,"high handle 65–90");
+    t(78,"drawer side 83");
+    t(86,"divider 3/8 × 82");
+    t(45,"low handle 30–55");
+    t(30,"high strip 1/4 × 41");
+    t(13,"low strip 1/4 × 1/4");
+    t(4,"1/4 ply floor");
+    el(s,"text",{x:X(W/2),y:Y0+12,"text-anchor":"middle","font-size":10},"16 pitch · 6.35 slot · 9.65 divider");
+  }
+  function drawSide(){
+    const s=document.getElementById("side"); s.innerHTML="";
+    const kx=1.08, kz=1.4, X0=20, Y0=165;
+    const X=y=>X0+y*kx, Z=z=>Y0-z*kz;
+    const poly=(pts,a)=>el(s,"path",Object.assign({d:pts.map((p,i)=>(i?"L":"M")+X(p[0])+" "+Z(p[1])).join(" ")+" Z"},a));
+    // floor
+    poly([[0,3],[484,3],[484,9],[0,9]],{fill:css("--ply")});
+    // divider behind (bevelled front)
+    poly([[214,9],[214,89],[216,91],[484,91],[484,9]],{fill:css("--maple"),stroke:css("--maple-edge"),"stroke-width":.6});
+    // high strip
+    poly([[214,9],[214,50],[484,50],[484,9]],{fill:css("--strip"),opacity:.9});
+    // back wall
+    poly([[484,0],[493,0],[493,55],[484,55]],{fill:css("--maple-edge")});
+    poly([[-9,0],[0,0],[0,55],[-9,55]],{fill:css("--maple-edge")});
+    const knife=(e,dash)=>{
+      const a={fill:"none",stroke:css("--long"),"stroke-width":1.4}; if(dash)a["stroke-dasharray"]="5 3";
+      poly([[74,e+15],[214,e+15],[214,e+40],[74,e+40]],a);
+      const b={fill:"none",stroke:css("--blade"),"stroke-width":1.4}; if(dash)b["stroke-dasharray"]="5 3";
+      poly([[214,e],[466,e],[466,e+4],[290,e+50],[214,e+50]],b);
+    };
+    poly([[104,9],[144,9],[144,27],[104,27]],{fill:css("--maple"),stroke:css("--maple-edge"),"stroke-width":.6});
+    knife(15.35,false); knife(50,true);
+    el(s,"line",{x1:X(-12),y1:Z(83),x2:X(500),y2:Z(83),stroke:css("--line"),"stroke-dasharray":"3 3"});
+    el(s,"line",{x1:X(-12),y1:Z(0),x2:X(500),y2:Z(0),stroke:css("--ink")});
+    const t=(y,z,txt,a)=>el(s,"text",{x:X(y),y:Z(z),"text-anchor":a||"start","font-size":10},txt);
+    t(250,104,"high knife, spine ~100");
+    t(330,58,"low knife");
+    t(20,20,"rest bar");
+    el(s,"text",{x:X(242),y:Y0+16,"text-anchor":"middle","font-size":10},"front 0 · block face = handle stop 214 · tip 466 · 18 clear · back wall 484");
+  }
+  const draw=()=>{drawB();drawEnd();drawSide();};
+  draw();
+  try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+      new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});}catch(e){}
+})();
+</script>
+
+</body></html>
