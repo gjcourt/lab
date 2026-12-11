@@ -538,7 +538,7 @@ George decides these; the spec does not assume an answer.
   blinkers and mirrors to the car").** Track now, street later: DOT-marked lamps and CVC-compliant
   mirrors, so a later registration doesn't mean replacing them; the rest of R11 stays dropped. Plan:
   [build-plan.md](build-plan.md) §8. Lamp source: universal DOT LED lamps on frame brackets, not
-  donor lamps (George, 2026-12-11).
+  donor lamps; mirrors: race-style on stalks near the front hoop (George, 2026-12-11).
 
 ## References to gather (Phase 0)
 

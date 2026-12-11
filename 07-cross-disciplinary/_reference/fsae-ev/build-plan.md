@@ -120,7 +120,9 @@ harness (section 7).
    units) on frame brackets, not donor lamps. They don't wait on the body and are easy to keep in
    the headlamp height band. Buy known brands and check each lamp is marked for its function: fake
    DOT marks are common.
-2. Mirror type and mount: fixed, folding, or race-style mirrors on stalks.
+2. ~~Mirror type~~ **decided (George, 2026-12-11): race-style mirrors on stalks**, one each side,
+   clamped stiffly near the front hoop. Choose glass big enough to give the rear view the CVC
+   requires (distance to verify), mounted where the rear tyres don't block it.
 3. Switchgear: a donor steering-column stalk, a switch panel, or buttons on the wheel.
 
 ### 9. Body
