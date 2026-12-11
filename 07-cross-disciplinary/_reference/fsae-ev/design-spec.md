@@ -260,6 +260,8 @@ This is the part that plays to George's strengths and that a bought used car wou
 
 ## 10. Build phases
 
+**For the D22 single-seater, [build-plan.md](build-plan.md) (2026-12-11) replaces this table.**
+
 | Phase | Work                                                                                                  | Exit                                                    |
 | ----- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
 | 0     | Read the FSAE rulebook and team design reports; decide D1–D7; buy-vs-build decision with price survey | Decisions recorded; budget v1                           |
@@ -532,6 +534,10 @@ George decides these; the spec does not assume an answer.
   put back under the pack, and the cockpit floor X kept (George). A 2 mm 5052 tray, bonded and
   riveted under the bay floor tubes, closes the bay (George, 2026-12-11; 3.5 kg, adds ~no
   stiffness).
+- **D22 update (2026-12-11): lights, blinkers and mirrors (George: "I would like to add lights and
+  blinkers and mirrors to the car").** Track now, street later: DOT-marked lamps and CVC-compliant
+  mirrors, so a later registration doesn't mean replacing them; the rest of R11 stays dropped. Plan:
+  [build-plan.md](build-plan.md) §8.
 
 ## References to gather (Phase 0)
 

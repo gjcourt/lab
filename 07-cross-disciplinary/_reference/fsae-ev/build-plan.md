@@ -1,0 +1,148 @@
+# 07-011 build plan: what remains (single-seat racer, D22)
+
+Written 2026-12-11, after frame v5.3, the crash box and the battery bay tray. It replaces the
+road-car build phases in [design-spec.md](design-spec.md) §10 for the D22 car. Every mass and size
+here is an estimate unless it says otherwise.
+
+George, 2026-12-11: "Let's also plan out what remain on the build, I would like to add lights and
+blinkers and mirrors to the car". Asked what they're for, he chose **track now, street later**: fit
+DOT-marked lamps, blinkers and mirrors now so they won't need replacing if the car is registered
+later, but don't plan the rest of registration (R11 stays dropped).
+
+## Where the design stands
+
+| Area                | State                                                                                                                                                   |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Layout              | B-V: Volt gen 2 pack behind the driver, Tesla small drive unit at the rear, HV box over it, radiator in the nose. ~620 kg car (est.), 40/60 with driver |
+| Frame               | v5.3 beam model: ~108 kg plus a 3.5 kg bay tray, ~4,200 N·m/°, every load case and the frontal crash pass (linear)                                      |
+| Crash structure     | Honeycomb crash box and sandwich anti-intrusion plate sized on paper                                                                                    |
+| Suspension, brakes  | MX-5 ND subframes, uprights, hubs and brakes, 17" wheels (D15)                                                                                          |
+| Battery             | Volt gen 2 pack, re-boxed, GM's own BMS (BECM)                                                                                                          |
+| Not designed at all | Body, cockpit controls, seat and harness mounts, HV box contents, cooling loops, LV system, lights and mirrors                                          |
+
+## Remaining design work
+
+In rough order: each block needs the ones above it. Decisions are asked one at a time.
+
+### 1. Decisions still open from D22
+
+- **Run time** (R2: back to 30/60 min?). It sets how hard the pack and cooling are worked.
+- **Venues and transport** (R8): trailer, tow vehicle, where the car is stored and worked on. George
+  paused the project on 2026-12-07 for lack of space, so this one gates the build.
+- **Budget** (R10): the $42,000 cap was set for the road car.
+
+### 2. Source and measure the big donor parts
+
+The frame is built around estimated shapes. Before it is frozen:
+
+- Buy the **Tesla small drive unit** and measure its mounts and envelope (the model uses a box).
+- Buy the **Volt gen 2 pack**: check its health, find out whether its sections can be separated and
+  re-boxed, and measure them (the model uses one 520 × 1,000 × 460 mm block).
+- Buy or measure the **ND subframes**: the rear crossmember and the front crossmember height are
+  estimates, and the footwell ties clear the front one by only millimetres.
+- Choose how the **drive unit is controlled** (the Tesla inverter needs a third-party control board)
+  and confirm it can cap power near the pack's ~120 kW.
+
+### 3. Finish the frame
+
+- Pedal box, steering column, seat and harness mounts. Some tubes the weight pass removed may come
+  back as their mounts.
+- Lamp and mirror mounting tabs (section 8).
+- Pinned joints for the removable main hoop braces (double shear).
+- Rear and side impact cases, a ground strike on the bay tray, and the pack-retention brackets.
+- Check the FSAE tube sizes against the current rulebook (the model uses sizes from memory).
+- Crash box: a press crush test of a pre-crushed sample or a supplier certificate, and an FEA or
+  test of the plate on the bulkhead.
+- Freeze the frame, export it to Onshape, and order laser-cut, notched tube.
+
+### 4. Cockpit
+
+Seat, 5- or 6-point harness, head restraint, quick-release wheel, steering rack and column (ND rack
+or a quick rack), pedals and master cylinders, brake bias, and the dash. Brake boost: the ND booster
+needs vacuum, which an EV doesn't make; choose an electric vacuum pump or no booster.
+
+### 5. High voltage
+
+HV box layout (contactors, precharge, fuses, DC-DC), insulation monitor, shutdown circuit and
+buttons, inertia switch, BSPD, accelerator sensors, HV-live light, HV cable runs, charger and
+charging inlet, and decoding the BECM's CAN messages. All of it is a hard gate before first HV
+power-up (R6).
+
+### 6. Cooling
+
+Loops for the pack, the drive unit and inverter, and the DC-DC; pump, radiator and fan in the nose,
+hose runs past the driver, and fill and bleed points.
+
+### 7. Low voltage, control and data
+
+12 V battery and DC-DC charging, fuse and relay box (or a power distribution module), VCU, CAN bus
+and DBC, logger, dash, wiring harness. The lights in section 8 hang off this system.
+
+### 8. Lights, blinkers and mirrors (new, 2026-12-11)
+
+**Rule: buy only DOT-marked lamps** (FMVSS 108) and mirrors that meet the California Vehicle Code,
+so a later registration doesn't mean replacing them. The lists below are from memory and must be
+checked against FMVSS 108 and the CVC before parts are bought.
+
+**Lamps (passenger-car set, to verify):**
+
+| Function                                  | Count                          | Note                                                                    |
+| ----------------------------------------- | ------------------------------ | ----------------------------------------------------------------------- |
+| Headlamps, high and low beam              | 2                              | DOT LED units; mounting height has a legal band (≈ 22–54 in, to verify) |
+| Front turn signals and parking lamp       | 2, amber                       | Often combined with the front side marker                               |
+| Tail lamps                                | 2, red                         |                                                                         |
+| Stop lamps                                | 2 + a centre high-mounted stop | FSAE already needs a brake light; the centre one can be that light      |
+| Rear turn signals                         | 2, red or amber                | Hazard function flashes all four                                        |
+| Side markers and reflectors               | front amber, rear red          |                                                                         |
+| Rear reflectors, plate lamp, reverse lamp | as required                    | Plate lamp and reverse lamp only matter for the street                  |
+
+**Where they go (from the frame model):**
+
+- **Front:** the nose holds the crash box (z 380–630) and the radiator above it (z 640–760), so the
+  headlamps go outboard of the crash box, beside the nose or on the front suspension box, where they
+  don't stiffen the crash path. The nose sits low, so the headlamp height band is the first thing to
+  check.
+- **Rear:** on the tail and rear box (tail rail z 200–560), clear of the drive unit and the HV box.
+- **Mirrors:** one each side, on the cockpit edge rail or the front hoop, mounted stiffly enough not
+  to shake at speed. The CVC needs a left outside mirror plus one more (to verify); an open car has
+  no inside mirror, so that means both sides.
+
+**Electrics:** about 12 V LED loads, a few amps in all. A stalk or panel switch for blinkers and a
+hazard switch, a flasher (or the VCU or power module doing it), the brake-light switch shared with
+the brake pressure sensor that feeds the BSPD, and a headlamp relay. Wiring comes with the LV
+harness (section 7).
+
+**Mass (est.):** ~4–6 kg for the lamps, mirrors, brackets and wiring.
+
+**Decisions to ask, one at a time:**
+
+1. Lamp source: universal DOT LED lamps (motorcycle or kit-car units), or donor lamps (for example
+   ND parts, which need a body to sit in).
+2. Mirror type and mount: fixed, folding, or race-style mirrors on stalks.
+3. Switchgear: a donor steering-column stalk, a switch panel, or buttons on the wheel.
+
+### 9. Body
+
+No bodywork has been designed. The lamps, mirrors, radiator ducting and crash box need a nose, side
+pods and a rear deck to sit in or behind. Material (fibreglass, aluminium panels or composite
+sandwich) and how much of the car it covers are open.
+
+## Build phases
+
+| Phase | Work                                                                                         | Exit                                                          |
+| ----- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| 0     | Close the D22 decisions (run time, venues and transport, budget, space)                      | Decisions recorded; budget v3                                 |
+| 1     | Buy and measure the drive unit, pack and ND subframes; choose the drive unit control         | Real dimensions in the model; pack health known               |
+| 2     | Finish the frame, cockpit, lamp and mirror mounts in CAD; crash box test; welding class      | Frame frozen; tube ordered; crush test passed                 |
+| 3     | Bench powertrain: drive unit, VCU and logging at low voltage, then HV, with the BECM decoded | Motor spins under VCU control; every §8 fault tested          |
+| 4     | Frame fabrication, suspension, steering, brakes; rolling chassis                             | Rolling chassis, alignment set                                |
+| 5     | Pack re-box and test                                                                         | Pack passes isolation, BMS and charge tests                   |
+| 6     | HV box, cooling, LV harness, lights and mirrors; first low-speed runs in a lot               | Brake lock test; every shutdown path verified; all lamps work |
+| 7     | Body, shakedown, data-driven setup, first autocross or track day                             | Completes an event session                                    |
+
+## Later, if the car is registered
+
+Not planned (George, 2026-12-11). The road items that were dropped with R11 would come back:
+windshield, fenders, bumpers, horn, speedometer, parking brake, DOT road tyres, plate mount, and the
+California specially-constructed-vehicle inspection. Fitting DOT lamps and legal mirrors now keeps
+that door open.
