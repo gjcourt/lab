@@ -86,15 +86,15 @@ checked against FMVSS 108 and the CVC before parts are bought.
 
 **Lamps (passenger-car set, to verify):**
 
-| Function                                  | Count                          | Note                                                                    |
-| ----------------------------------------- | ------------------------------ | ----------------------------------------------------------------------- |
-| Headlamps, high and low beam              | 2                              | DOT LED units; mounting height has a legal band (≈ 22–54 in, to verify) |
-| Front turn signals and parking lamp       | 2, amber                       | Often combined with the front side marker                               |
-| Tail lamps                                | 2, red                         |                                                                         |
-| Stop lamps                                | 2 + a centre high-mounted stop | FSAE already needs a brake light; the centre one can be that light      |
-| Rear turn signals                         | 2, red or amber                | Hazard function flashes all four                                        |
-| Side markers and reflectors               | front amber, rear red          |                                                                         |
-| Rear reflectors, plate lamp, reverse lamp | as required                    | Plate lamp and reverse lamp only matter for the street                  |
+| Function                                  | Count                          | Note                                                                                                                |
+| ----------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| Headlamps, high and low beam              | 2                              | Universal DOT LED units (e.g. 5¾" or 7" round in buckets); mounting height has a legal band (≈ 22–54 in, to verify) |
+| Front turn signals and parking lamp       | 2, amber                       | Often combined with the front side marker                                                                           |
+| Tail lamps                                | 2, red                         |                                                                                                                     |
+| Stop lamps                                | 2 + a centre high-mounted stop | FSAE already needs a brake light; the centre one can be that light                                                  |
+| Rear turn signals                         | 2, red or amber                | Hazard function flashes all four                                                                                    |
+| Side markers and reflectors               | front amber, rear red          |                                                                                                                     |
+| Rear reflectors, plate lamp, reverse lamp | as required                    | Plate lamp and reverse lamp only matter for the street                                                              |
 
 **Where they go (from the frame model):**
 
@@ -116,8 +116,10 @@ harness (section 7).
 
 **Decisions to ask, one at a time:**
 
-1. Lamp source: universal DOT LED lamps (motorcycle or kit-car units), or donor lamps (for example
-   ND parts, which need a body to sit in).
+1. ~~Lamp source~~ **decided (George, 2026-12-11): universal DOT LED lamps** (kit-car or motorcycle
+   units) on frame brackets, not donor lamps. They don't wait on the body and are easy to keep in
+   the headlamp height band. Buy known brands and check each lamp is marked for its function: fake
+   DOT marks are common.
 2. Mirror type and mount: fixed, folding, or race-style mirrors on stalks.
 3. Switchgear: a donor steering-column stalk, a switch panel, or buttons on the wheel.
 
