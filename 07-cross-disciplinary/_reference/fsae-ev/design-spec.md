@@ -529,7 +529,9 @@ George decides these; the spec does not assume an answer.
 - **D22 update (2026-12-11): torsional stiffness target ≥ 3,500 N·m/° (George: "target torsional
   stiffness above 3500")**, up from 1,500–3,000. Frame v5.3 after the weight pass: ~4,190 N·m/°,
   ~108 kg (86 kg of tube). The battery-bay floor X is dropped, with one corner-to-corner diagonal
-  put back under the pack, and the cockpit floor X kept (George).
+  put back under the pack, and the cockpit floor X kept (George). A 2 mm 5052 tray, bonded and
+  riveted under the bay floor tubes, closes the bay (George, 2026-12-11; 3.5 kg, adds ~no
+  stiffness).
 
 ## References to gather (Phase 0)
 

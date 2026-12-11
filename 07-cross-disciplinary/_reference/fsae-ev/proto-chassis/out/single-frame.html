@@ -63,7 +63,7 @@ th { font-weight:600 }
     <div><h2>Open issues, most important first</h2><ol>
       <li><b>Crash box and plate: test before trusting.</b> <span>Sized from Hexcel's typical crush strength (no minimum published) and hand checks. Needs a press crush test of a pre-crushed sample block, a supplier's crush certificate, and an FEA or test of the sandwich plate on the bulkhead. The frame model is linear; buckling is checked per member as a column (worst 0.74 of its limit), without bending interaction.</span></li>
       <li><b>Mounts the load cases don't see.</b> <span>The weight pass removed the footwell cross tie at the soles and the front hoop floor tie; the pedal box, steering column and seat need their own mounting tubes or plates, sized when those parts are drawn.</span></li>
-      <li><b>Battery bay floor.</b> <span>One diagonal runs corner to corner under the pack (George, 2026-12-11). The pack hangs off the bay side walls; the tray that closes the bay underneath is not designed or modelled yet.</span></li>
+      <li><b>Battery bay floor.</b> <span>One diagonal and a 2 mm 5052 tray, bonded and riveted under the floor tubes (George, 2026-12-11). Modelled as a shear panel, the tray carries under 1 MPa and adds almost no stiffness: it closes and protects the bay. The pack still hangs off the bay walls; a ground-strike or pack-drop case on the tray is not checked, and the tray sits ~54 mm above the ground at the estimated ride height.</span></li>
       <li><b>Removable main hoop braces.</b> <span>The braces now cross over the battery bay, so the pack lifts out only with them unpinned. They need FSAE-style double-shear pinned joints, not yet detailed.</span></li>
       <li><b>Drive unit size and ND rear crossmember</b> <span>are estimates, so rear clashes are unchecked.</span></li>
       <li><b>Front crossmember height</b> <span>is estimated from drawings; the footwell ties clear it by only millimetres.</span></li>
@@ -79,8 +79,8 @@ th { font-weight:600 }
 const D = {
  "layout": "B-V",
  "wheelbase": 2309.0,
- "kt": 4191,
- "tube_kg": 86.5,
+ "kt": 4198,
+ "tube_kg": 86.6,
  "frame_kg": 108,
  "mh_top_z": 1100,
  "helmet_gap": 56,
@@ -98,12 +98,47 @@ const D = {
   ],
   "aip": "3 mm 6061-T6 skins on 60 mm 1/8-5052-8.1 core"
  },
+ "tray": {
+  "tau": {
+   "bump_3g": [
+    0.1,
+    0.1
+   ],
+   "corner_1.2g": [
+    0.2,
+    0.5
+   ],
+   "brake_1.2g": [
+    0.1,
+    0.1
+   ],
+   "brake+corner": [
+    0.0,
+    0.2
+   ],
+   "crash_front": [
+    0.4,
+    0.6
+   ],
+   "torsion_1kNm": [
+    0.1,
+    0.1
+   ]
+  },
+  "tau_cr": [
+   14.4,
+   17.8
+  ],
+  "kg": 3.51,
+  "build": "2 mm 5052-H32 sheet, bonded and riveted under the bay floor tubes"
+ },
+ "tray_clearance": 54.3,
  "peaks": {
-  "bump_3g": 118,
-  "corner_1.2g": 95,
-  "brake_1.2g": 52,
-  "brake+corner": 81,
-  "crash_front": 301
+  "bump_3g": 111,
+  "corner_1.2g": 100,
+  "brake_1.2g": 57,
+  "brake+corner": 79,
+  "crash_front": 304
  },
  "allow": {
   "bump_3g": 180.0,
@@ -115,15 +150,15 @@ const D = {
  "schedule": {
   "50.8 x 3.05": 0.68,
   "25.4 x 1.65": 47.52,
-  "31.75 x 2.11": 2.71,
-  "38.1 x 2.11": 3.49,
-  "38.1 x 3.05": 1.39,
-  "25.4 x 2.11": 6.35,
-  "25.4 x 2.41": 6.75,
-  "31.75 x 2.41": 0.77,
-  "38.1 x 2.41": 1.38,
-  "44.45 x 3.05": 0.58,
-  "31.75 x 1.65": 0.62
+  "31.75 x 2.11": 1.86,
+  "38.1 x 2.11": 4.31,
+  "31.75 x 2.41": 1.03,
+  "38.1 x 3.05": 1.46,
+  "25.4 x 2.11": 3.89,
+  "25.4 x 2.41": 7.03,
+  "31.75 x 1.65": 3.08,
+  "38.1 x 2.41": 0.81,
+  "44.45 x 3.05": 0.58
  },
  "clashes": [
   [
@@ -578,7 +613,7 @@ const D = {
    "role": "bulkhead",
    "d": 50.8,
    "t": 3.05,
-   "util": 0.261
+   "util": 0.26
   },
   {
    "a": "bh_mid_L",
@@ -602,7 +637,7 @@ const D = {
    "role": "bulkhead",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.324
+   "util": 0.323
   },
   {
    "a": "bh_hi_L",
@@ -610,7 +645,7 @@ const D = {
    "role": "bulkhead",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.489
+   "util": 0.491
   },
   {
    "a": "bh_lo_L",
@@ -626,7 +661,7 @@ const D = {
    "role": "bulkhead",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.247
+   "util": 0.248
   },
   {
    "a": "bh_hi_L",
@@ -642,7 +677,7 @@ const D = {
    "role": "bh_support",
    "d": 31.75,
    "t": 2.11,
-   "util": 0.774
+   "util": 0.777
   },
   {
    "a": "fu_D_L",
@@ -650,7 +685,7 @@ const D = {
    "role": "bh_support",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.86
+   "util": 0.859
   },
   {
    "a": "fu_D_R",
@@ -658,7 +693,7 @@ const D = {
    "role": "bh_support",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.798
+   "util": 0.81
   },
   {
    "a": "fu_F_L",
@@ -666,7 +701,7 @@ const D = {
    "role": "bh_support",
    "d": 38.1,
    "t": 2.11,
-   "util": 0.863
+   "util": 0.87
   },
   {
    "a": "fu_F_R",
@@ -674,7 +709,7 @@ const D = {
    "role": "bh_support",
    "d": 38.1,
    "t": 2.11,
-   "util": 0.571
+   "util": 0.574
   },
   {
    "a": "C_L",
@@ -682,7 +717,7 @@ const D = {
    "role": "bh_support",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.71
+   "util": 0.714
   },
   {
    "a": "C_R",
@@ -690,23 +725,23 @@ const D = {
    "role": "bh_support",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.625
+   "util": 0.627
   },
   {
    "a": "C_L",
    "b": "E_L",
    "role": "bh_support",
-   "d": 38.1,
-   "t": 2.11,
-   "util": 0.778
+   "d": 31.75,
+   "t": 2.41,
+   "util": 0.848
   },
   {
    "a": "C_R",
    "b": "E_R",
    "role": "bh_support",
-   "d": 38.1,
-   "t": 2.11,
-   "util": 0.514
+   "d": 31.75,
+   "t": 2.41,
+   "util": 0.57
   },
   {
    "a": "E_L",
@@ -714,7 +749,7 @@ const D = {
    "role": "bh_support",
    "d": 38.1,
    "t": 2.11,
-   "util": 0.988
+   "util": 0.997
   },
   {
    "a": "E_R",
@@ -722,7 +757,7 @@ const D = {
    "role": "bh_support",
    "d": 38.1,
    "t": 2.11,
-   "util": 0.458
+   "util": 0.439
   },
   {
    "a": "F_L",
@@ -730,7 +765,7 @@ const D = {
    "role": "bh_support",
    "d": 38.1,
    "t": 3.05,
-   "util": 0.924
+   "util": 0.933
   },
   {
    "a": "F_R",
@@ -738,7 +773,7 @@ const D = {
    "role": "bh_support",
    "d": 38.1,
    "t": 3.05,
-   "util": 0.372
+   "util": 0.366
   },
   {
    "a": "fl_L",
@@ -746,7 +781,7 @@ const D = {
    "role": "bh_support",
    "d": 31.75,
    "t": 2.11,
-   "util": 0.916
+   "util": 0.929
   },
   {
    "a": "fl_R",
@@ -754,7 +789,7 @@ const D = {
    "role": "bh_support",
    "d": 31.75,
    "t": 2.11,
-   "util": 0.688
+   "util": 0.691
   },
   {
    "a": "bh_lo_L",
@@ -762,7 +797,7 @@ const D = {
    "role": "bh_support",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.841
+   "util": 0.842
   },
   {
    "a": "bh_lo_R",
@@ -770,7 +805,7 @@ const D = {
    "role": "bh_support",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.737
+   "util": 0.733
   },
   {
    "a": "fw1_L",
@@ -778,7 +813,7 @@ const D = {
    "role": "bh_support",
    "d": 38.1,
    "t": 2.11,
-   "util": 0.538
+   "util": 0.535
   },
   {
    "a": "fw1_R",
@@ -786,7 +821,7 @@ const D = {
    "role": "bh_support",
    "d": 38.1,
    "t": 2.11,
-   "util": 0.846
+   "util": 0.852
   },
   {
    "a": "fw2_L",
@@ -794,7 +829,7 @@ const D = {
    "role": "bh_support",
    "d": 38.1,
    "t": 2.11,
-   "util": 0.634
+   "util": 0.636
   },
   {
    "a": "fw2_R",
@@ -802,7 +837,7 @@ const D = {
    "role": "bh_support",
    "d": 38.1,
    "t": 2.11,
-   "util": 0.939
+   "util": 0.949
   },
   {
    "a": "bh_mid_L",
@@ -810,7 +845,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 2.11,
-   "util": 0.669
+   "util": 0.668
   },
   {
    "a": "bh_mid_R",
@@ -818,7 +853,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 2.11,
-   "util": 0.894
+   "util": 0.901
   },
   {
    "a": "fw2_L",
@@ -826,7 +861,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.345
+   "util": 0.341
   },
   {
    "a": "fw2_R",
@@ -834,7 +869,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.462
+   "util": 0.474
   },
   {
    "a": "E_L",
@@ -842,7 +877,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 2.11,
-   "util": 0.531
+   "util": 0.542
   },
   {
    "a": "E_R",
@@ -850,7 +885,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 2.11,
-   "util": 0.252
+   "util": 0.251
   },
   {
    "a": "C_L",
@@ -858,7 +893,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.594
+   "util": 0.603
   },
   {
    "a": "C_R",
@@ -866,7 +901,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.776
+   "util": 0.7
   },
   {
    "a": "E_L",
@@ -874,7 +909,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 2.11,
-   "util": 0.698
+   "util": 0.722
   },
   {
    "a": "E_R",
@@ -882,7 +917,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 2.11,
-   "util": 0.298
+   "util": 0.302
   },
   {
    "a": "F_L",
@@ -890,7 +925,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 2.41,
-   "util": 0.75
+   "util": 0.754
   },
   {
    "a": "F_R",
@@ -898,7 +933,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 2.41,
-   "util": 0.513
+   "util": 0.508
   },
   {
    "a": "bh_mid_L",
@@ -906,7 +941,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 2.11,
-   "util": 0.734
+   "util": 0.736
   },
   {
    "a": "bh_mid_R",
@@ -914,7 +949,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 2.11,
-   "util": 0.555
+   "util": 0.557
   },
   {
    "a": "D_L",
@@ -922,7 +957,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.514
+   "util": 0.51
   },
   {
    "a": "D_R",
@@ -930,7 +965,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.345
+   "util": 0.354
   },
   {
    "a": "C_L",
@@ -938,7 +973,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.591
+   "util": 0.574
   },
   {
    "a": "C_R",
@@ -946,23 +981,23 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.187
+   "util": 0.16
   },
   {
    "a": "D_L",
    "b": "E_L",
    "role": "other",
-   "d": 25.4,
-   "t": 2.11,
-   "util": 0.617
+   "d": 31.75,
+   "t": 1.65,
+   "util": 0.705
   },
   {
    "a": "D_R",
    "b": "E_R",
    "role": "other",
-   "d": 25.4,
-   "t": 2.11,
-   "util": 0.394
+   "d": 31.75,
+   "t": 1.65,
+   "util": 0.443
   },
   {
    "a": "D_L",
@@ -970,7 +1005,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.44
+   "util": 0.472
   },
   {
    "a": "D_R",
@@ -978,7 +1013,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.373
+   "util": 0.384
   },
   {
    "a": "fu_D_L",
@@ -986,7 +1021,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.664
+   "util": 0.665
   },
   {
    "a": "fu_D_R",
@@ -994,7 +1029,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.53
+   "util": 0.535
   },
   {
    "a": "fl_L",
@@ -1002,7 +1037,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.542
+   "util": 0.539
   },
   {
    "a": "fl_R",
@@ -1010,7 +1045,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.41
+   "util": 0.407
   },
   {
    "a": "fw2x_L",
@@ -1018,7 +1053,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.598
+   "util": 0.604
   },
   {
    "a": "fu_F_L",
@@ -1026,7 +1061,7 @@ const D = {
    "role": "other",
    "d": 31.75,
    "t": 2.11,
-   "util": 0.687
+   "util": 0.691
   },
   {
    "a": "fh_lo_L",
@@ -1034,7 +1069,7 @@ const D = {
    "role": "hoop",
    "d": 25.4,
    "t": 2.41,
-   "util": 0.485
+   "util": 0.481
   },
   {
    "a": "fh_lo_R",
@@ -1042,7 +1077,7 @@ const D = {
    "role": "hoop",
    "d": 25.4,
    "t": 2.41,
-   "util": 0.335
+   "util": 0.33
   },
   {
    "a": "fh_sis_L",
@@ -1050,7 +1085,7 @@ const D = {
    "role": "hoop",
    "d": 25.4,
    "t": 2.41,
-   "util": 0.32
+   "util": 0.318
   },
   {
    "a": "fh_sis_R",
@@ -1058,7 +1093,7 @@ const D = {
    "role": "hoop",
    "d": 25.4,
    "t": 2.41,
-   "util": 0.702
+   "util": 0.703
   },
   {
    "a": "fh_top_L",
@@ -1066,7 +1101,7 @@ const D = {
    "role": "hoop",
    "d": 38.1,
    "t": 3.05,
-   "util": 0.961
+   "util": 0.966
   },
   {
    "a": "fh_sis_L",
@@ -1074,7 +1109,7 @@ const D = {
    "role": "sis",
    "d": 31.75,
    "t": 2.41,
-   "util": 0.486
+   "util": 0.49
   },
   {
    "a": "fh_sis_R",
@@ -1082,7 +1117,7 @@ const D = {
    "role": "sis",
    "d": 31.75,
    "t": 2.41,
-   "util": 0.965
+   "util": 0.977
   },
   {
    "a": "s_sis_L",
@@ -1090,7 +1125,7 @@ const D = {
    "role": "sis",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.361
+   "util": 0.376
   },
   {
    "a": "s_sis_R",
@@ -1098,7 +1133,7 @@ const D = {
    "role": "sis",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.407
+   "util": 0.405
   },
   {
    "a": "fh_lo_L",
@@ -1106,7 +1141,7 @@ const D = {
    "role": "sis",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.656
+   "util": 0.653
   },
   {
    "a": "fh_lo_R",
@@ -1114,7 +1149,7 @@ const D = {
    "role": "sis",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.834
+   "util": 0.837
   },
   {
    "a": "s_lo_L",
@@ -1122,7 +1157,7 @@ const D = {
    "role": "sis",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.38
+   "util": 0.399
   },
   {
    "a": "s_lo_R",
@@ -1130,7 +1165,7 @@ const D = {
    "role": "sis",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.631
+   "util": 0.517
   },
   {
    "a": "fh_lo_L",
@@ -1138,7 +1173,7 @@ const D = {
    "role": "sis",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.141
+   "util": 0.135
   },
   {
    "a": "fh_lo_R",
@@ -1146,7 +1181,7 @@ const D = {
    "role": "sis",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.406
+   "util": 0.417
   },
   {
    "a": "s_sis_L",
@@ -1154,7 +1189,7 @@ const D = {
    "role": "sis",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.546
+   "util": 0.49
   },
   {
    "a": "s_sis_R",
@@ -1162,7 +1197,7 @@ const D = {
    "role": "sis",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.339
+   "util": 0.425
   },
   {
    "a": "fh_top_L",
@@ -1170,7 +1205,7 @@ const D = {
    "role": "other",
    "d": 38.1,
    "t": 2.41,
-   "util": 0.785
+   "util": 0.783
   },
   {
    "a": "fh_top_R",
@@ -1178,7 +1213,7 @@ const D = {
    "role": "other",
    "d": 38.1,
    "t": 2.41,
-   "util": 0.988
+   "util": 0.99
   },
   {
    "a": "s_hi_L",
@@ -1186,7 +1221,7 @@ const D = {
    "role": "other",
    "d": 38.1,
    "t": 2.11,
-   "util": 0.91
+   "util": 0.915
   },
   {
    "a": "s_hi_R",
@@ -1194,7 +1229,7 @@ const D = {
    "role": "other",
    "d": 38.1,
    "t": 2.11,
-   "util": 0.466
+   "util": 0.472
   },
   {
    "a": "s_sis_L",
@@ -1202,7 +1237,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.367
+   "util": 0.371
   },
   {
    "a": "s_sis_R",
@@ -1210,7 +1245,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.181
+   "util": 0.178
   },
   {
    "a": "fh_sis_L",
@@ -1218,7 +1253,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 2.11,
-   "util": 0.536
+   "util": 0.538
   },
   {
    "a": "fh_sis_R",
@@ -1226,7 +1261,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 2.11,
-   "util": 0.651
+   "util": 0.652
   },
   {
    "a": "s_lo_L",
@@ -1234,7 +1269,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.083
+   "util": 0.119
   },
   {
    "a": "mh_lo_L",
@@ -1242,7 +1277,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.317
+   "util": 0.203
   },
   {
    "a": "s_lo_L",
@@ -1250,7 +1285,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.207
+   "util": 0.211
   },
   {
    "a": "s_lo_R",
@@ -1258,7 +1293,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.164
+   "util": 0.151
   },
   {
    "a": "fh_lo_L",
@@ -1266,7 +1301,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.4
+   "util": 0.399
   },
   {
    "a": "fh_lo_R",
@@ -1274,7 +1309,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.333
+   "util": 0.329
   },
   {
    "a": "mh_lo_L",
@@ -1282,7 +1317,7 @@ const D = {
    "role": "hoop",
    "d": 25.4,
    "t": 2.41,
-   "util": 0.528
+   "util": 0.5
   },
   {
    "a": "mh_lo_R",
@@ -1290,7 +1325,7 @@ const D = {
    "role": "hoop",
    "d": 25.4,
    "t": 2.41,
-   "util": 0.657
+   "util": 0.636
   },
   {
    "a": "mh_sis_L",
@@ -1298,7 +1333,7 @@ const D = {
    "role": "hoop",
    "d": 25.4,
    "t": 2.41,
-   "util": 0.4
+   "util": 0.399
   },
   {
    "a": "mh_sis_R",
@@ -1306,7 +1341,7 @@ const D = {
    "role": "hoop",
    "d": 25.4,
    "t": 2.41,
-   "util": 0.566
+   "util": 0.569
   },
   {
    "a": "mh_sh_L",
@@ -1314,7 +1349,7 @@ const D = {
    "role": "hoop",
    "d": 25.4,
    "t": 2.41,
-   "util": 0.469
+   "util": 0.472
   },
   {
    "a": "mh_sh_R",
@@ -1322,7 +1357,7 @@ const D = {
    "role": "hoop",
    "d": 25.4,
    "t": 2.41,
-   "util": 0.551
+   "util": 0.554
   },
   {
    "a": "mh_br_L",
@@ -1330,7 +1365,7 @@ const D = {
    "role": "hoop",
    "d": 25.4,
    "t": 2.41,
-   "util": 0.696
+   "util": 0.7
   },
   {
    "a": "mh_br_R",
@@ -1338,7 +1373,7 @@ const D = {
    "role": "hoop",
    "d": 25.4,
    "t": 2.41,
-   "util": 0.837
+   "util": 0.839
   },
   {
    "a": "mh_top_L",
@@ -1346,7 +1381,7 @@ const D = {
    "role": "hoop",
    "d": 25.4,
    "t": 2.41,
-   "util": 0.685
+   "util": 0.689
   },
   {
    "a": "mh_sh_L",
@@ -1362,7 +1397,7 @@ const D = {
    "role": "brace",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.516
+   "util": 0.521
   },
   {
    "a": "mh_br_R",
@@ -1370,7 +1405,7 @@ const D = {
    "role": "brace",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.716
+   "util": 0.717
   },
   {
    "a": "mh_sh_L",
@@ -1378,7 +1413,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 2.11,
-   "util": 0.869
+   "util": 0.87
   },
   {
    "a": "mh_sh_R",
@@ -1386,7 +1421,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 2.11,
-   "util": 0.89
+   "util": 0.889
   },
   {
    "a": "bm_hi_L",
@@ -1394,7 +1429,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.243
+   "util": 0.254
   },
   {
    "a": "bm_hi_R",
@@ -1402,7 +1437,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.501
+   "util": 0.509
   },
   {
    "a": "mh_sis_L",
@@ -1410,7 +1445,7 @@ const D = {
    "role": "sis",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.582
+   "util": 0.521
   },
   {
    "a": "mh_sis_R",
@@ -1418,23 +1453,23 @@ const D = {
    "role": "sis",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.708
+   "util": 0.637
   },
   {
    "a": "bm_sis_L",
    "b": "bb_sis_L",
    "role": "sis",
    "d": 38.1,
-   "t": 2.41,
-   "util": 0.786
+   "t": 3.05,
+   "util": 0.778
   },
   {
    "a": "bm_sis_R",
    "b": "bb_sis_R",
    "role": "sis",
    "d": 38.1,
-   "t": 2.41,
-   "util": 0.95
+   "t": 3.05,
+   "util": 0.954
   },
   {
    "a": "mh_lo_L",
@@ -1442,7 +1477,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.639
+   "util": 0.576
   },
   {
    "a": "mh_lo_R",
@@ -1450,23 +1485,23 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.629
+   "util": 0.594
   },
   {
    "a": "bm_lo_L",
    "b": "bb_lo_L",
    "role": "other",
-   "d": 25.4,
-   "t": 2.41,
-   "util": 0.641
+   "d": 38.1,
+   "t": 2.11,
+   "util": 0.836
   },
   {
    "a": "bm_lo_R",
    "b": "bb_lo_R",
    "role": "other",
-   "d": 25.4,
-   "t": 2.41,
-   "util": 0.528
+   "d": 38.1,
+   "t": 2.11,
+   "util": 0.846
   },
   {
    "a": "bm_lo_L",
@@ -1474,7 +1509,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.183
+   "util": 0.478
   },
   {
    "a": "bm_lo_R",
@@ -1482,7 +1517,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.25
+   "util": 0.605
   },
   {
    "a": "bm_sis_L",
@@ -1490,7 +1525,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.459
+   "util": 0.518
   },
   {
    "a": "bm_sis_R",
@@ -1498,7 +1533,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.61
+   "util": 0.689
   },
   {
    "a": "bb_lo_L",
@@ -1506,7 +1541,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.428
+   "util": 0.439
   },
   {
    "a": "bb_lo_R",
@@ -1514,7 +1549,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.233
+   "util": 0.265
   },
   {
    "a": "bb_sis_L",
@@ -1522,7 +1557,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.166
+   "util": 0.158
   },
   {
    "a": "bb_sis_R",
@@ -1530,7 +1565,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.169
+   "util": 0.162
   },
   {
    "a": "mh_lo_L",
@@ -1538,7 +1573,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.42
+   "util": 0.341
   },
   {
    "a": "mh_lo_R",
@@ -1546,7 +1581,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.494
+   "util": 0.428
   },
   {
    "a": "bm_sis_L",
@@ -1554,7 +1589,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.21
+   "util": 0.138
   },
   {
    "a": "bm_sis_R",
@@ -1562,7 +1597,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.265
+   "util": 0.225
   },
   {
    "a": "mh_sis_L",
@@ -1570,7 +1605,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.42
+   "util": 0.405
   },
   {
    "a": "mh_sis_R",
@@ -1578,7 +1613,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.385
+   "util": 0.351
   },
   {
    "a": "bm_hi_L",
@@ -1586,7 +1621,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 2.41,
-   "util": 0.646
+   "util": 0.607
   },
   {
    "a": "bm_hi_R",
@@ -1594,7 +1629,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 2.41,
-   "util": 0.697
+   "util": 0.654
   },
   {
    "a": "bb_lo_L",
@@ -1602,7 +1637,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.167
+   "util": 0.1
   },
   {
    "a": "bb_hi_L",
@@ -1610,7 +1645,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.248
+   "util": 0.251
   },
   {
    "a": "bb_sis_L",
@@ -1618,7 +1653,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.277
+   "util": 0.265
   },
   {
    "a": "mh_lo_L",
@@ -1626,7 +1661,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.363
+   "util": 0.181
   },
   {
    "a": "bb_lo_L",
@@ -1634,7 +1669,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.333
+   "util": 0.234
   },
   {
    "a": "bb_lo_R",
@@ -1642,23 +1677,23 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.178
+   "util": 0.069
   },
   {
    "a": "bb_c_L",
    "b": "du_f_L",
    "role": "other",
-   "d": 25.4,
-   "t": 2.11,
-   "util": 0.568
+   "d": 31.75,
+   "t": 1.65,
+   "util": 0.652
   },
   {
    "a": "bb_c_R",
    "b": "du_f_R",
    "role": "other",
-   "d": 25.4,
-   "t": 2.11,
-   "util": 0.514
+   "d": 31.75,
+   "t": 1.65,
+   "util": 0.624
   },
   {
    "a": "bb_sis_L",
@@ -1666,7 +1701,7 @@ const D = {
    "role": "other",
    "d": 44.45,
    "t": 3.05,
-   "util": 0.861
+   "util": 0.87
   },
   {
    "a": "bb_sis_R",
@@ -1674,31 +1709,31 @@ const D = {
    "role": "other",
    "d": 44.45,
    "t": 3.05,
-   "util": 0.965
+   "util": 0.987
   },
   {
    "a": "du_f_L",
    "b": "du_f_R",
    "role": "other",
    "d": 38.1,
-   "t": 3.05,
-   "util": 0.87
+   "t": 2.11,
+   "util": 0.923
   },
   {
    "a": "bb_lo_L",
    "b": "bb_c_L",
    "role": "other",
-   "d": 25.4,
-   "t": 2.11,
-   "util": 0.447
+   "d": 31.75,
+   "t": 1.65,
+   "util": 0.835
   },
   {
    "a": "bb_lo_R",
    "b": "bb_c_R",
    "role": "other",
-   "d": 25.4,
-   "t": 2.11,
-   "util": 0.405
+   "d": 31.75,
+   "t": 1.65,
+   "util": 0.793
   },
   {
    "a": "J_L",
@@ -1706,7 +1741,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.251
+   "util": 0.268
   },
   {
    "a": "J_R",
@@ -1714,7 +1749,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.244
+   "util": 0.263
   },
   {
    "a": "J_L",
@@ -1722,7 +1757,7 @@ const D = {
    "role": "other",
    "d": 31.75,
    "t": 2.11,
-   "util": 0.871
+   "util": 0.811
   },
   {
    "a": "J_R",
@@ -1730,7 +1765,7 @@ const D = {
    "role": "other",
    "d": 31.75,
    "t": 2.11,
-   "util": 0.723
+   "util": 0.663
   },
   {
    "a": "rk_lo_L",
@@ -1738,7 +1773,7 @@ const D = {
    "role": "other",
    "d": 31.75,
    "t": 1.65,
-   "util": 0.854
+   "util": 0.783
   },
   {
    "a": "rk_lo_R",
@@ -1746,7 +1781,7 @@ const D = {
    "role": "other",
    "d": 31.75,
    "t": 1.65,
-   "util": 0.581
+   "util": 0.51
   },
   {
    "a": "rn_lo_L",
@@ -1754,7 +1789,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.666
+   "util": 0.626
   },
   {
    "a": "rn_lo_R",
@@ -1762,7 +1797,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.482
+   "util": 0.442
   },
   {
    "a": "bb_hi_L",
@@ -1770,7 +1805,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.375
+   "util": 0.376
   },
   {
    "a": "bb_hi_R",
@@ -1786,7 +1821,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.278
+   "util": 0.264
   },
   {
    "a": "rk_hi_R",
@@ -1794,7 +1829,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.27
+   "util": 0.261
   },
   {
    "a": "rn_hi_L",
@@ -1802,7 +1837,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.264
+   "util": 0.255
   },
   {
    "a": "rn_hi_R",
@@ -1818,7 +1853,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.312
+   "util": 0.259
   },
   {
    "a": "K_R",
@@ -1826,7 +1861,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.504
+   "util": 0.515
   },
   {
    "a": "K_L",
@@ -1834,7 +1869,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.252
+   "util": 0.209
   },
   {
    "a": "K_R",
@@ -1842,7 +1877,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.468
+   "util": 0.471
   },
   {
    "a": "L_L",
@@ -1850,7 +1885,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.653
+   "util": 0.619
   },
   {
    "a": "L_R",
@@ -1858,7 +1893,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.647
+   "util": 0.614
   },
   {
    "a": "L_L",
@@ -1866,7 +1901,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.294
+   "util": 0.301
   },
   {
    "a": "L_R",
@@ -1874,7 +1909,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.294
+   "util": 0.301
   },
   {
    "a": "N_L",
@@ -1882,7 +1917,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.771
+   "util": 0.759
   },
   {
    "a": "N_R",
@@ -1890,7 +1925,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.739
+   "util": 0.728
   },
   {
    "a": "N_L",
@@ -1898,7 +1933,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.458
+   "util": 0.455
   },
   {
    "a": "N_R",
@@ -1906,7 +1941,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.459
+   "util": 0.456
   },
   {
    "a": "bb_sis_L",
@@ -1914,7 +1949,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.382
+   "util": 0.394
   },
   {
    "a": "bb_sis_R",
@@ -1922,23 +1957,23 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.386
+   "util": 0.384
   },
   {
    "a": "bb_sis_L",
    "b": "rk_hi_L",
    "role": "other",
-   "d": 31.75,
-   "t": 2.11,
-   "util": 0.755
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.614
   },
   {
    "a": "bb_sis_R",
    "b": "rk_hi_R",
    "role": "other",
-   "d": 31.75,
-   "t": 2.11,
-   "util": 0.836
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.689
   },
   {
    "a": "rk_lo_L",
@@ -1946,7 +1981,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.244
+   "util": 0.225
   },
   {
    "a": "rk_lo_R",
@@ -1954,7 +1989,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.275
+   "util": 0.258
   },
   {
    "a": "rn_lo_L",
@@ -1962,7 +1997,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.153
+   "util": 0.149
   },
   {
    "a": "rn_lo_R",
@@ -1970,7 +2005,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.24
+   "util": 0.241
   },
   {
    "a": "tail_lo_L",
@@ -1978,7 +2013,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.186
+   "util": 0.174
   },
   {
    "a": "tail_lo_R",
@@ -1986,7 +2021,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.101
+   "util": 0.091
   },
   {
    "a": "J_L",
@@ -1994,7 +2029,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 2.11,
-   "util": 0.738
+   "util": 0.889
   },
   {
    "a": "J_R",
@@ -2002,7 +2037,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 2.11,
-   "util": 0.474
+   "util": 0.658
   },
   {
    "a": "L_L",
@@ -2010,7 +2045,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.272
+   "util": 0.248
   },
   {
    "a": "tail_lo_L",
@@ -2018,7 +2053,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.316
+   "util": 0.297
   },
   {
    "a": "tail_hi_L",
@@ -2026,15 +2061,15 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.214
+   "util": 0.207
   },
   {
    "a": "bb_c_L",
    "b": "bb_c_R",
    "role": "other",
-   "d": 25.4,
-   "t": 2.11,
-   "util": 0.456
+   "d": 31.75,
+   "t": 1.65,
+   "util": 0.525
   },
   {
    "a": "tail_lo_L",
@@ -2042,7 +2077,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.185
+   "util": 0.165
   },
   {
    "a": "tail_lo_R",
@@ -2050,7 +2085,7 @@ const D = {
    "role": "other",
    "d": 25.4,
    "t": 1.65,
-   "util": 0.198
+   "util": 0.181
   }
  ],
  "parts": [
@@ -2471,13 +2506,31 @@ const D = {
    "kg": 183.0,
    "color": "#c0392b",
    "lift": "yes, as one block or by section once the rear deck is off (sections unconfirmed)"
+  },
+  {
+   "name": "battery bay tray: 2 mm 5052-H32 sheet, bonded and riveted under the bay floor tubes",
+   "group": "tray",
+   "x": [
+    1347.0,
+    1953.3070549757297
+   ],
+   "y": [
+    -540.0,
+    540.0
+   ],
+   "z": [
+    54.3,
+    56.3
+   ],
+   "kg": 3.51,
+   "color": "#95a5a6"
   }
  ]
 };
 const ROLE = { hoop:["#c0392b","Main and front hoops"], brace:["#e67e22","Hoop braces"], sis:["#8e44ad","Side impact"], bulkhead:["#2471a3","Front bulkhead"],
   bh_support:["#5dade2","Bulkhead supports"], shoulder:["#d35400","Shoulder harness bar"], other:["#7f8c8d","Other frame tubes"] };
 const stats = [
-  ["Frame mass (est.)", `${D.frame_kg} kg`, `${D.tube_kg} kg of tube + 25% nodes`, ""],
+  ["Frame mass (est.)", `${D.frame_kg} kg`, `${D.tube_kg} kg of tube + 25% nodes` + (D.tray ? `; + ${D.tray.kg.toFixed(1)} kg bay tray` : ""), ""],
   ["Torsional stiffness", `${D.kt.toLocaleString()} N·m/°`, "target ≥ 3,500 (George); rigid joints in the model overstate it", D.kt >= 3500 ? "ok" : "bad"],
   (() => { const w = Math.max(D.peaks.bump_3g, D.peaks["brake_1.2g"], D.peaks["corner_1.2g"], D.peaks["brake+corner"]);
     return ["Worst driving load", `${w} MPa`, `${(180/w).toFixed(1)}× under welded yield (180), ${(305/w).toFixed(1)}× under tube yield`, "ok"]; })(),

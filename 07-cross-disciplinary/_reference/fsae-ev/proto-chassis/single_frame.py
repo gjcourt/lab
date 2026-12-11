@@ -75,6 +75,17 @@ X_BB = VOLT["x"][1] + 26  # rear bay bulkhead, centred in the 52 mm gap between 
 X_BM = (VOLT["x"][0] + VOLT["x"][1]) / 2  # mid bay station
 Z_SIS = 360.0  # upper side impact member (FSAE: ~265-320 mm above the lowest frame point; here ~290)
 Z_SH = 650.0  # shoulder harness bar and battery bay top rail (above the block top 542)
+
+# --- battery bay tray (George, 2026-12-11: 2 mm 5052 sheet, bonded and riveted under the floor tubes) -----
+# Modelled as two shear panels (main hoop to mid bay, mid bay to bay bulkhead), each stood in for by an
+# equivalent pin-ended X of the same shear stiffness: A = G t L^3 / (2 E a b). Panel shear stress comes
+# from the corner displacements. The pack still lifts out the top; the tray is fixed.
+TRAY = dict(t=2.0, E=70.0e3, G=26.0e3, nu=0.33, rho=2.68e-6, tau_y=110.0, edge_k=5.35,  # 5052-H32 (shear yield est.)
+            build="2 mm 5052-H32 sheet, bonded and riveted under the bay floor tubes")
+_TRAY_Z1 = LO - 25.4 / 2  # against the underside of the floor tubes
+PARTS.append(dict(name=f"battery bay tray: {TRAY['build']}", group="tray", x=[X_MH, X_BB], y=[-MH_Y, MH_Y],
+                  z=[_TRAY_Z1 - TRAY["t"], _TRAY_Z1], kg=round((X_BB - X_MH) * 2 * MH_Y * TRAY["t"] * TRAY["rho"], 2),
+                  color="#95a5a6"))
 Z_FW = {-65.0: 360.0, 250.0: 360.0}  # straight lower crash rail at y 300, outboard of the legs  # footwell floor ties: over the crossmember top, under the legs
 
 
@@ -344,6 +355,110 @@ ALLOW = {"bump_3g": rf.SY_WELD, "corner_1.2g": rf.SY_WELD, "brake_1.2g": rf.SY_W
          "crash_front": 305.0}  # running cases at welded yield (180 MPa: 1.7x to the tube's 305 MPa); crash at tube yield
 
 
+def tray_panels(idx):
+    """Bay floor panels as corner node lists (p0 left front, p1 left rear, p2 right rear, p3 right front)."""
+    if not VARIANT.get("bay_tray", True):
+        return []
+    st = ("mh_lo", "bm_lo", "bb_lo")
+    return [[idx[a + "_L"], idx[b + "_L"], idx[b + "_R"], idx[a + "_R"]] for a, b in zip(st, st[1:])]
+
+
+def tray_truss(xyz0, panels):
+    """Equivalent X diagonals (i, j, EA) for each shear panel."""
+    out = []
+    for p0, p1, p2, p3 in panels:
+        a = abs(xyz0[p1][0] - xyz0[p0][0])
+        b = abs(xyz0[p0][1] - xyz0[p3][1])
+        L = math.hypot(a, b)
+        ea = TRAY["G"] * TRAY["t"] * L**3 / (2 * a * b)  # E x A_eq
+        out += [(p0, p2, ea), (p1, p3, ea)]
+    return out
+
+
+def tray_tau(xyz0, panels, u):
+    """Mean in-plane shear stress (MPa) in each panel from its corner displacements."""
+    out = []
+    for p0, p1, p2, p3 in panels:
+        ux = lambda k: u[6 * k]
+        uy = lambda k: u[6 * k + 1]
+        a = xyz0[p1][0] - xyz0[p0][0]
+        b = xyz0[p0][1] - xyz0[p3][1]
+        dudy = ((ux(p0) - ux(p3)) + (ux(p1) - ux(p2))) / (2 * b)
+        dvdx = ((uy(p1) - uy(p0)) + (uy(p2) - uy(p3))) / (2 * a)
+        out.append(TRAY["G"] * (dudy + dvdx))
+    return out
+
+
+def tray_tau_cr(xyz0, panel):
+    """Elastic shear buckling stress of a panel, edges simply supported (conservative for riveted edges)."""
+    p0, p1, _, p3 = panel
+    a = abs(xyz0[p1][0] - xyz0[p0][0])
+    b = abs(xyz0[p0][1] - xyz0[p3][1])
+    s, l = min(a, b), max(a, b)
+    ks = TRAY["edge_k"] + 4 * (s / l) ** 2
+    return ks * math.pi**2 * TRAY["E"] / (12 * (1 - TRAY["nu"] ** 2)) * (TRAY["t"] / s) ** 2
+
+
+def tray_area(xyz0, panels):
+    return sum(abs(xyz0[p1][0] - xyz0[p0][0]) * abs(xyz0[p0][1] - xyz0[p3][1]) for p0, p1, _, p3 in panels)
+
+
+def solve(xyz, elems, sizes, loads, fixed, truss=()):
+    """road_fea.solve plus pin-ended truss members (the tray's equivalent diagonals)."""
+    if not truss:
+        return rf.solve(xyz, elems, sizes, loads, fixed)
+    import scipy.sparse as sp
+    extra = []
+    for i, j, ea in truss:
+        d = xyz[j] - xyz[i]
+        L = np.linalg.norm(d)
+        extra.append((i, j, ea / L * np.outer(d / L, d / L)))
+    ndof = 6 * len(xyz)
+    rows, cols, vals = [], [], []
+    for i, j, k3 in extra:
+        for (r0, c0, sg) in ((i, i, 1), (j, j, 1), (i, j, -1), (j, i, -1)):
+            for r_ in range(3):
+                for c_ in range(3):
+                    rows.append(6 * r0 + r_)
+                    cols.append(6 * c0 + c_)
+                    vals.append(sg * k3[r_, c_])
+    Kt = sp.coo_matrix((vals, (rows, cols)), shape=(ndof, ndof)).tocsr()
+    return _solve_with(xyz, elems, sizes, loads, fixed, Kt)
+
+
+def _solve_with(xyz, elems, sizes, loads, fixed, Kextra):
+    from scipy.sparse import coo_matrix, identity
+    from scipy.sparse.linalg import spsolve
+    from frame_fea import k_local, local_frame
+    ndof = 6 * len(xyz)
+    rows, cols, vals, cache = [], [], [], []
+    for i, j, m, _, _ in elems:
+        a, inertia, _ = rf.section(sizes[m])
+        R, L = local_frame(xyz[i], xyz[j])
+        T = np.kron(np.eye(4), R)
+        kl = k_local(a, inertia, L)
+        dofs = np.r_[6 * i : 6 * i + 6, 6 * j : 6 * j + 6]
+        rows.append(np.repeat(dofs, 12))
+        cols.append(np.tile(dofs, 12))
+        vals.append((T.T @ kl @ T).ravel())
+        cache.append((T, kl, dofs))
+    K = coo_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(ndof, ndof)).tocsr() + Kextra
+    F = np.zeros(ndof)
+    for n_, v in loads.items():
+        F[6 * n_ : 6 * n_ + 3] += v
+    fix = sorted({6 * n_ + d for n_, ds in fixed.items() for d in ds})
+    free = np.setdiff1d(np.arange(ndof), fix)
+    Kff = K[free][:, free] + 1e-6 * identity(len(free), format="csr")
+    u = np.zeros(ndof)
+    u[free] = spsolve(Kff.tocsc(), F[free])
+    st = []
+    for (i, j, m, ei, ej), (T, kl, dofs) in zip(elems, cache):
+        fl = kl @ (T @ u[dofs])
+        a, _, z = rf.section(sizes[m])
+        st.append((abs(fl[0]) / a + math.hypot(fl[4], fl[5]) / z, abs(fl[6]) / a + math.hypot(fl[10], fl[11]) / z, ei, ej, m))
+    return u, st
+
+
 def analyse(sizes, verbose=False):
     n, M = geometry()
     xyz0, idx, members, roles = expand(n, M)
@@ -351,17 +466,21 @@ def analyse(sizes, verbose=False):
     masses = lumps(xyz0, idx)
     cases, m_tot = load_cases(xyz, idx, masses)
     support = {idx["J_L"]: (0, 1, 2), idx["J_R"]: (0, 2), idx["C_L"]: (2,)}
-    res, buck = {}, {}
+    panels = tray_panels(idx)
+    truss = tray_truss(xyz0, panels)
+    res, buck, tray = {}, {}, {}
     for name, loads in cases.items():
-        u_c, st = rf.solve(xyz, elems, sizes, loads, support)
+        u_c, st = solve(xyz, elems, sizes, loads, support, truss)
         res[name] = st
+        tray[name] = [round(abs(t), 1) for t in tray_tau(xyz0, panels, u_c)]
         for m, n_c in axial_compression(xyz, elems, sizes, u_c).items():  # buckling, as a utilisation
             b = n_c / (buckling_load(sizes[m], np.linalg.norm(xyz0[members[m][1]] - xyz0[members[m][0]])) / BUCKLE_SF[name])
             buck[m] = max(buck.get(m, 0), b)
     yd = nd_point("D")[1]
     tl = {idx["D_L"]: np.array([0, 0, 1000e3 / (2 * yd)]), idx["D_R"]: np.array([0, 0, -1000e3 / (2 * yd)])}
     fixed = {idx[k + s]: (0, 1, 2) for k in ("J", "K", "N") for s in ("_L", "_R")}
-    u, _ = rf.solve(xyz, elems, sizes, tl, fixed)
+    u, _ = solve(xyz, elems, sizes, tl, fixed, truss)
+    tray["torsion_1kNm"] = [round(abs(t), 1) for t in tray_tau(xyz0, panels, u)]
     dz = u[6 * idx["D_L"] + 2] - u[6 * idx["D_R"] + 2]
     kt = 1000 / math.degrees(math.atan(dz / (2 * yd)))
     util, crash_other = {}, {}
@@ -375,7 +494,9 @@ def analyse(sizes, verbose=False):
     for m, b in buck.items():
         util[m] = max(util.get(m, 0), b)
     return dict(n=n, M=M, xyz0=xyz0, idx=idx, members=members, roles=roles, sizes=sizes, res=res, util=util,
-                mass=rf.mass_of(xyz, elems, sizes), kt=kt, m_tot=m_tot, crash_other=crash_other, buck=buck)
+                mass=rf.mass_of(xyz, elems, sizes), kt=kt, m_tot=m_tot, crash_other=crash_other, buck=buck,
+                tray=dict(tau=tray, tau_cr=[round(tray_tau_cr(xyz0, p_), 1) for p_ in panels],
+                          kg=round(tray_area(xyz0, panels) * TRAY["t"] * TRAY["rho"], 2), build=TRAY["build"]) if panels else None)
 
 
 # --- buckling: each member as a column between its end nodes (Johnson below the Euler transition) ------
@@ -511,6 +632,11 @@ def main():
         print(f"  {name:13s} peak {pk:5.0f} MPa (allow {ALLOW[name]:.0f})")
     print("tube schedule (m):", {k: round(v, 1) for k, v in sorted(sched.items())})
     print("worst members:", [(names[members[m][0]], names[members[m][1]], roles[m], f"{sizes[m][0]}x{sizes[m][1]}", round(u, 2)) for m, u in worst])
+    if out["tray"]:
+        tr = out["tray"]
+        worst = max(max(v) for v in tr["tau"].values())
+        print(f"bay tray: {tr['build']}, {tr['kg']} kg; worst panel shear {worst:.1f} MPa "
+              f"(buckles at {min(tr['tau_cr']):.1f}, edges simply supported)")
     print("clashes:", ck["clash"] or "none")
     co = sorted(out["crash_other"].items(), key=lambda kv: -kv[1])[:5]
     print("crash case, members not sized for it (util vs tube yield):", [(names[members[m][0]], names[members[m][1]], round(u, 2)) for m, u in co])
@@ -520,7 +646,7 @@ def main():
           f"{CRASH['crush_mm']:.0f} mm crush at {G_MEAN:.1f} g mean ({CRASH['force_mean_N'] / 1000:.0f} kN), frame designed for {CRASH['force_N'] / 1000:.0f} kN")
     data = dict(
         layout="B-V", wheelbase=WB, kt=round(out["kt"]), tube_kg=round(out["mass"], 1), frame_kg=round(out["mass"] * 1.25),
-        mh_top_z=Z_MH_TOP, helmet_gap=ck["helmet_gap"], crash=CRASH,
+        mh_top_z=Z_MH_TOP, helmet_gap=ck["helmet_gap"], crash=CRASH, tray=out["tray"], tray_clearance=round(PARTS[-1]["z"][0] if PARTS[-1]["group"] == "tray" else 0, 1),
         peaks={k: round(max(max(a, b) for a, b, *_ in st)) for k, st in out["res"].items()}, allow=ALLOW,
         schedule={k: round(v, 2) for k, v in sched.items()}, clashes=ck["clash"], lift_hits=ck["lift_hits"],
         crash_other_max=round(max(out["crash_other"].values(), default=0), 2),

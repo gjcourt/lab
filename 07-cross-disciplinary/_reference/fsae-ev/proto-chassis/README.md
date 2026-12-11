@@ -726,6 +726,17 @@ it is kept out of the weight pass. The frame re-sizes to 86.5 kg of tube (+0.5 k
 unchanged at ~4,190 N·m/° and the diagonal runs at 0.36 of its stress limit. The pack tray that
 closes the bay is still to be designed.
 
+**Battery bay tray (2026-12-11).** George chose 2 mm 5052-H32 sheet, bonded and riveted under the
+bay floor tubes (over a honeycomb panel, steel sheet or a bolted cover), 3.5 kg. The pack still
+lifts out the top. `single_frame.py` models it as two shear panels (main hoop to mid bay, mid bay to
+bay bulkhead), each replaced by a pin-ended X of the same shear stiffness (A = G t L³ / 2 E a b),
+and reads the panel shear from the corner displacements. Result (est.): torsion 4,191 → 4,198 N·m/°,
+worst panel shear 0.6 MPa against 14.4 MPa elastic shear buckling (edges simply supported). Torsion
+goes round the bay's walls and bulkheads, not across its floor, which is also why the diagonal added
+nothing. The tray's job is to close and protect the bay. Not checked: a ground strike or the pack
+dropping onto the tray. The tray's underside is ~54 mm above the ground at the estimated ride
+height.
+
 - **Not modelled after the pass:** the pedal box, steering column and seat mounts. The footwell and
   front hoop floor ties that went may come back as their mounts.
 
