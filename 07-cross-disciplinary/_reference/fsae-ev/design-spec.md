@@ -490,9 +490,11 @@ George decides these; the spec does not assume an answer.
   given that 16 modules weigh ~400 kg (~25 kg each), against a single-seater's ~300–340 kg drafts
   0–3 target, George chose to keep the 16 modules over a used plug-in-hybrid 96s pack, a pack built
   from new cells, or a lower voltage. Consequence (est.): car mass roughly doubles from the drafts
-  0–3 figure, so R4, the frame sizing, brakes and suspension loads need redoing. Still to decide,
-  one at a time: suspension donor (keep MX-5 ND parts or FSAE-style custom), wheel size, where the
-  16 modules go, run time (R2 returns to 30/60 min?), venues and transport (R8), and budget (R10).
+  0–3 figure, so R4, the frame sizing, brakes and suspension loads need redoing. **Suspension
+  (2026-12-11, George): keep the MX-5 ND parts (D15)**, ND subframes, uprights, hubs and brakes, 17"
+  wheels, ~1.5 m track, over FSAE-style custom arms or custom arms on ND corners; the ND is sized
+  for ~1,050 kg. Still to decide, one at a time: where the 16 modules go, run time (R2 returns to
+  30/60 min?), venues and transport (R8), and budget (R10).
 
 ## References to gather (Phase 0)
 
