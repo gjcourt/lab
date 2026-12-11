@@ -107,14 +107,14 @@ checked against FMVSS 108 and the CVC before parts are bought.
   to shake at speed. The CVC needs a left outside mirror plus one more (to verify); an open car has
   no inside mirror, so that means both sides.
 
-**Electrics:** about 12 V LED loads, a few amps in all. A stalk or panel switch for blinkers and a
-hazard switch, a flasher (or the VCU or power module doing it), the brake-light switch shared with
-the brake pressure sensor that feeds the BSPD, and a headlamp relay. Wiring comes with the LV
-harness (section 7).
+**Electrics:** about 12 V LED loads, a few amps in all. A dash switch panel for blinkers, hazards
+and headlamps, the VCU or power module as the flasher, the brake-light switch shared with the brake
+pressure sensor that feeds the BSPD, and a headlamp relay. Wiring comes with the LV harness (section
+7).
 
 **Mass (est.):** ~4–6 kg for the lamps, mirrors, brackets and wiring.
 
-**Decisions to ask, one at a time:**
+**Decisions (all three closed 2026-12-11):**
 
 1. ~~Lamp source~~ **decided (George, 2026-12-11): universal DOT LED lamps** (kit-car or motorcycle
    units) on frame brackets, not donor lamps. They don't wait on the body and are easy to keep in
@@ -123,7 +123,9 @@ harness (section 7).
 2. ~~Mirror type~~ **decided (George, 2026-12-11): race-style mirrors on stalks**, one each side,
    clamped stiffly near the front hoop. Choose glass big enough to give the rear view the CVC
    requires (distance to verify), mounted where the rear tyres don't block it.
-3. Switchgear: a donor steering-column stalk, a switch panel, or buttons on the wheel.
+3. ~~Switchgear~~ **decided (George, 2026-12-11): a dash switch panel** (blinker, hazard, headlamp,
+   high beam). The VCU or power module flashes the lamps and times blinkers out, so nothing crosses
+   the quick-release wheel. Wheel buttons could be added later.
 
 ### 9. Body
 
