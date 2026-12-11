@@ -1,0 +1,210 @@
+<title>Racer Battery Layouts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: drafting-table page. Comparison table first (the decision), 3-D model under it, notes last. */
+:root {
+  --bg: #eef1f4; --panel: #ffffff; --fg: #17202a; --muted: #5d6d7e; --line: #cfd8e1;
+  --accent: #c0392b; --good: #1e8449; --canvas: #f7f9fb;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11161c; --panel: #19212a; --fg: #e5ebf1; --muted: #93a4b5; --line: #2c3a47;
+  --accent: #e5604f; --good: #52be80; --canvas: #0d1217; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11161c; --panel: #19212a; --fg: #e5ebf1; --muted: #93a4b5; --line: #2c3a47;
+  --accent: #e5604f; --good: #52be80; --canvas: #0d1217; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 18px; }
+h1 { font-size: 1.6rem; margin: 0; font-weight: 600; text-wrap: balance; }
+.lede { margin: 4px 0 0; color: var(--muted); max-width: 70ch; }
+.eyebrow { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tablebox { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 12px; text-align: right; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; color: var(--muted); font-weight: 400; }
+thead th { font-weight: 600; vertical-align: bottom; }
+thead th small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
+tbody tr:last-child td { border-bottom: 0; }
+td.best { color: var(--good); font-weight: 600; }
+td.text { text-align: left; font-size: .88rem; max-width: 260px; }
+td.warn { color: var(--accent); }
+.viewer { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.grp { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.grp > span { font-family: var(--mono); font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-right: 4px; }
+button, label.tog { font: inherit; font-size: .85rem; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--fg); color: var(--panel); border-color: var(--fg); }
+label.tog { display: inline-flex; gap: 6px; align-items: center; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stage { position: relative; height: min(62vh, 560px); background: var(--canvas); }
+.stage canvas { display: block; width: 100%; height: 100%; }
+.tag { position: absolute; transform: translate(-50%, -100%); pointer-events: none; font-family: var(--mono); font-size: .78rem;
+  background: var(--panel); border: 1px solid var(--line); padding: 2px 6px; border-radius: 3px; white-space: nowrap; }
+.tip { position: absolute; pointer-events: none; background: var(--fg); color: var(--panel); font-size: .8rem; padding: 4px 8px; border-radius: 3px; max-width: 280px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 8px 12px; border-top: 1px solid var(--line); font-size: .82rem; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.notes { display: grid; gap: 6px; color: var(--muted); font-size: .88rem; max-width: 80ch; }
+.notes p { margin: 0; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">07-011 · single-seat racer · D22</div>
+    <h1>Where do 16 Tesla modules go?</h1>
+    <p class="lede">Three layouts for the ~400 V pack (16 Model S modules, 400 kg) on MX-5 ND suspension. Boxes for the big masses only. Every mass marked est. is an estimate, and the frame is a placeholder, so read differences of a few percent as a tie.</p>
+  </header>
+
+  <div class="tablebox"><table id="cmp"></table></div>
+
+  <section class="viewer" aria-label="3-D comparison">
+    <div class="bar">
+      <div class="grp" role="group" aria-label="Camera"><span>View</span>
+        <button data-cam="iso" aria-pressed="true">¾</button><button data-cam="side">Side</button><button data-cam="top">Top</button><button data-cam="front">Front</button>
+      </div>
+      <div class="grp" role="group" aria-label="Show"><span>Show</span>
+        <label class="tog"><input type="checkbox" id="t-driver" checked> Driver</label>
+        <label class="tog"><input type="checkbox" id="t-frame" checked> Frame outline</label>
+        <label class="tog"><input type="checkbox" id="t-body"> Body outline</label>
+      </div>
+    </div>
+    <div class="stage" id="stage"><div class="tip" id="tip" hidden></div></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <div class="notes">
+    <p><b>Lift-out:</b> A and B lift every module straight up once a panel is off. C's four under-seat modules need the seat and cockpit floor out first.</p>
+    <p><b>Side impacts:</b> in A and C the battery is the side zone, with only the pod skin and one tube outside it. B keeps the battery inside the frame behind the driver.</p>
+    <p><b>Not modelled yet:</b> real frame tubes and their mass, drive unit size and mass (unconfirmed), brake and cooling lines, the driver's kinematic model from drafts 0–3. Source: proto-chassis/single_layouts.py.</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const DATA = [{"key":"A","title":"Side pods","wheelbase":2109,"length":3019,"width":1710,"body_width":1339,"car_kg":828,"with_driver_kg":928,"front_pct":46,"rear_pct":54,"cg_z":302,"cg_z_car":289,"battery_cg_z":251,"frame_kg":93.3,"lift":["yes, straight up once the pod top is off"],"side_zone":"battery","parts":[{"name":"17\" wheel + tyre (ND)","group":"wheel","wheel":true,"x":[-309,309],"y":[645,850],"z":[0,618],"kg":17.0,"color":"#222"},{"name":"17\" wheel + tyre (ND)","group":"wheel","wheel":true,"x":[-309,309],"y":[-850,-645],"z":[0,618],"kg":17.0,"color":"#222"},{"name":"17\" wheel + tyre (ND)","group":"wheel","wheel":true,"x":[1800,2418],"y":[650,855],"z":[0,618],"kg":17.0,"color":"#222"},{"name":"17\" wheel + tyre (ND)","group":"wheel","wheel":true,"x":[1800,2418],"y":[-855,-650],"z":[0,618],"kg":17.0,"color":"#222"},{"name":"ND front subframe + suspension + brakes + rack (donor, est.)","group":"chassis","x":[-250,250],"y":[-560,560],"z":[120,420],"kg":60.0,"color":"#2980b9","lift":null},{"name":"ND rear subframe + suspension + brakes (donor, est.)","group":"chassis","x":[1859,2359],"y":[-560,560],"z":[120,420],"kg":50.0,"color":"#2980b9","lift":null},{"name":"Tesla small drive unit (est. size + mass)","group":"drive","x":[1779,2229],"y":[-310,310],"z":[144,524],"kg":75.0,"color":"#2c3e50","lift":null},{"name":"frame (placeholder, ~47 m of tube)","group":"frame","x":[-450,2509],"y":[-669,669],"z":[70,560],"kg":93.3,"color":"#e67e22","lift":null,"wire":true},{"name":"main hoop line","group":"frame","x":[1330,1360],"y":[-300,300],"z":[70,1045],"kg":0.0,"color":"#e67e22","lift":null,"wire":true},{"name":"body panels (est.)","group":"body","x":[-450,2509],"y":[-684,684],"z":[65,600],"kg":24.6,"color":"#bdc3c7","lift":null,"wire":true,"hidden":true},{"name":"HV box, BMS, DC-DC, 12 V, cooling (est.)","group":"chassis","x":[1989,2369],"y":[-250,250],"z":[470,600],"kg":45.0,"color":"#8e44ad","lift":null},{"name":"driver legs (6'2\", est.)","group":"driver","x":[90,950],"y":[-170,170],"z":[142,382],"kg":32.0,"color":"#f0b27a","lift":null},{"name":"driver torso","group":"driver","x":[800,1260],"y":[-230,230],"z":[122,742],"kg":60.0,"color":"#f0b27a","lift":null},{"name":"driver head + helmet","group":"driver","x":[790,1050],"y":[-130,130],"z":[705,985],"kg":8.0,"color":"#f5cba7","lift":null},{"name":"seat","group":"chassis","x":[820,1300],"y":[-280,280],"z":[107,132],"kg":12.0,"color":"#7f8c8d","lift":null},{"name":"side-pod module","group":"battery","x":[379,1044],"y":[342,644],"z":[82,161],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[1052,1718],"y":[342,644],"z":[82,161],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[379,1044],"y":[342,644],"z":[169,247],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[1052,1718],"y":[342,644],"z":[169,247],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[379,1044],"y":[342,644],"z":[255,334],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[1052,1718],"y":[342,644],"z":[255,334],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[379,1044],"y":[342,644],"z":[342,421],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[1052,1718],"y":[342,644],"z":[342,421],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[379,1044],"y":[-644,-342],"z":[82,161],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[1052,1718],"y":[-644,-342],"z":[82,161],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[379,1044],"y":[-644,-342],"z":[169,247],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[1052,1718],"y":[-644,-342],"z":[169,247],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[379,1044],"y":[-644,-342],"z":[255,334],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[1052,1718],"y":[-644,-342],"z":[255,334],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[379,1044],"y":[-644,-342],"z":[342,421],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[1052,1718],"y":[-644,-342],"z":[342,421],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"}]},{"key":"B","title":"Behind the driver","wheelbase":2385,"length":3295,"width":1710,"body_width":1389,"car_kg":840,"with_driver_kg":940,"front_pct":37,"rear_pct":63,"cg_z":302,"cg_z_car":290,"battery_cg_z":251,"frame_kg":102.5,"lift":["yes, straight up with the rear deck off"],"side_zone":"frame + air","parts":[{"name":"17\" wheel + tyre (ND)","group":"wheel","wheel":true,"x":[-309,309],"y":[645,850],"z":[0,618],"kg":17.0,"color":"#222"},{"name":"17\" wheel + tyre (ND)","group":"wheel","wheel":true,"x":[-309,309],"y":[-850,-645],"z":[0,618],"kg":17.0,"color":"#222"},{"name":"17\" wheel + tyre (ND)","group":"wheel","wheel":true,"x":[2076,2694],"y":[650,855],"z":[0,618],"kg":17.0,"color":"#222"},{"name":"17\" wheel + tyre (ND)","group":"wheel","wheel":true,"x":[2076,2694],"y":[-855,-650],"z":[0,618],"kg":17.0,"color":"#222"},{"name":"ND front subframe + suspension + brakes + rack (donor, est.)","group":"chassis","x":[-250,250],"y":[-560,560],"z":[120,420],"kg":60.0,"color":"#2980b9","lift":null},{"name":"ND rear subframe + suspension + brakes (donor, est.)","group":"chassis","x":[2135,2635],"y":[-560,560],"z":[120,420],"kg":50.0,"color":"#2980b9","lift":null},{"name":"Tesla small drive unit (est. size + mass)","group":"drive","x":[2055,2505],"y":[-310,310],"z":[144,524],"kg":75.0,"color":"#2c3e50","lift":null},{"name":"frame (placeholder, ~51 m of tube)","group":"frame","x":[-450,2785],"y":[-694,694],"z":[70,560],"kg":102.5,"color":"#e67e22","lift":null,"wire":true},{"name":"main hoop line","group":"frame","x":[1330,1360],"y":[-300,300],"z":[70,1045],"kg":0.0,"color":"#e67e22","lift":null,"wire":true},{"name":"body panels (est.)","group":"body","x":[-450,2785],"y":[-710,710],"z":[65,600],"kg":27.6,"color":"#bdc3c7","lift":null,"wire":true,"hidden":true},{"name":"HV box, BMS, DC-DC, 12 V, cooling (est.)","group":"chassis","x":[2265,2645],"y":[-250,250],"z":[470,600],"kg":45.0,"color":"#8e44ad","lift":null},{"name":"driver legs (6'2\", est.)","group":"driver","x":[90,950],"y":[-170,170],"z":[142,382],"kg":32.0,"color":"#f0b27a","lift":null},{"name":"driver torso","group":"driver","x":[800,1260],"y":[-230,230],"z":[122,742],"kg":60.0,"color":"#f0b27a","lift":null},{"name":"driver head + helmet","group":"driver","x":[790,1050],"y":[-130,130],"z":[705,985],"kg":8.0,"color":"#f5cba7","lift":null},{"name":"seat","group":"chassis","x":[820,1300],"y":[-280,280],"z":[107,132],"kg":12.0,"color":"#7f8c8d","lift":null},{"name":"rear-block module","group":"battery","x":[1390,1692],"y":[-670,-4],"z":[82,161],"kg":25.0,"color":"#c0392b","lift":"yes, straight up with the rear deck off"},{"name":"rear-block module","group":"battery","x":[1390,1692],"y":[4,670],"z":[82,161],"kg":25.0,"color":"#c0392b","lift":"yes, straight up with the rear deck off"},{"name":"rear-block module","group":"battery","x":[1700,2003],"y":[-670,-4],"z":[82,161],"kg":25.0,"color":"#c0392b","lift":"yes, straight up with the rear deck off"},{"name":"rear-block module","group":"battery","x":[1700,2003],"y":[4,670],"z":[82,161],"kg":25.0,"color":"#c0392b","lift":"yes, straight up with the rear deck off"},{"name":"rear-block module","group":"battery","x":[1390,1692],"y":[-670,-4],"z":[169,247],"kg":25.0,"color":"#c0392b","lift":"yes, straight up with the rear deck off"},{"name":"rear-block module","group":"battery","x":[1390,1692],"y":[4,670],"z":[169,247],"kg":25.0,"color":"#c0392b","lift":"yes, straight up with the rear deck off"},{"name":"rear-block module","group":"battery","x":[1700,2003],"y":[-670,-4],"z":[169,247],"kg":25.0,"color":"#c0392b","lift":"yes, straight up with the rear deck off"},{"name":"rear-block module","group":"battery","x":[1700,2003],"y":[4,670],"z":[169,247],"kg":25.0,"color":"#c0392b","lift":"yes, straight up with the rear deck off"},{"name":"rear-block module","group":"battery","x":[1390,1692],"y":[-670,-4],"z":[255,334],"kg":25.0,"color":"#c0392b","lift":"yes, straight up with the rear deck off"},{"name":"rear-block module","group":"battery","x":[1390,1692],"y":[4,670],"z":[255,334],"kg":25.0,"color":"#c0392b","lift":"yes, straight up with the rear deck off"},{"name":"rear-block module","group":"battery","x":[1700,2003],"y":[-670,-4],"z":[255,334],"kg":25.0,"color":"#c0392b","lift":"yes, straight up with the rear deck off"},{"name":"rear-block module","group":"battery","x":[1700,2003],"y":[4,670],"z":[255,334],"kg":25.0,"color":"#c0392b","lift":"yes, straight up with the rear deck off"},{"name":"rear-block module","group":"battery","x":[1390,1692],"y":[-670,-4],"z":[342,421],"kg":25.0,"color":"#c0392b","lift":"yes, straight up with the rear deck off"},{"name":"rear-block module","group":"battery","x":[1390,1692],"y":[4,670],"z":[342,421],"kg":25.0,"color":"#c0392b","lift":"yes, straight up with the rear deck off"},{"name":"rear-block module","group":"battery","x":[1700,2003],"y":[-670,-4],"z":[342,421],"kg":25.0,"color":"#c0392b","lift":"yes, straight up with the rear deck off"},{"name":"rear-block module","group":"battery","x":[1700,2003],"y":[4,670],"z":[342,421],"kg":25.0,"color":"#c0392b","lift":"yes, straight up with the rear deck off"}]},{"key":"C","title":"Under the driver + pods","wheelbase":2109,"length":3019,"width":1710,"body_width":1339,"car_kg":829,"with_driver_kg":929,"front_pct":48,"rear_pct":52,"cg_z":285,"cg_z_car":259,"battery_cg_z":186,"frame_kg":94.0,"lift":["no: the seat and cockpit floor come out first (or drop from below)","yes, straight up once the pod top is off"],"side_zone":"battery","parts":[{"name":"17\" wheel + tyre (ND)","group":"wheel","wheel":true,"x":[-309,309],"y":[645,850],"z":[0,618],"kg":17.0,"color":"#222"},{"name":"17\" wheel + tyre (ND)","group":"wheel","wheel":true,"x":[-309,309],"y":[-850,-645],"z":[0,618],"kg":17.0,"color":"#222"},{"name":"17\" wheel + tyre (ND)","group":"wheel","wheel":true,"x":[1800,2418],"y":[650,855],"z":[0,618],"kg":17.0,"color":"#222"},{"name":"17\" wheel + tyre (ND)","group":"wheel","wheel":true,"x":[1800,2418],"y":[-855,-650],"z":[0,618],"kg":17.0,"color":"#222"},{"name":"ND front subframe + suspension + brakes + rack (donor, est.)","group":"chassis","x":[-250,250],"y":[-560,560],"z":[120,420],"kg":60.0,"color":"#2980b9","lift":null},{"name":"ND rear subframe + suspension + brakes (donor, est.)","group":"chassis","x":[1859,2359],"y":[-560,560],"z":[120,420],"kg":50.0,"color":"#2980b9","lift":null},{"name":"Tesla small drive unit (est. size + mass)","group":"drive","x":[1779,2229],"y":[-310,310],"z":[144,524],"kg":75.0,"color":"#2c3e50","lift":null},{"name":"frame (placeholder, ~47 m of tube)","group":"frame","x":[-450,2509],"y":[-669,669],"z":[70,560],"kg":94.0,"color":"#e67e22","lift":null,"wire":true},{"name":"main hoop line","group":"frame","x":[1330,1360],"y":[-300,300],"z":[70,1134],"kg":0.0,"color":"#e67e22","lift":null,"wire":true},{"name":"body panels (est.)","group":"body","x":[-450,2509],"y":[-684,684],"z":[65,600],"kg":24.6,"color":"#bdc3c7","lift":null,"wire":true,"hidden":true},{"name":"HV box, BMS, DC-DC, 12 V, cooling (est.)","group":"chassis","x":[1989,2369],"y":[-250,250],"z":[470,600],"kg":45.0,"color":"#8e44ad","lift":null},{"name":"driver legs (6'2\", est.)","group":"driver","x":[90,950],"y":[-170,170],"z":[231,471],"kg":32.0,"color":"#f0b27a","lift":null},{"name":"driver torso","group":"driver","x":[800,1260],"y":[-230,230],"z":[211,831],"kg":60.0,"color":"#f0b27a","lift":null},{"name":"driver head + helmet","group":"driver","x":[790,1050],"y":[-130,130],"z":[794,1074],"kg":8.0,"color":"#f5cba7","lift":null},{"name":"seat","group":"chassis","x":[820,1300],"y":[-280,280],"z":[196,221],"kg":12.0,"color":"#7f8c8d","lift":null},{"name":"under-seat module","group":"battery","x":[-19,646],"y":[-306,-4],"z":[82,161],"kg":25.0,"color":"#c0392b","lift":"no: the seat and cockpit floor come out first (or drop from below)"},{"name":"under-seat module","group":"battery","x":[-19,646],"y":[4,306],"z":[82,161],"kg":25.0,"color":"#c0392b","lift":"no: the seat and cockpit floor come out first (or drop from below)"},{"name":"under-seat module","group":"battery","x":[654,1320],"y":[-306,-4],"z":[82,161],"kg":25.0,"color":"#c0392b","lift":"no: the seat and cockpit floor come out first (or drop from below)"},{"name":"under-seat module","group":"battery","x":[654,1320],"y":[4,306],"z":[82,161],"kg":25.0,"color":"#c0392b","lift":"no: the seat and cockpit floor come out first (or drop from below)"},{"name":"side-pod module","group":"battery","x":[379,1044],"y":[342,644],"z":[82,161],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[1052,1718],"y":[342,644],"z":[82,161],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[379,1044],"y":[342,644],"z":[169,247],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[1052,1718],"y":[342,644],"z":[169,247],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[379,1044],"y":[342,644],"z":[255,334],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[1052,1718],"y":[342,644],"z":[255,334],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[379,1044],"y":[-644,-342],"z":[82,161],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[1052,1718],"y":[-644,-342],"z":[82,161],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[379,1044],"y":[-644,-342],"z":[169,247],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[1052,1718],"y":[-644,-342],"z":[169,247],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[379,1044],"y":[-644,-342],"z":[255,334],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"},{"name":"side-pod module","group":"battery","x":[1052,1718],"y":[-644,-342],"z":[255,334],"kg":25.0,"color":"#c0392b","lift":"yes, straight up once the pod top is off"}]}];
+const GROUPS = { battery: ["#c0392b", "Battery module (25 kg)"], drive: ["#2c3e50", "Tesla drive unit (est.)"], chassis: ["#2980b9", "ND suspension, seat, HV box"],
+  driver: ["#e59866", "Driver, 6'2\" 100 kg (est.)"], wheel: ["#333333", "17\" wheel + tyre"], frame: ["#e67e22", "Frame outline (placeholder)"], body: ["#95a5a6", "Body outline"] };
+
+// ---- comparison table -------------------------------------------------------------
+const rows = [
+  ["Car mass (est.)", r => r.car_kg, "kg", "min"],
+  ["With driver", r => r.with_driver_kg, "kg", "min"],
+  ["Weight front / rear", r => `${r.front_pct} / ${r.rear_pct}`, "%", r => Math.abs(r.front_pct - 45)],
+  ["CG height, with driver", r => r.cg_z, "mm", "min"],
+  ["Battery CG height", r => r.battery_cg_z, "mm", "min"],
+  ["Wheelbase", r => r.wheelbase, "mm", null],
+  ["Length (est.)", r => r.length, "mm", "min"],
+  ["Frame width", r => r.body_width, "mm", "min"],
+  ["Modules lift out from above", r => r.lift.length === 1 ? "All 16" : "12 of 16", "", r => r.lift.length],
+  ["Side impact zone", r => r.side_zone === "battery" ? "Battery" : "Frame", "", r => r.side_zone === "battery" ? 1 : 0],
+];
+const t = document.getElementById("cmp");
+t.innerHTML = `<thead><tr><th></th>${DATA.map(r => `<th>${r.key}. ${r.title}<small>${r.key === "A" ? "8 per side, 4 high" : r.key === "B" ? "2 × 2 × 4 block" : "4 under seat + 6 per side"}</small></th>`).join("")}</tr></thead>`;
+const tb = document.createElement("tbody");
+for (const [label, f, unit, rule] of rows) {
+  const vals = DATA.map(f);
+  let best = new Set();
+  if (rule) {
+    const score = DATA.map(r => rule === "min" ? f(r) : rule(r));
+    const m = Math.min(...score);
+    if (score.some(s => s !== m)) score.forEach((s, i) => { if (s === m) best.add(i); });
+  }
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td>${label}${unit ? `, ${unit}` : ""}</td>` + vals.map((v, i) => `<td class="${best.has(i) ? "best" : ""}">${typeof v === "number" ? v.toLocaleString() : v}</td>`).join("");
+  tb.appendChild(tr);
+}
+t.appendChild(tb);
+
+document.getElementById("legend").innerHTML = Object.values(GROUPS).map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join("");
+
+// ---- 3-D ---------------------------------------------------------------------------
+const stage = document.getElementById("stage"), tip = document.getElementById("tip");
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 10, 60000);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.9));
+const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(-3000, 6000, 4000); scene.add(sun);
+
+const GAPZ = 2600; // spacing between the cars, mm
+const meshes = [], byGroup = {}, tags = [];
+const mx = Math.max(...DATA.map(r => r.wheelbase));
+DATA.forEach((r, i) => {
+  const car = new THREE.Group();
+  car.position.set(-r.wheelbase / 2, 0, (i - 1) * GAPZ);
+  scene.add(car);
+  for (const p of r.parts) {
+    const [x0, x1] = p.x, [y0, y1] = p.y, [z0, z1] = p.z;
+    const w = x1 - x0, h = z1 - z0, d = y1 - y0;
+    let obj;
+    if (p.wheel) {
+      const g = new THREE.CylinderGeometry(h / 2, h / 2, d, 32);
+      g.rotateX(Math.PI / 2);
+      obj = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x2a2a2a, roughness: .9 }));
+    } else if (p.wire) {
+      const g = new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, d));
+      obj = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: p.color, transparent: true, opacity: p.group === "body" ? .45 : .8 }));
+    } else {
+      obj = new THREE.Mesh(new THREE.BoxGeometry(w - 2, h - 2, d - 2), new THREE.MeshStandardMaterial({ color: p.color, roughness: .7 }));
+      if (p.group === "battery") {
+        const e = new THREE.LineSegments(new THREE.EdgesGeometry(obj.geometry), new THREE.LineBasicMaterial({ color: 0x5b1a12 }));
+        obj.add(e);
+      }
+    }
+    obj.position.set((x0 + x1) / 2, (z0 + z1) / 2, -(y0 + y1) / 2);
+    obj.userData = { name: p.name, kg: p.kg, lift: p.lift, layout: `${r.key}. ${r.title}` };
+    if (p.hidden) obj.visible = false;
+    car.add(obj);
+    if (!p.wire) meshes.push(obj);
+    (byGroup[p.group] ||= []).push(obj);
+  }
+  const el = document.createElement("div"); el.className = "tag"; el.textContent = `${r.key}. ${r.title}`; stage.appendChild(el);
+  tags.push({ el, pos: new THREE.Vector3(0, 1250, (i - 1) * GAPZ) });
+});
+const grid = new THREE.GridHelper(9000, 18, 0x9aa8b6, 0xc9d3dc); grid.material.transparent = true; grid.material.opacity = .35; scene.add(grid);
+
+const CAMS = { iso: [[-6800, 5200, 8400], [0, 300, 0]], side: [[0, 700, 12500], [0, 400, 0]], top: [[0, 12500, 1], [0, 0, 0]], front: [[-7500, 900, 0], [0, 400, 0]] };
+function setCam(k) {
+  const [p, t2] = CAMS[k]; camera.position.set(...p); controls.target.set(...t2); controls.update();
+  document.querySelectorAll("[data-cam]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cam === k)));
+}
+document.querySelectorAll("[data-cam]").forEach(b => b.addEventListener("click", () => setCam(b.dataset.cam)));
+setCam("iso");
+const vis = (g, on) => (byGroup[g] || []).forEach(o => o.visible = on);
+document.getElementById("t-driver").addEventListener("change", e => vis("driver", e.target.checked));
+document.getElementById("t-frame").addEventListener("change", e => vis("frame", e.target.checked));
+document.getElementById("t-body").addEventListener("change", e => vis("body", e.target.checked));
+
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+renderer.domElement.addEventListener("pointermove", e => {
+  const b = renderer.domElement.getBoundingClientRect();
+  mouse.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(meshes.filter(m => m.visible), false)[0];
+  if (hit) {
+    const u = hit.object.userData;
+    tip.hidden = false;
+    tip.innerHTML = `<b>${u.name}</b><br>${u.kg ? u.kg + " kg · " : ""}${u.layout}${u.lift ? `<br>Lift-out: ${u.lift}` : ""}`;
+    tip.style.left = Math.min(e.clientX - b.left + 12, b.width - 290) + "px"; tip.style.top = (e.clientY - b.top + 12) + "px";
+  } else tip.hidden = true;
+});
+renderer.domElement.addEventListener("pointerleave", () => tip.hidden = true);
+
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(stage); resize();
+const v = new THREE.Vector3();
+(function loop() {
+  controls.update(); renderer.render(scene, camera);
+  const w = stage.clientWidth, h = stage.clientHeight;
+  for (const tg of tags) { v.copy(tg.pos).project(camera); tg.el.style.left = ((v.x + 1) / 2 * w) + "px"; tg.el.style.top = ((1 - v.y) / 2 * h) + "px"; tg.el.hidden = v.z > 1; }
+  requestAnimationFrame(loop);
+})();
+</script>
