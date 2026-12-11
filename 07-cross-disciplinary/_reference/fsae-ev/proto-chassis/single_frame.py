@@ -1,0 +1,450 @@
+"""Single-seat racer: frame v5 around layout B-V2 (07-011, design-spec D22).
+
+George, 2026-12-11: single seat, Tesla small drive unit, Chevrolet Volt gen 2 pack behind the driver,
+HV box and cooling in the nose (B-V2), MX-5 ND subframes bolted in whole, driver's legs over the ND
+front crossmember. "We have to redesign the frame now."
+
+What this does:
+- builds a node/tube mild-steel space frame around the B-V2 packaging (out/single-layouts.json);
+- FSAE rules as the reference: main hoop, front hoop, main hoop braces, front bulkhead, side impact
+  structure, shoulder harness bar, firewall; rule minimum tube sizes as the floor (sizes as recalled
+  from the FSAE rules; check them against the current rulebook before buying tube);
+- puts the ND front (C, E, F, damper top D) and rear (J, K, N, damper top L) mount points on nodes,
+  using road_frame.py's ND underbody data, front points from the front axle, rear from the rear axle;
+- sizes tubes with road_fea's beam element and road_frame's load cases (3 g bump, 1.2 g cornering,
+  1.2 g braking, 0.9 g + 0.9 g) at the B-V2 masses, plus a frontal crash case;
+- checks torsional stiffness, the helmet's 50 mm under the hoop line, tube clashes with the packaged
+  parts and the ND front crossmember envelope, and that the Volt block lifts straight out;
+- writes out/single-frame.json for a three.js viewer.
+
+Limits: linear, rigid joints, no buckling, mounts as single nodes, masses lumped at nearby nodes,
+estimated ND crossmember envelope and drive unit size. A sizing pass, not a validation.
+
+Run: ~/.venvs/cadquery/bin/python single_frame.py
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+
+import road_fea as rf
+
+HERE = Path(__file__).parent
+LAYOUT = {r["key"]: r for r in json.loads((HERE / "out" / "single-layouts.json").read_text())}["B-V2"]
+PARTS = LAYOUT["parts"]
+WB = float(LAYOUT["wheelbase"])
+G = 9.81
+
+
+def part(prefix):
+    return next(p for p in PARTS if p["name"].startswith(prefix))
+
+
+VOLT = part("Chevy Volt")
+SDU = part("Tesla small drive unit")
+HELMET = part("driver head")
+
+# --- ND mount points (road_frame.py: ND Bodyshop Manual underbody dimensions; datum height est.) ----
+Z_DATUM = 110.0  # ND underbody datum above ground (est., as road_frame.py)
+ND_X = {"C": 358, "D": 423, "E": 481, "F": 788, "J": 2374, "K": 2564, "L": 2694, "N": 2868}
+ND_W = {"C": 787, "D": 1052, "E": 787, "F": 699, "J": 1040, "K": 864, "L": 1000, "N": 780}
+ND_Z = {"C": 206, "D": 571, "E": 172, "F": 124, "J": 23, "K": 231, "L": 519, "N": 185}
+ND_FRONT_AXLE, ND_WB = 423, 2310
+
+
+def nd_point(k):
+    x = ND_X[k] - ND_FRONT_AXLE if ND_X[k] <= 953 else WB + (ND_X[k] - (ND_FRONT_AXLE + ND_WB))
+    return (float(x), ND_W[k] / 2, ND_Z[k] + Z_DATUM)
+
+
+# --- Stations (mm; x rearward from the front axle, y left, z up) ----------------------------------
+LO = 69.0  # floor tube centreline: under the 70 mm tray line (est. track ride height)
+X_BH = -300.0  # front bulkhead: pedals ahead of the soles (sole x ~ -160)
+BH_Y, BH_LO, BH_HI = 300.0, 360.0, 700.0  # bulkhead opening; bottom edge clears the crossmember front
+X_FH, FH_TOP = 600.0, 700.0  # front hoop: behind the knees, over the thighs, above the steering wheel
+X_MH = float(LAYOUT["hoop_x"])  # main hoop, 465 mm behind the hip (draft 3)
+MH_Y = 540.0  # straight-sided main hoop as wide as the battery bay, so braces run outboard of the block
+X_BB = VOLT["x"][1] + 33  # rear bay bulkhead behind the Volt block
+X_BM = (VOLT["x"][0] + VOLT["x"][1]) / 2  # mid bay station
+Z_SIS = 360.0  # upper side impact member (FSAE: ~265-320 mm above the lowest frame point; here ~290)
+Z_SH = 650.0  # shoulder harness bar and battery bay top rail (above the block top 542)
+Z_FW = {-65.0: 360.0, 250.0: 360.0}  # straight lower crash rail at y 300, outboard of the legs  # footwell floor ties: over the crossmember top, under the legs
+
+
+def mh_top_z():
+    """Main hoop top: the helmet top must be >= 50 mm under the line from the front hoop top."""
+    hx = (HELMET["x"][0] + HELMET["x"][1]) / 2
+    need = HELMET["z"][1] + 50
+    frac = (hx - X_FH) / (X_MH - X_FH)
+    return math.ceil((FH_TOP + (need - FH_TOP) / frac) / 10) * 10
+
+
+Z_MH_TOP = mh_top_z()
+
+
+def geometry():
+    n = {k: nd_point(k) for k in ("C", "D", "E", "F", "J", "K", "L", "N")}
+    t = WB + 400.0  # tail
+    n.update({
+        # front bulkhead and attenuator mount face
+        "bh_lo": (X_BH, BH_Y, BH_LO), "bh_mid": (X_BH, BH_Y, 500.0), "bh_hi": (X_BH, BH_Y, BH_HI),
+        # front box: upper rail over the damper tops, footwell floor ties over the crossmember
+        "fu_D": (n["D"][0], 300.0, BH_HI), "fu_F": (n["F"][0], 290.0, BH_HI),  # straight upper crash rail
+        "fw1": (-65.0, 300.0, Z_FW[-65.0]), "fw2": (250.0, 300.0, Z_FW[250.0]),
+        "fw2x": (250.0, 300.0, 318.0),  # footwell cross tie under the legs, over the crossmember
+        # front hoop and side impact structure
+        "fl": (470.0, 340.0, LO), "fh_lo": (X_FH, 320.0, LO), "fh_sis": (X_FH, 320.0, Z_SIS), "fh_top": (X_FH, 250.0, FH_TOP),
+        "s_lo": ((X_FH + X_MH) / 2, 420.0, LO), "s_sis": ((X_FH + X_MH) / 2, 420.0, Z_SIS), "s_hi": ((X_FH + X_MH) / 2, 400.0, Z_SH),
+        # main hoop (straight sides at MH_Y), shoulder harness bar at Z_SH
+        "mh_lo": (X_MH, MH_Y, LO), "mh_sis": (X_MH, MH_Y, Z_SIS), "mh_sh": (X_MH, MH_Y, Z_SH), "mh_top": (X_MH, MH_Y, Z_MH_TOP),
+        # battery bay: side walls at MH_Y, open top over the block
+        "bm_lo": (X_BM, MH_Y, LO), "bm_sis": (X_BM, MH_Y, Z_SIS), "bm_hi": (X_BM, MH_Y, Z_SH),
+        "bb_lo": (X_BB, MH_Y, LO), "bb_sis": (X_BB, MH_Y, Z_SIS), "bb_hi": (X_BB, MH_Y, Z_SH),
+        "bb_c": (X_BB, 250.0, LO),  # rear bay floor, toward J
+        # rear box around the ND rear mounts and damper tops, behind the drive unit
+        "rk_lo": (n["K"][0], 440.0, 150.0), "rk_hi": (n["L"][0], 440.0, n["L"][2]),
+        "rn_lo": (n["N"][0], 420.0, 200.0), "rn_hi": (n["N"][0], 420.0, 600.0),
+        "tail_lo": (t, 380.0, 200.0), "tail_hi": (t, 380.0, 560.0),
+    })
+    M = []  # (a, b, kind, role); kind: "side" (each side), "cross" (a_L to a_R), "x" (a_L to b_R)
+
+    def side(role, *chain):
+        for a, b in zip(chain, chain[1:]):
+            M.append((a, b, "side", role))
+
+    def cross(role, *names):
+        for a in names:
+            M.append((a, a, "cross", role))
+
+    # front bulkhead (rule: bulkhead; X-braced plane), and its support back to the front hoop
+    side("bulkhead", "bh_lo", "bh_mid", "bh_hi")
+    cross("bulkhead", "bh_lo", "bh_hi")
+    M.append(("bh_lo", "bh_hi", "x", "bulkhead"))
+    side("bh_support", "bh_hi", "fu_D", "fu_F", "fh_top")
+    side("bh_support", "bh_lo", "C", "E", "F", "fl", "fh_lo")
+    side("bh_support", "bh_lo", "fw1", "fw2", "fh_sis")
+    side("other", "bh_mid", "fw1")
+    side("other", "fw2", "fw2x")
+    side("other", "E", "fw2x")
+    side("other", "C", "fw1")
+    side("other", "E", "fw2")
+    side("other", "F", "fw2")
+    side("other", "bh_mid", "fu_D")
+    # damper towers: D tied to the upper rail and the crossmember mounts
+    side("other", "D", "fu_D")
+    side("other", "D", "C")
+    side("other", "D", "E")
+    side("other", "D", "fu_F")
+    side("other", "fu_F", "F")
+    side("other", "fu_F", "fw2")
+    side("other", "fu_D", "fw1")
+    side("other", "fh_sis", "fl")
+    cross("other", "fw1", "fw2x", "fu_F")
+    # front hoop (rule: hoop) and its bracing forward to the bulkhead structure
+    side("hoop", "fh_lo", "fh_sis", "fh_top")
+    cross("hoop", "fh_top")
+    cross("other", "fh_lo")
+    # (no X in the front hoop plane: the legs pass through it)
+    # side impact structure: upper member, lower member, diagonal (rule: SIS)
+    side("sis", "fh_sis", "s_sis", "mh_sis")
+    side("sis", "fh_lo", "s_lo", "mh_lo")
+    side("sis", "fh_lo", "s_sis")
+    side("sis", "s_sis", "mh_lo")
+    # cockpit edge rail (front hoop top to the shoulder bar) and its posts
+    side("other", "fh_top", "s_hi", "mh_sh")
+    side("other", "s_sis", "s_hi")
+    side("other", "fh_sis", "s_hi")
+    # cockpit floor: cross ties and an X under the seat
+    cross("other", "s_lo", "mh_lo")
+    M.append(("s_lo", "mh_lo", "x", "other"))
+    M.append(("fh_lo", "s_lo", "x", "other"))
+    # main hoop (rule: hoop), shoulder harness bar, main hoop braces rearward in the y = MH_Y plane
+    side("hoop", "mh_lo", "mh_sis", "mh_sh", "mh_top")
+    cross("hoop", "mh_top")
+    cross("shoulder", "mh_sh")
+    cross("other", "mh_sis")
+    M.append(("mh_lo", "mh_sis", "x", "other"))  # firewall plane X behind the seat, ahead of the block
+    side("brace", "mh_top", "bb_hi")
+    # battery bay: side walls (triangulated), floor ties and X under the block, rear bulkhead
+    side("other", "mh_sh", "bm_hi", "bb_hi")
+    side("sis", "mh_sis", "bm_sis", "bb_sis")
+    side("other", "mh_lo", "bm_lo", "bb_lo")
+    side("other", "bm_lo", "bm_sis", "bm_hi")
+    side("other", "bb_lo", "bb_sis", "bb_hi")
+    side("other", "mh_lo", "bm_sis")
+    side("other", "bm_sis", "bb_lo")
+    side("other", "mh_sis", "bm_hi")
+    side("other", "bm_hi", "bb_sis")
+    cross("other", "bm_lo", "bb_lo", "bb_hi", "bb_sis")
+    M.append(("mh_lo", "bm_lo", "x", "other"))
+    M.append(("bm_lo", "bb_lo", "x", "other"))
+    M.append(("bb_lo", "bb_hi", "x", "other"))  # rear bay bulkhead X (behind the block)
+    # rear box: ND rear mounts, damper tops, drive unit cradle, tail
+    side("other", "bb_lo", "bb_c", "J")
+    side("other", "J", "rk_lo", "rn_lo", "tail_lo")
+    side("other", "bb_hi", "rk_hi", "rn_hi", "tail_hi")
+    side("other", "K", "rk_lo")
+    side("other", "K", "rk_hi")
+    side("other", "L", "rk_hi")
+    side("other", "L", "rk_lo")
+    side("other", "N", "rn_lo")
+    side("other", "N", "rn_hi")
+    side("other", "bb_sis", "rk_lo")
+    side("other", "bb_sis", "rk_hi")
+    side("other", "rk_lo", "rn_hi")
+    side("other", "rn_lo", "tail_hi")
+    side("other", "tail_lo", "tail_hi")
+    side("other", "bb_lo", "J")
+    cross("other", "J", "L", "tail_lo", "tail_hi", "bb_c")
+    M.append(("tail_lo", "tail_hi", "x", "other"))
+    return n, M
+
+
+# FSAE minimum sizes as the floor (as recalled from the FSAE rules; check the current rulebook)
+RULE_MIN = {"hoop": (25.4, 2.41), "shoulder": (25.4, 2.41), "brace": (25.4, 1.65), "sis": (25.4, 1.65),
+            "bulkhead": (25.4, 1.65), "bh_support": (25.4, 1.65), "other": (25.4, 1.65)}
+CATALOGUE = sorted(set(rf.CATALOGUE + [(25.4, 2.41)]), key=lambda t: (rf.section(t)[0], t[0]))
+
+
+def expand(n, M):
+    names, xyz = [], []
+    for k, (x, y, z) in n.items():
+        for suf, s in (("_L", 1), ("_R", -1)):
+            names.append(k + suf)
+            xyz.append(np.array((x, s * y, z), float))
+    idx = {k: i for i, k in enumerate(names)}
+    mem, role = [], []
+    for a, b, kind, r_ in M:
+        pairs = ([(a + "_L", a + "_R")] if kind == "cross" else [(a + "_L", b + "_R"), (a + "_R", b + "_L")] if kind == "x"
+                 else [(a + "_L", b + "_L"), (a + "_R", b + "_R")])
+        for p, q in pairs:
+            key = tuple(sorted((idx[p], idx[q])))
+            if key not in mem:
+                mem.append(key)
+                role.append(r_)
+    return np.array(xyz), idx, mem, role
+
+
+def build_elems(xyz0, members):
+    xyz, elems = list(xyz0), []
+    for m, (a, b) in enumerate(members):
+        chain = [a]
+        for s in range(1, rf.SUBDIV):
+            xyz.append(xyz0[a] + (xyz0[b] - xyz0[a]) * s / rf.SUBDIV)
+            chain.append(len(xyz) - 1)
+        chain.append(b)
+        for s in range(rf.SUBDIV):
+            elems.append((chain[s], chain[s + 1], m, s == 0, s == rf.SUBDIV - 1))
+    return np.array(xyz), elems
+
+
+def lumps(xyz0, idx):
+    """Sprung masses from the layout, each spread over its 4 nearest frame nodes (Volt pack on the
+    bay floor nodes; HV box over the footwell structure, see the open item on its position)."""
+    m = {}
+    floor = [i for i in range(len(xyz0)) if xyz0[i][2] < LO + 1]
+    for p in PARTS:
+        if p["group"] in ("wheel", "frame", "body") or p["kg"] <= 0:
+            continue
+        kg = p["kg"]
+        q = np.array([(p[a][0] + p[a][1]) / 2 for a in ("x", "y", "z")])
+        if p["name"].startswith("HV box"):  # moved inside the survival cell beside the footwell (open item 1)
+            q = np.array([0.0, 0.0, 500.0])
+        cand = floor if p["group"] == "battery" else range(len(xyz0))
+        cand = np.array(list(cand))
+        d = np.linalg.norm(xyz0[cand] - q, axis=1)
+        near = cand[np.argsort(d)[:4]]
+        w = 1 / (np.sort(d)[:4] + 50)
+        for k, wk in zip(near, w / w.sum()):
+            m[int(k)] = m.get(int(k), 0) + kg * wk
+    return m
+
+
+def load_cases(xyz, idx, masses):
+    m_tot = sum(masses.values())
+    cx = sum(mm * xyz[k][0] for k, mm in masses.items()) / m_tot
+    cz = sum(mm * xyz[k][2] for k, mm in masses.items()) / m_tot
+    out = {}
+    tf, tr = 1495.0, 1505.0
+    for name, (ax, ay, az) in {"bump_3g": (0, 0, 3.0), "corner_1.2g": (0, 1.2, 1.0), "brake_1.2g": (1.2, 0, 1.0), "brake+corner": (0.9, 0.9, 1.0)}.items():
+        W = m_tot * G
+        fz = {"front": W * az * (1 - cx / WB) + W * ax * cz / WB, "rear": W * az * cx / WB - W * ax * cz / WB}
+        loads = {k: mm * G * np.array([ax, -ay, -az]) for k, mm in masses.items()}
+        for axle, damper, mounts, track in (("front", "D", ["C", "E", "F"], tf), ("rear", "L", ["J", "K", "N"], tr)):
+            transfer = W * ay * cz / track * fz[axle] / (fz["front"] + fz["rear"])
+            for s, suf in ((1, "_L"), (-1, "_R")):
+                fz_s = fz[axle] / 2 - s * transfer
+                fy, fx = fz_s / az * ay, -fz_s / az * ax
+                k = idx[damper + suf]
+                loads[k] = loads.get(k, 0) + np.array([0, 0, fz_s])
+                for mn in mounts:
+                    k = idx[mn + suf]
+                    loads[k] = loads.get(k, 0) + np.array([fx, fy, 0]) / len(mounts)
+        out[name] = loads
+    # frontal crash: attenuator mean force on the bulkhead, reacted by the car's inertia (~20 g)
+    F_ATT = CRASH["force_N"]
+    a = F_ATT / m_tot
+    loads = {k: -mm * a * np.array([1.0, 0, 0]) for k, mm in masses.items()}  # inertia pushes forward (-x)
+    bh = [idx[k] for k in ("bh_lo_L", "bh_lo_R", "bh_hi_L", "bh_hi_R")]  # anti-intrusion plate bears on the corners
+    for k in bh:
+        loads[k] = loads.get(k, 0) + np.array([F_ATT / len(bh), 0, 0])  # wall pushes the bulkhead rearward (+x)
+    out["crash_front"] = loads
+    return out, m_tot
+
+
+# FSAE-style attenuator energy at this car's mass (open item: the attenuator itself)
+M_CRASH, V_CRASH, G_MEAN = 709.0, 7.0, 20.0
+CRASH = dict(energy_J=0.5 * M_CRASH * V_CRASH**2, energy_300kg_J=0.5 * 300 * V_CRASH**2,
+             crush_mm=V_CRASH**2 / (2 * G_MEAN * G) * 1000, force_N=M_CRASH * G_MEAN * G)
+CRASH_ROLES = () if __import__("os").environ.get("NO_CRASH_SIZING") else ("bulkhead", "bh_support")  # sized for the attenuator load; other members only reported
+ALLOW = {"bump_3g": rf.SY_WELD, "corner_1.2g": rf.SY_WELD, "brake_1.2g": rf.SY_WELD, "brake+corner": rf.SY_WELD,
+         "crash_front": 305.0}  # running cases at welded yield (180 MPa: 1.7x to the tube's 305 MPa); crash at tube yield
+
+
+def analyse(sizes, verbose=False):
+    n, M = geometry()
+    xyz0, idx, members, roles = expand(n, M)
+    xyz, elems = build_elems(xyz0, members)
+    masses = lumps(xyz0, idx)
+    cases, m_tot = load_cases(xyz, idx, masses)
+    support = {idx["J_L"]: (0, 1, 2), idx["J_R"]: (0, 2), idx["C_L"]: (2,)}
+    res = {name: rf.solve(xyz, elems, sizes, loads, support)[1] for name, loads in cases.items()}
+    yd = nd_point("D")[1]
+    tl = {idx["D_L"]: np.array([0, 0, 1000e3 / (2 * yd)]), idx["D_R"]: np.array([0, 0, -1000e3 / (2 * yd)])}
+    fixed = {idx[k + s]: (0, 1, 2) for k in ("J", "K", "N") for s in ("_L", "_R")}
+    u, _ = rf.solve(xyz, elems, sizes, tl, fixed)
+    dz = u[6 * idx["D_L"] + 2] - u[6 * idx["D_R"] + 2]
+    kt = 1000 / math.degrees(math.atan(dz / (2 * yd)))
+    util, crash_other = {}, {}
+    for name, st in res.items():
+        for si, sj, _, _, m in st:
+            u = max(si, sj) / ALLOW[name]
+            if name == "crash_front" and roles[m] not in CRASH_ROLES:
+                crash_other[m] = max(crash_other.get(m, 0), u)  # reported, not sized (open item)
+                continue
+            util[m] = max(util.get(m, 0), u)
+    return dict(n=n, M=M, xyz0=xyz0, idx=idx, members=members, roles=roles, sizes=sizes, res=res, util=util,
+                mass=rf.mass_of(xyz, elems, sizes), kt=kt, m_tot=m_tot, crash_other=crash_other)
+
+
+def size(max_iter=30):
+    n, M = geometry()
+    _, _, members, roles = expand(n, M)
+    sizes = {m: RULE_MIN[roles[m]] for m in range(len(members))}
+    for it in range(max_iter):
+        out = analyse(sizes)
+        over = [m for m, u in out["util"].items() if u > 1.0]
+        if not over:
+            break
+        for m in over:
+            k = CATALOGUE.index(sizes[m])
+            if k + 1 < len(CATALOGUE):
+                sizes[m] = CATALOGUE[k + 1]
+    out["iterations"] = it
+    out["rule_set"] = [m for m in range(len(members)) if sizes[m] == RULE_MIN[roles[m]] and roles[m] != "other"]
+    return out
+
+
+# --- checks -------------------------------------------------------------------------------------------
+def seg_box_gap(p, q, b, r):
+    """Approximate: sample the segment; return min signed distance from the tube surface to the box
+    (negative = intersects)."""
+    lo = np.array([b["x"][0], b["y"][0], b["z"][0]])
+    hi = np.array([b["x"][1], b["y"][1], b["z"][1]])
+    best = 1e9
+    for t in np.linspace(0, 1, 60):
+        c = p + (q - p) * t
+        d_out = np.linalg.norm(np.maximum(0, np.maximum(lo - c, c - hi)))
+        d_in = -min((c - lo).min(), (hi - c).min()) if np.all(c >= lo) and np.all(c <= hi) else 0
+        best = min(best, (d_out if d_out > 0 else d_in) - r)
+    return best
+
+
+def checks(out):
+    xyz0, members, sizes = out["xyz0"], out["members"], out["sizes"]
+    names = {v: k for k, v in out["idx"].items()}
+    clash, mount_contacts = [], []
+    boxes = [p for p in PARTS if p["group"] in ("battery", "drive", "driver", "chassis")
+             and not p["name"].startswith(("HV box", "ND rear subframe", "driver thighs", "driver shins", "driver feet"))]
+    # legs: an inclined slab (the layout's leg boxes are axis-aligned bounds, far too big for this)
+    th = math.radians(LAYOUT["leg_deg"])
+    hip_x, hip_z, sole_x = LAYOUT["hip_x"], 82.0 + 110.0, LAYOUT["sole_x"]
+    for m, (a, b) in enumerate(members):
+        r = sizes[m][0] / 2
+        for t in np.linspace(0, 1, 60):
+            c = xyz0[a] + (xyz0[b] - xyz0[a]) * t
+            if abs(c[1]) - r < 170 and sole_x <= c[0] <= hip_x:
+                axis = hip_z + (hip_x - c[0]) * math.tan(th)
+                if c[2] + r > axis - 70 and c[2] - r < axis + 70:
+                    clash.append((names[a], names[b], "driver legs", round((axis - 70) - (c[2] + r))))
+                    break
+    for m, (a, b) in enumerate(members):
+        r = sizes[m][0] / 2
+        for bx in boxes:
+            g = seg_box_gap(xyz0[a], xyz0[b], bx, r)
+            if g < 0:
+                tag = (names[a], names[b], bx["name"][:48], round(g))
+                # members that end on an ND mount node sit on the crossmember by design (the mount is on its top)
+                if bx["name"].startswith("ND front crossmember") and any(names[k][0] in "CEFD" and names[k][1] == "_" for k in (a, b)):
+                    mount_contacts.append(tag)
+                else:
+                    clash.append(tag)
+    # lift-out: nothing over the Volt block footprint, above its top
+    lift = dict(VOLT)
+    lift = {"x": VOLT["x"], "y": VOLT["y"], "z": [VOLT["z"][1], 3000.0]}
+    lift_hits = [(names[a], names[b], round(seg_box_gap(xyz0[a], xyz0[b], lift, sizes[m][0] / 2)))
+                 for m, (a, b) in enumerate(members) if seg_box_gap(xyz0[a], xyz0[b], lift, sizes[m][0] / 2) < 0]
+    # helmet line
+    hx = (HELMET["x"][0] + HELMET["x"][1]) / 2
+    line = FH_TOP + (Z_MH_TOP - FH_TOP) * (hx - X_FH) / (X_MH - X_FH)
+    return dict(clash=clash, mount_contacts=mount_contacts, lift_hits=lift_hits, helmet_gap=round(line - HELMET["z"][1]))
+
+
+def main():
+    out = size()
+    ck = checks(out)
+    members, sizes, roles = out["members"], out["sizes"], out["roles"]
+    lengths = [float(np.linalg.norm(out["xyz0"][b] - out["xyz0"][a])) for a, b in members]
+    sched = Counter()
+    for m, (d, w) in sizes.items():
+        sched[f"{d} x {w}"] += lengths[m] / 1000
+    worst = sorted(out["util"].items(), key=lambda kv: -kv[1])[:6]
+    names = {v: k for k, v in out["idx"].items()}
+    print(f"frame v5 (single seat, B-V2): {len(members)} members, {len(out['xyz0'])} nodes, sized in {out['iterations']} steps")
+    print(f"sprung mass lumped {out['m_tot']:.0f} kg; tube {out['mass']:.1f} kg, +25% nodes/brackets = {out['mass'] * 1.25:.0f} kg")
+    print(f"torsional stiffness {out['kt']:.0f} N m/deg (target 1,500-3,000)")
+    print(f"main hoop top z {Z_MH_TOP:.0f}; helmet {ck['helmet_gap']} mm under the hoop line (rule >= 50)")
+    for name, st in out["res"].items():
+        pk = max(max(a, b) for a, b, *_ in st)
+        print(f"  {name:13s} peak {pk:5.0f} MPa (allow {ALLOW[name]:.0f})")
+    print("tube schedule (m):", {k: round(v, 1) for k, v in sorted(sched.items())})
+    print("worst members:", [(names[members[m][0]], names[members[m][1]], roles[m], f"{sizes[m][0]}x{sizes[m][1]}", round(u, 2)) for m, u in worst])
+    print("clashes:", ck["clash"] or "none")
+    co = sorted(out["crash_other"].items(), key=lambda kv: -kv[1])[:5]
+    print("crash case, members not sized for it (util vs tube yield):", [(names[members[m][0]], names[members[m][1]], round(u, 2)) for m, u in co])
+    print("members ending on ND front mounts that touch the crossmember envelope:", len(ck["mount_contacts"]))
+    print("lift-out hits over the Volt block:", ck["lift_hits"] or "none")
+    print(f"attenuator: {CRASH['energy_J'] / 1000:.1f} kJ ({CRASH['energy_J'] / CRASH['energy_300kg_J']:.2f}x a 300 kg car), "
+          f"{CRASH['crush_mm']:.0f} mm crush at {G_MEAN:.0f} g mean, {CRASH['force_N'] / 1000:.0f} kN mean force")
+    data = dict(
+        layout="B-V2", wheelbase=WB, kt=round(out["kt"]), tube_kg=round(out["mass"], 1), frame_kg=round(out["mass"] * 1.25),
+        mh_top_z=Z_MH_TOP, helmet_gap=ck["helmet_gap"], crash=CRASH,
+        peaks={k: round(max(max(a, b) for a, b, *_ in st)) for k, st in out["res"].items()}, allow=ALLOW,
+        schedule={k: round(v, 2) for k, v in sched.items()}, clashes=ck["clash"], lift_hits=ck["lift_hits"],
+        crash_other_max=round(max(out["crash_other"].values()), 2),
+        nodes={names[i]: [round(float(v), 1) for v in out["xyz0"][i]] for i in range(len(out["xyz0"]))},
+        members=[dict(a=names[a], b=names[b], role=roles[m], d=sizes[m][0], t=sizes[m][1], util=round(out["util"].get(m, 0), 3))
+                 for m, (a, b) in enumerate(members)],
+        parts=[p for p in PARTS if p["group"] not in ("frame", "body")],
+    )
+    (HERE / "out" / "single-frame.json").write_text(json.dumps(data, indent=1))
+    print("wrote out/single-frame.json")
+
+
+if __name__ == "__main__":
+    main()

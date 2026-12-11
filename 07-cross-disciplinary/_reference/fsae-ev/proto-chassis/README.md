@@ -547,3 +547,55 @@ all 16 modules still lift out):
   front-tyre one ignores steering lock; check it with the swept tyre.
 - Floor tubes under the modules must stay ≤ ~28 mm diameter (module bottoms are 15 mm above the
   floor rail centre); at both sizings they do.
+
+## Frame v5: single seat, layout B-V2 (D22), 2026-12-11
+
+`single_frame.py` (run with `~/.venvs/cadquery/bin/python`) builds a mild-steel space frame around
+B-V2 from `out/single-layouts.json`: Volt gen 2 pack behind the driver, Tesla small drive unit, HV
+box in the nose, MX-5 ND subframes at their mount points (front C, E, F and damper top D from the
+front axle; rear J, K, N and damper top L from the rear axle, `road_frame.py` data), legs at 20°
+over the ND front crossmember. FSAE rules are the reference; rule minimum sizes are the floor (main
+and front hoops and the shoulder bar 25.4 × 2.41 mm, the rest 25.4 × 1.65 mm, as recalled from the
+FSAE rules: check the current rulebook). Output: `out/single-frame.json` (nodes, members with size
+and utilisation, packaged parts) for a 3-D viewer.
+
+Structure: front bulkhead (X-braced, 600 × 340 mm opening at x −300) with straight upper and lower
+crash rails at y ±300 back to the front hoop (x 600, top z 700); footwell cross ties over the
+crossmember and under the legs; side impact structure (upper member z 360, lower member, diagonal);
+straight-sided main hoop at x 1,347, ±540 mm wide, top z 1,100, shoulder harness bar z 650; main
+hoop braces straight back in the y = ±540 planes, outboard of the Volt block; battery bay with
+triangulated side walls, floor ties and X under the block, and an X-braced rear bulkhead behind it;
+rear box tying J, K, N, L and the tail. 193 members, 80 nodes.
+
+| Result (est.)                                           | Rule-minimum tubes (running loads) | Bulkhead supports sized for the attenuator load |
+| ------------------------------------------------------- | ---------------------------------- | ----------------------------------------------- |
+| Tube mass / with 25% for nodes and brackets             | 82 kg / ~103 kg                    | 92 kg / ~115 kg                                 |
+| Torsional stiffness (target 1,500–3,000 N·m/°)          | ~2,200 N·m/°                       | ~3,300 N·m/°                                    |
+| Peak stress, 3 g bump / 1.2 g brake / 1.2 g corner      | 145 / 134 / 98 MPa                 | 145 / 134 / 98 MPa                              |
+| Helmet under the front hoop to main hoop line (rule 50) | 56 mm                              | 56 mm                                           |
+| Volt block lifts straight out                           | yes, no tube over its footprint    | yes                                             |
+
+- **Running loads:** every member at its rule minimum carries the four road_frame cases (3 g bump,
+  1.2 g braking, 1.2 g cornering, 0.9 + 0.9 g) at the B-V2 masses: peak 145 MPa, 1.24× under the
+  welded yield (180 MPa) and 2.1× under the tube's yield (305 MPa). Worst members: the rear floor
+  ties into the ND rear mount J and the C–E crossmember rail (0.8 of the welded allowable).
+- **Frontal crash (open):** an FSAE-style attenuator test at this car's mass (709 kg, 7 m/s) means
+  17.4 kJ, 2.36× a 300 kg car's. At a 20 g mean the crush length is the same ~125 mm, but the mean
+  force is ~139 kN. Applied to the bulkhead corners and reacted by the car's inertia, the bulkhead
+  and its supports reach 1.0–1.4× the tube yield even at 44.45 × 3.05 mm (the catalogue's largest),
+  and the battery-bay floor ties carry up to ~10× (they were not sized for it). The linear model is
+  harsh, but the load path is wrong: forces enter high (z 360–700) and the masses sit low (Volt
+  block, drive unit), so they turn corners in bending. Needs straight rails from the bulkhead to the
+  battery bay and drive-unit mounts, and battery retention sized for the crash pulse. The attenuator
+  itself (2.4× the standard part's force) is also open.
+- **Clashes:** none against the driver, the Volt block or the drive unit. 26 members that end on the
+  ND front mounts C, E, F touch the crossmember envelope by design (the mounts are on its top; the
+  envelope is an estimate). The rear subframe is still a placeholder box, so rear clashes aren't
+  checked.
+- **Not modelled:** frame self-weight in the load cases (as in road_frame), buckling, the
+  attenuator, harness mounts, steering column, pedal box, body mounts, the ND rear crossmember and
+  the drive unit's real size and mounts.
+- **Layout item found:** the HV box in the nose (x −420..−40, y ±250, z 470–600 in
+  single_layouts.py) overlaps the driver's feet and sits in the crush zone ahead of the bulkhead.
+  The frame model lumps its mass inside the survival cell beside the footwell instead; its real
+  position is George's call.
