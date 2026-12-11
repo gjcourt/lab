@@ -640,8 +640,53 @@ our previous design".
   whose real size will set the space. The HV box, DC-DC, 12 V and pump (~37 kg) stay at the rear.
   Split 40/60 with driver; 106 kg of tube, ~6,100 N·m/°, worst driving load 114 MPa, crash peak 300
   MPa vs 305.
-- **Still open:** the attenuator that makes 139 kN (about 2.4× the standard part); a buckling check
-  on the compressed rails, which run near 0.9 of yield in the crash case; the brace pin joints and
-  battery brackets. At rule-minimum tubes the v5.1 geometry weighs 85 kg of tube (2,300 N·m/°) but
-  reaches ~3.5× yield in the crash case. The crash, not the driving loads, sizes this frame.
-  Stiffness is now well over target, so there's room to lighten members the crash case doesn't load.
+- **Still open:** the attenuator that makes 139 kN (about 2.4× the standard part; now sized, see the
+  crash box section below); a buckling check on the compressed rails, which run near 0.9 of yield in
+  the crash case; the brace pin joints and battery brackets. At rule-minimum tubes the v5.1 geometry
+  weighs 85 kg of tube (2,300 N·m/°) but reaches ~3.5× yield in the crash case. The crash, not the
+  driving loads, sizes this frame. Stiffness is now well over target, so there's room to lighten
+  members the crash case doesn't load.
+
+### Crash box and anti-intrusion plate (frame v5.2, 2026-12-11)
+
+George, 2026-12-11: "Let's do the crash box." `crash_box.py` sizes it and writes
+`out/crash-box.json`; `single_layouts.py` and `single_frame.py` read that file, so run it first.
+
+- **Target:** the FSAE test speed (7 m/s) at this car's mass with driver (720 kg, rounded up): 17.6
+  kJ, 2.4× an FSAE car's energy. Mean deceleration aimed at 12–15 g, under FSAE's 20 g, so the box
+  doesn't size the frame.
+- **Box:** pre-crushed aluminium honeycomb, Hexcel HexWeb CR III 5/32-5052-2.6 (crush strength 90
+  psi = 0.62 MPa typical; data sheet DS 2100). The block is 600 × 250 mm across the face (the full
+  bulkhead width, z 380–630 under the radiator) and 280 mm long, about 1.8 kg.
+  - Mean force 93 kN, 13.2 g, over a 190 mm stroke (70% of the length, the minimum stroke Plascore
+    quotes for crush core).
+  - Box nose at x −671, 371 mm ahead of the bulkhead.
+- **Frame design load 118 kN:** the mean × 1.15 for crush-strength scatter (Hexcel gives typical
+  values only; density is ±10%) × 1.10 for what pre-crushing leaves of the initial peak (est.). The
+  frame was sized for 139 kN before, so it got lighter.
+- **Anti-intrusion plate:** an aluminium sandwich, 3 mm 6061-T6 skins on a 60 mm 1/8-5052-8.1 core,
+  covering the bulkhead (600 × 340 mm), ~5.9 kg.
+  - It spans across the car onto the two bulkhead side posts, because the top and bottom cross tubes
+    can't take a distributed load in bending.
+  - Hand check at 118 kN: skins 187 MPa (yield 276), core shear 3.7 MPa (minimum 4.6).
+  - A solid 6061 plate doing the same job would be ~25 mm thick and ~14 kg.
+- **Bulkhead side posts:** carry the plate as a 236 N/mm line load, so they are 50.8 × 3.05 mm (228
+  MPa in the hand check). In the frame model the box force enters each post at its three nodes by
+  tributary share (bottom 21%, middle 62%, top 17%).
+- **Radiator** moves forward to clear the plate (x −581 to −401, still above the box).
+
+| Result (est.)                       | v5.1, radiator in the nose | v5.2, crash box sized |
+| ----------------------------------- | -------------------------- | --------------------- |
+| Car / with driver                   | 609 / 709 kg               | 617 / 717 kg          |
+| Front/rear split with driver        | 40/60                      | 41/59                 |
+| Frame crash design load             | 139 kN                     | 118 kN                |
+| Tube mass / with 25%                | 106 / 132 kg               | 99 / 124 kg           |
+| Torsional stiffness                 | ~6,100 N·m/°               | ~4,600 N·m/°          |
+| Worst driving load                  | 114 MPa                    | 108 MPa               |
+| Frontal crash peak (tube yield 305) | 300 MPa                    | 305 MPa               |
+
+- **Before building:** a press crush test of a pre-crushed sample block, or the supplier's crush
+  certificate (Plascore and Hexcel pre-crush and certify to order). Also an FEA or test of the plate
+  on the bulkhead, and a buckling check of the compressed rails.
+- Box candidates within 12–15 g (narrower and shorter, but they load the plate as a patch):
+  3/8-5052-3.0 at 500 mm wide, 1/4-5052-3.4 at 400 mm, 1/8-5052-3.1 at 400 mm.

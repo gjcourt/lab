@@ -67,7 +67,9 @@ ND_REAR_KG = 50.0  # rear subframe, arms, uprights, hubs, brakes (est.)
 WHEEL_KG = 17.0  # 17" wheel + tire, each (est.)
 HV_LV_KG = 45.0  # BMS, HV box, contactors, charger inlet, DC-DC, 12 V battery, wiring, cooling (est.)
 RAD_KG = 8.0  # B-V: radiator + fan in the nose, plus the longer hoses and coolant to reach it (est.; the draft-2 radiator + fan was 4 kg)
-RAD_BOX = (-510.0, -330.0, -220.0, 220.0, 640.0, 760.0)  # x, y, z: ahead of the bulkhead, above the attenuator (est.)
+CRASH_BOX = json.loads((Path(__file__).parent / "out" / "crash-box.json").read_text())  # crash_box.py (run it first)
+_AIP_X0 = CRASH_BOX["aip"]["x"][0]
+RAD_BOX = (_AIP_X0 - 190.0, _AIP_X0 - 10.0, -220.0, 220.0, 640.0, 760.0)  # x, y, z: ahead of the plate, above the crash box (est.)
 SEAT_KG = 12.0
 BODY_KG_PER_M2 = 3.0  # fibreglass panels incl. mounts (est.)
 TUBE_KG_PER_M = 1.6  # heavier tube than drafts 0-3 (0.96) for ~3x the mass (placeholder)
@@ -275,6 +277,9 @@ def stats(key, title, parts, wb, head, bulk, dinfo, hv_nose=False):
             if p["name"].startswith("HV box"):
                 p["name"], p["kg"] = "HV box, DC-DC, 12 V, pump (est.)", HV_LV_KG - RAD_KG
         extra.append(box("radiator + fan, nose (est.)", "chassis", *RAD_BOX, RAD_KG, "#3498db"))
+        cb, aip = CRASH_BOX["box"], CRASH_BOX["aip"]
+        extra.append(box(f"crash box: {cb['core']} honeycomb, pre-crushed (crash_box.py)", "crash", *cb["x"], *cb["y"], *cb["z"], cb["kg"], "#f1c40f"))
+        extra.append(box(f"anti-intrusion plate: {aip['build']}", "crash", *aip["x"], *aip["y"], *aip["z"], aip["kg"], "#7f8c8d"))
     allp = common(wb, extra) + parts
     car = [p for p in allp if p["group"] != "driver"]
     def cg(ps):

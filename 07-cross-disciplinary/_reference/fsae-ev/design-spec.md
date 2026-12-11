@@ -520,6 +520,12 @@ George decides these; the spec does not assume an answer.
   fan in the nose (George 2026-12-11, "Radiator in the nose")**: ~8 kg with the longer hoses and
   coolant (est.), ahead of the bulkhead and above the attenuator; the HV box, DC-DC, 12 V and pump
   (~37 kg) stay at the rear. Split 40/60 with driver. Frame v5.1: proto-chassis/README.md.
+- **D22 update (2026-12-11): crash box sized (George: "Let's do the crash box").** It replaces the
+  earlier plan to buy a standard FSAE attenuator (§ Structure), which is sized for a ~300 kg car. A
+  pre-crushed Hexcel CR III 5/32-5052-2.6 honeycomb block, 600 × 250 × 280 mm, absorbs 17.6 kJ at a
+  93 kN mean (13.2 g). It sits on an aluminium sandwich anti-intrusion plate that spans the bulkhead
+  side posts. The frame is designed for 118 kN. To test before building. Details:
+  proto-chassis/README.md and crash_box.py.
 
 ## References to gather (Phase 0)
 

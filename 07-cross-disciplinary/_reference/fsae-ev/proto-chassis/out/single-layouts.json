@@ -2212,15 +2212,15 @@
   "key": "B-V",
   "title": "Behind the driver, Volt pack",
   "wheelbase": 2309,
-  "length": 3279,
+  "length": 3440,
   "width": 1710,
   "body_width": 1120,
-  "car_kg": 609,
-  "with_driver_kg": 709,
-  "front_pct": 40,
-  "rear_pct": 60,
-  "cg_z": 340,
-  "cg_z_car": 325,
+  "car_kg": 617,
+  "with_driver_kg": 717,
+  "front_pct": 41,
+  "rear_pct": 59,
+  "cg_z": 342,
+  "cg_z_car": 327,
   "battery_cg_z": 312,
   "frame_kg": 92.7,
   "lift": [
@@ -2528,8 +2528,8 @@
     "name": "radiator + fan, nose (est.)",
     "group": "chassis",
     "x": [
-     -510.0,
-     -330.0
+     -581.0,
+     -401.0
     ],
     "y": [
      -220.0,
@@ -2541,6 +2541,44 @@
     ],
     "kg": 8.0,
     "color": "#3498db",
+    "lift": null
+   },
+   {
+    "name": "crash box: 5/32-5052-2.6 honeycomb, pre-crushed (crash_box.py)",
+    "group": "crash",
+    "x": [
+     -671,
+     -391
+    ],
+    "y": [
+     -300.0,
+     300.0
+    ],
+    "z": [
+     380.0,
+     630.0
+    ],
+    "kg": 1.75,
+    "color": "#f1c40f",
+    "lift": null
+   },
+   {
+    "name": "anti-intrusion plate: 3 mm 6061-T6 skins on 60 mm 1/8-5052-8.1 core",
+    "group": "crash",
+    "x": [
+     -391,
+     -325
+    ],
+    "y": [
+     -300.0,
+     300.0
+    ],
+    "z": [
+     360.0,
+     700.0
+    ],
+    "kg": 5.9,
+    "color": "#7f8c8d",
     "lift": null
    },
    {

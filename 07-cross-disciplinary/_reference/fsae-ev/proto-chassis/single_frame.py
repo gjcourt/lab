@@ -308,17 +308,23 @@ def load_cases(xyz, idx, masses):
     F_ATT = CRASH["force_N"]
     a = F_ATT / m_tot
     loads = {k: -mm * a * np.array([1.0, 0, 0]) for k, mm in masses.items()}  # inertia pushes forward (-x)
-    bh = [idx[k] for k in ("bh_lo_L", "bh_lo_R", "bh_hi_L", "bh_hi_R")]  # anti-intrusion plate bears on the corners
-    for k in bh:
-        loads[k] = loads.get(k, 0) + np.array([F_ATT / len(bh), 0, 0])  # wall pushes the bulkhead rearward (+x)
+    # the sandwich anti-intrusion plate spans across the car onto the two bulkhead side posts (crash_box.py)
+    for k, share in BOX["share"].items():
+        for suf in ("_L", "_R"):
+            i = idx[k + suf]
+            loads[i] = loads.get(i, 0) + np.array([F_ATT / 2 * share, 0, 0])  # wall pushes the bulkhead rearward (+x)
     out["crash_front"] = loads
     return out, m_tot
 
 
 # FSAE-style attenuator energy at this car's mass (open item: the attenuator itself)
-M_CRASH, V_CRASH, G_MEAN = 709.0, 7.0, 20.0
-CRASH = dict(energy_J=0.5 * M_CRASH * V_CRASH**2, energy_300kg_J=0.5 * 300 * V_CRASH**2,
-             crush_mm=V_CRASH**2 / (2 * G_MEAN * G) * 1000, force_N=M_CRASH * G_MEAN * G)
+# crash box (crash_box.py): the frame is designed for its worst-case force, not its mean
+BOX = json.loads((HERE / "out" / "crash-box.json").read_text())
+G_MEAN = BOX["box"]["g_mean"]
+CRASH = dict(energy_J=BOX["energy_J"], energy_300kg_J=0.5 * 300 * BOX["v_ms"] ** 2, crush_mm=BOX["box"]["stroke_mm"],
+             force_N=BOX["force_design_N"], force_mean_N=BOX["force_mean_N"], box=BOX["box"]["core"],
+             box_size=[BOX["box"]["w"], BOX["box"]["h"], BOX["box"]["length_mm"]], aip=BOX["aip"]["build"])
+POST = tuple(BOX["post"]["tube"])  # bulkhead side posts carry the plate in bending (sized in crash_box.py)
 CRASH_ROLES = () if __import__("os").environ.get("NO_CRASH_SIZING") else ("bulkhead", "bh_support", "hoop", "shoulder", "brace", "sis", "other")  # every member sized for the attenuator load
 ALLOW = {"bump_3g": rf.SY_WELD, "corner_1.2g": rf.SY_WELD, "brake_1.2g": rf.SY_WELD, "brake+corner": rf.SY_WELD,
          "crash_front": 305.0}  # running cases at welded yield (180 MPa: 1.7x to the tube's 305 MPa); crash at tube yield
@@ -355,6 +361,9 @@ def size(max_iter=60):
     _, idx, members, roles = expand(n, M)
     sizes = {m: RULE_MIN[roles[m]] for m in range(len(members))}
     names = {v: k for k, v in idx.items()}
+    for m, (a, b) in enumerate(members):  # bulkhead side posts: at least the crash_box.py size
+        if {names[a][:-2], names[b][:-2]} in ({"bh_lo", "bh_mid"}, {"bh_mid", "bh_hi"}) and names[a][-2:] == names[b][-2:]:
+            sizes[m] = max(sizes[m], POST, key=lambda t: rf.section(t)[0])
     flip = {k: k[:-2] + {"_L": "_R", "_R": "_L"}[k[-2:]] for k in idx}
     where = {tuple(sorted((a, b))): m for m, (a, b) in enumerate(members)}
     mirror = {m: where[tuple(sorted((idx[flip[names[a]]], idx[flip[names[b]]])))] for m, (a, b) in enumerate(members)}
@@ -456,7 +465,7 @@ def main():
     print("members ending on ND front mounts that touch the crossmember envelope:", len(ck["mount_contacts"]))
     print("lift-out hits over the Volt block:", ck["lift_hits"] or "none")
     print(f"attenuator: {CRASH['energy_J'] / 1000:.1f} kJ ({CRASH['energy_J'] / CRASH['energy_300kg_J']:.2f}x a 300 kg car), "
-          f"{CRASH['crush_mm']:.0f} mm crush at {G_MEAN:.0f} g mean, {CRASH['force_N'] / 1000:.0f} kN mean force")
+          f"{CRASH['crush_mm']:.0f} mm crush at {G_MEAN:.1f} g mean ({CRASH['force_mean_N'] / 1000:.0f} kN), frame designed for {CRASH['force_N'] / 1000:.0f} kN")
     data = dict(
         layout="B-V", wheelbase=WB, kt=round(out["kt"]), tube_kg=round(out["mass"], 1), frame_kg=round(out["mass"] * 1.25),
         mh_top_z=Z_MH_TOP, helmet_gap=ck["helmet_gap"], crash=CRASH,
