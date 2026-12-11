@@ -501,11 +501,16 @@ George decides these; the spec does not assume an answer.
   26 Ah cells (52 Ah), ~355 V nominal, 18.4 kWh (14 usable as GM ran it), 183 kg with its case,
   liquid-cooled, ~120 kW pack power (GM, 2015). It replaces the 16 Tesla modules (400 kg). Layout B
   with the pack re-boxed behind the driver (proto-chassis/single_layouts.py, est.): car ~609 kg,
-  ~709 kg with driver, 39/61 front/rear, or 46/54 with the HV box and cooling in the nose (proposed,
-  not decided). Consequences: drive unit power capped near the pack's ~120 kW in the controller;
-  Orion BMS 2 vs GM's BECM undecided. Open risks: no continuous power rating published; whether the
-  (probably three) sections can be separated and re-boxed; used-pack health (no confirmed sold
-  prices). Research: [battery-options.md](battery-options.md) §Volt gen 2.
+  ~709 kg with driver, 39/61 front/rear, or 46/54 with the HV box and cooling in the nose. **George
+  2026-12-11 chose the nose variant (B-V2): "I like the b v2 variant".** Consequences: drive unit
+  power capped near the pack's ~120 kW in the controller; **BMS: keep GM's own battery controller
+  (BECM) and its cell-monitoring boards (George 2026-12-11, over an Orion BMS 2 or
+  GM-first-then-Orion)**; its CAN messages need decoding (the S2000 team did it, code unpublished),
+  it expects the pack intact, so re-boxing must keep its sections and harnesses together, and it has
+  a known failure history (NHTSA PE23022). D16's Orion BMS 2 is dropped for this pack. Open risks:
+  no continuous power rating published; whether the (probably three) sections can be separated and
+  re-boxed; used-pack health (no confirmed sold prices). Research:
+  [battery-options.md](battery-options.md) §Volt gen 2.
 
 ## References to gather (Phase 0)
 
