@@ -516,8 +516,10 @@ George decides these; the spec does not assume an answer.
   and overlapping the 6'2" driver's feet, with HV cable running forward past the driver and back.
   George picked "Rear, over the drive unit" over "beside the footwell". Split 38/62 front/rear with
   driver (est.). The box now sits 10 mm above the drive unit (it overlapped it by 54 mm in the
-  earlier B-V model), behind the rear damper-top cross tube, on the rear upper rails. The 45 kg lump
-  includes the cooling; where the radiator goes is open. Frame v5.1: proto-chassis/README.md.
+  earlier B-V model), behind the rear damper-top cross tube, on the rear upper rails. **Radiator +
+  fan in the nose (George 2026-12-11, "Radiator in the nose")**: ~8 kg with the longer hoses and
+  coolant (est.), ahead of the bulkhead and above the attenuator; the HV box, DC-DC, 12 V and pump
+  (~37 kg) stay at the rear. Split 40/60 with driver. Frame v5.1: proto-chassis/README.md.
 
 ## References to gather (Phase 0)
 

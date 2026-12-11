@@ -2212,15 +2212,15 @@
   "key": "B-V",
   "title": "Behind the driver, Volt pack",
   "wheelbase": 2309,
-  "length": 3219,
+  "length": 3279,
   "width": 1710,
   "body_width": 1120,
   "car_kg": 609,
   "with_driver_kg": 709,
-  "front_pct": 38,
-  "rear_pct": 62,
-  "cg_z": 338,
-  "cg_z_car": 323,
+  "front_pct": 40,
+  "rear_pct": 60,
+  "cg_z": 340,
+  "cg_z_car": 325,
   "battery_cg_z": 312,
   "frame_kg": 92.7,
   "lift": [
@@ -2506,7 +2506,7 @@
     "hidden": true
    },
    {
-    "name": "HV box, BMS, DC-DC, 12 V, cooling (est.)",
+    "name": "HV box, DC-DC, 12 V, pump (est.)",
     "group": "chassis",
     "x": [
      2299.3070549757294,
@@ -2520,8 +2520,27 @@
      534.0,
      664.0
     ],
-    "kg": 45.0,
+    "kg": 37.0,
     "color": "#8e44ad",
+    "lift": null
+   },
+   {
+    "name": "radiator + fan, nose (est.)",
+    "group": "chassis",
+    "x": [
+     -510.0,
+     -330.0
+    ],
+    "y": [
+     -220.0,
+     220.0
+    ],
+    "z": [
+     640.0,
+     760.0
+    ],
+    "kg": 8.0,
+    "color": "#3498db",
     "lift": null
    },
    {

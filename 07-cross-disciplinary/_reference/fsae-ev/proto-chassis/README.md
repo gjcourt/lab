@@ -635,6 +635,11 @@ our previous design".
   2,299–2,679, z 534–664), on a tray between the rear upper rails, and the clash check now includes
   it. Split 38/62 with driver. Re-sized: 106 kg of tube (~132 kg), ~6,100 N·m/°, worst driving load
   118 MPa, crash peak 302 MPa vs 305. The v5.1 column above is the run before this move.
+- **Radiator in the nose (George, 2026-12-11):** radiator + fan, ~8 kg with the longer hoses and
+  coolant (est.), at x −510 to −330, z 640–760: ahead of the bulkhead and above the attenuator,
+  whose real size will set the space. The HV box, DC-DC, 12 V and pump (~37 kg) stay at the rear.
+  Split 40/60 with driver; 106 kg of tube, ~6,100 N·m/°, worst driving load 114 MPa, crash peak 300
+  MPa vs 305.
 - **Still open:** the attenuator that makes 139 kN (about 2.4× the standard part); a buckling check
   on the compressed rails, which run near 0.9 of yield in the crash case; the brace pin joints and
   battery brackets. At rule-minimum tubes the v5.1 geometry weighs 85 kg of tube (2,300 N·m/°) but
