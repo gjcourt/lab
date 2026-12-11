@@ -718,6 +718,14 @@ George, 2026-12-11: drop the battery-bay floor X, keep the cockpit floor X, "let
   - two front box diagonals (fu_F–fw2, fu_F–F);
   - the front hoop floor tie;
   - the footwell cross tie at the soles (z 360).
+
+**Battery bay floor diagonal (2026-12-11).** With the floor X dropped and the mid floor cross tie
+removed by the pass, nothing crossed under the pack between the main hoop and the bay bulkhead.
+George put back one diagonal, corner to corner (mh_lo left to bb_lo right, 1.24 m, 25.4 x 1.65), and
+it is kept out of the weight pass. The frame re-sizes to 86.5 kg of tube (+0.5 kg net); torsion is
+unchanged at ~4,190 N·m/° and the diagonal runs at 0.36 of its stress limit. The pack tray that
+closes the bay is still to be designed.
+
 - **Not modelled after the pass:** the pedal box, steering column and seat mounts. The footwell and
   front hoop floor ties that went may come back as their mounts.
 

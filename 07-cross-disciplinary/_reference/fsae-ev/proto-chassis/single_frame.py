@@ -121,7 +121,7 @@ def geometry():
         "rn_lo": (n["N"][0], 420.0, 200.0), "rn_hi": (n["N"][0], 420.0, 600.0),
         "tail_lo": (t, 380.0, 200.0), "tail_hi": (t, 380.0, 560.0),
     })
-    M = []  # (a, b, kind, role); kind: "side" (each side), "cross" (a_L to a_R), "x" (a_L to b_R)
+    M = []  # (a, b, kind, role); kind: "side" (each side), "cross" (a_L to a_R), "x" (a_L to b_R and a_R to b_L), "diag" (a_L to b_R only)
 
     def side(role, *chain):
         for a, b in zip(chain, chain[1:]):
@@ -197,6 +197,8 @@ def geometry():
     if VARIANT.get("bay_floor_x", False):  # dropped 2026-12-11 (George): ~3 kg, no loss; the pack tray closes the bay
         M.append(("mh_lo", "bm_lo", "x", "other"))
         M.append(("bm_lo", "bb_lo", "x", "other"))
+    if VARIANT.get("bay_floor_diag", True):  # George, 2026-12-11: one floor diagonal, corner to corner, under the pack
+        M.append(("mh_lo", "bb_lo", "diag", "other"))
     M.append(("bb_lo", "bb_hi", "x", "other"))  # rear bay bulkhead X (behind the block)
     side("other", "bb_c", "du_f", "bb_hi")
     side("other", "bb_sis", "du_f", "bb_lo")
@@ -240,7 +242,7 @@ def expand(n, M):
     mem, role = [], []
     for a, b, kind, r_ in M:
         pairs = ([(a + "_L", a + "_R")] if kind == "cross" else [(a + "_L", b + "_R"), (a + "_R", b + "_L")] if kind == "x"
-                 else [(a + "_L", b + "_L"), (a + "_R", b + "_R")])
+                 else [(a + "_L", b + "_R")] if kind == "diag" else [(a + "_L", b + "_L"), (a + "_R", b + "_R")])
         for p, q in pairs:
             key = tuple(sorted((idx[p], idx[q])))
             if key not in mem:
@@ -415,7 +417,8 @@ def size(max_iter=60):
             sizes[m] = max(sizes[m], POST, key=lambda t: rf.section(t)[0])
     flip = {k: k[:-2] + {"_L": "_R", "_R": "_L"}[k[-2:]] for k in idx}
     where = {tuple(sorted((a, b))): m for m, (a, b) in enumerate(members)}
-    mirror = {m: where[tuple(sorted((idx[flip[names[a]]], idx[flip[names[b]]])))] for m, (a, b) in enumerate(members)}
+    mirror = {m: where.get(tuple(sorted((idx[flip[names[a]]], idx[flip[names[b]]]))), m)  # a lone diagonal is its own pair
+              for m, (a, b) in enumerate(members)}
     for it in range(max_iter):
         out = analyse(sizes)
         over = [m for m, u in out["util"].items() if u > 1.0]
