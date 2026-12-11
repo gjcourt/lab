@@ -1,0 +1,136 @@
+<title>Racer Frame v5</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: summary numbers, then the 3-D frame, then open issues. Drafting-table palette. */
+:root { --bg:#eef1f4; --panel:#fff; --fg:#17202a; --muted:#5d6d7e; --line:#cfd8e1; --accent:#c0392b; --good:#1e8449; --warn:#b9770e; --canvas:#f7f9fb;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#11161c; --panel:#19212a; --fg:#e5ebf1; --muted:#93a4b5; --line:#2c3a47; --accent:#e5604f; --good:#52be80; --warn:#f0b94b; --canvas:#0d1217; color-scheme:dark } }
+:root[data-theme="dark"] { --bg:#11161c; --panel:#19212a; --fg:#e5ebf1; --muted:#93a4b5; --line:#2c3a47; --accent:#e5604f; --good:#52be80; --warn:#f0b94b; --canvas:#0d1217; color-scheme:dark }
+body { background:var(--bg); color:var(--fg); font-family:var(--sans); font-size:15px; line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:20px 40px }
+.wrap { max-width:1180px; margin:0 auto; display:grid; gap:18px }
+h1 { font-size:1.6rem; margin:0; font-weight:600; text-wrap:balance }
+h2 { font-size:1.05rem; margin:0 0 6px; font-weight:600 }
+.lede { margin:4px 0 0; color:var(--muted); max-width:72ch }
+.eyebrow { font-family:var(--mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted) }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden }
+.stat { background:var(--panel); padding:10px 14px; display:grid; gap:2px; min-width:0 }
+.stat b { font-size:1.35rem; font-variant-numeric:tabular-nums; font-weight:600 }
+.stat span { color:var(--muted); font-size:.82rem }
+.stat.bad b { color:var(--accent) } .stat.ok b { color:var(--good) } .stat.mid b { color:var(--warn) }
+.viewer { background:var(--panel); border:1px solid var(--line); border-radius:6px; overflow:hidden }
+.bar { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; padding:10px 12px; border-bottom:1px solid var(--line) }
+.grp { display:flex; gap:4px; align-items:center; flex-wrap:wrap }
+.grp > span { font-family:var(--mono); font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-right:4px }
+button, label.tog { font:inherit; font-size:.85rem; border:1px solid var(--line); background:var(--bg); color:var(--fg); border-radius:4px; padding:4px 10px; cursor:pointer }
+button[aria-pressed="true"] { background:var(--fg); color:var(--panel); border-color:var(--fg) }
+label.tog { display:inline-flex; gap:6px; align-items:center }
+button:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.stage { position:relative; height:min(64vh,580px); background:var(--canvas) }
+.stage canvas { display:block; width:100%; height:100% }
+.tip { position:absolute; pointer-events:none; background:var(--fg); color:var(--panel); font-size:.8rem; padding:4px 8px; border-radius:3px; max-width:300px }
+.legend { display:flex; flex-wrap:wrap; gap:6px 14px; padding:8px 12px; border-top:1px solid var(--line); font-size:.82rem; color:var(--muted) }
+.legend i { display:inline-block; width:18px; height:4px; border-radius:2px; margin-right:6px; vertical-align:3px }
+.cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px }
+.cols > div { min-width:0 }
+ol { margin:0; padding-left:1.2em; display:grid; gap:6px; color:var(--fg) } ol li span { color:var(--muted) }
+.tablebox { overflow-x:auto } table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:.9rem }
+td,th { padding:5px 8px; border-bottom:1px solid var(--line); text-align:right } td:first-child,th:first-child { text-align:left }
+th { font-weight:600 }
+</style>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">07-011 · single-seat racer · layout B-V2 · frame v5</div>
+    <h1>Frame v5: carries the driving loads, not yet a frontal crash</h1>
+    <p class="lede">Mild-steel space frame around the Volt gen 2 pack, the Tesla drive unit and MX-5 ND subframes. FSAE rules as the reference. Sized with the beam model in single_frame.py. Every figure is an estimate; the front crossmember and drive unit are still estimated shapes.</p>
+  </header>
+  <div class="stats" id="stats"></div>
+  <section class="viewer" aria-label="3-D frame">
+    <div class="bar">
+      <div class="grp" role="group" aria-label="Camera"><span>View</span>
+        <button data-cam="iso" aria-pressed="true">¾</button><button data-cam="side">Side</button><button data-cam="top">Top</button><button data-cam="front">Front</button></div>
+      <div class="grp" role="group" aria-label="Colour"><span>Colour</span>
+        <button data-col="role" aria-pressed="true">By role</button><button data-col="util">By load</button></div>
+      <div class="grp" role="group" aria-label="Show"><span>Show</span>
+        <label class="tog"><input type="checkbox" id="t-parts" checked> Parts</label>
+        <label class="tog"><input type="checkbox" id="t-wheels" checked> Wheels</label></div>
+    </div>
+    <div class="stage" id="stage"><div class="tip" id="tip" hidden></div></div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <div class="cols">
+    <div><h2>Open issues, most important first</h2><ol>
+      <li><b>Frontal crash load path fails.</b> <span>17.4 kJ to absorb (2.4× an FSAE car), ~139 kN mean at 20 g. The force enters high while the battery and drive unit sit low, so it bends tubes. Needs straight rails from the bulkhead to the battery-bay and drive-unit mounts, crash-rated battery retention, and a stronger attenuator.</span></li>
+      <li><b>HV box placement.</b> <span>The layout put it in the nose, where it hits the driver's feet and sits in the crush zone. The frame model moved its mass beside the footwell inside the cell; where it really goes changes the 46/54 split.</span></li>
+      <li><b>Drive unit size and ND rear crossmember</b> <span>are estimates, so rear clashes are unchecked.</span></li>
+      <li><b>Front crossmember height</b> <span>is estimated from drawings; the footwell ties clear it by only millimetres.</span></li>
+      <li><b>FSAE tube sizes</b> <span>are from memory; check against the current rulebook.</span></li>
+      <li><b>Not modelled:</b> <span>frame self-weight, buckling, harness, steering column and pedal mounts, a removable brace over the battery bay.</span></li>
+    </ol></div>
+    <div><h2>Tube schedule</h2><div class="tablebox"><table id="sched"></table></div></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const D = /*DATA*/;
+const ROLE = { hoop:["#c0392b","Main and front hoops"], brace:["#e67e22","Hoop braces"], sis:["#8e44ad","Side impact"], bulkhead:["#2471a3","Front bulkhead"],
+  bh_support:["#5dade2","Bulkhead supports"], shoulder:["#d35400","Shoulder harness bar"], other:["#7f8c8d","Other frame tubes"] };
+const stats = [
+  ["Frame mass (est.)", `${D.frame_kg} kg`, `${D.tube_kg} kg of tube + 25% nodes`, ""],
+  ["Torsional stiffness", `${D.kt.toLocaleString()} N·m/°`, "target 1,500–3,000", "ok"],
+  ["Worst driving load", `${Math.max(D.peaks.bump_3g,D.peaks["brake_1.2g"],D.peaks["corner_1.2g"])} MPa`, "3 g bump; 1.24× under welded yield (180), 2.1× under tube yield", "mid"],
+  ["Helmet under hoop line", `${D.helmet_gap} mm`, "FSAE ≥ 50", "ok"],
+  ["Battery lifts out", D.lift_hits.length ? `${D.lift_hits.length} tubes over it` : "Yes", "no tube over the Volt block", D.lift_hits.length ? "bad" : "ok"],
+  ["Frontal crash", "Fails", `${(D.crash.energy_J/1000).toFixed(1)} kJ, ${(D.crash.force_N/1000).toFixed(0)} kN mean; members up to ${D.crash_other_max.toFixed(1)}× yield`, "bad"],
+];
+document.getElementById("stats").innerHTML = stats.map(([l,v,s,c]) => `<div class="stat ${c}"><span>${l}</span><b>${v}</b><span>${s}</span></div>`).join("");
+const sch = Object.entries(D.schedule).sort((a,b)=>b[1]-a[1]);
+document.getElementById("sched").innerHTML = `<thead><tr><th>Tube, OD × wall (mm)</th><th>Length, m</th></tr></thead><tbody>${sch.map(([k,v])=>`<tr><td>${k}</td><td>${v.toFixed(1)}</td></tr>`).join("")}</tbody>`;
+
+const stage=document.getElementById("stage"), tip=document.getElementById("tip"), legend=document.getElementById("legend");
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(32,1,10,60000), controls=new THREE.OrbitControls(camera,renderer.domElement); controls.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8899aa,.95)); const sun=new THREE.DirectionalLight(0xffffff,.55); sun.position.set(-3000,6000,4000); scene.add(sun);
+const root=new THREE.Group(); root.position.x=-D.wheelbase/2; scene.add(root);
+const P=(p)=>new THREE.Vector3(p[0],p[2],-p[1]);
+const tubes=[], parts=[], wheels=[], pick=[];
+for (const m of D.members) {
+  const a=P(D.nodes[m.a]), b=P(D.nodes[m.b]), len=a.distanceTo(b);
+  const g=new THREE.CylinderGeometry(m.d/2,m.d/2,len,10); g.translate(0,len/2,0); g.rotateX(Math.PI/2);
+  const mesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({roughness:.5,metalness:.2}));
+  mesh.position.copy(a); mesh.lookAt(b); mesh.userData={kind:"tube",m}; root.add(mesh); tubes.push(mesh); pick.push(mesh);
+}
+for (const p of D.parts) {
+  const [x0,x1]=p.x,[y0,y1]=p.y,[z0,z1]=p.z; let o;
+  if (p.wheel) { const g=new THREE.CylinderGeometry((z1-z0)/2,(z1-z0)/2,y1-y0,28); g.rotateX(Math.PI/2); o=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x2a2a2a,roughness:.9,transparent:true,opacity:.85})); wheels.push(o); }
+  else { o=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,z1-z0,y1-y0),new THREE.MeshStandardMaterial({color:p.color,transparent:true,opacity:.28,depthWrite:false})); parts.push(o); }
+  o.position.set((x0+x1)/2,(z0+z1)/2,-(y0+y1)/2); o.userData={kind:"part",p}; root.add(o); if(!p.wheel) pick.push(o);
+}
+const grid=new THREE.GridHelper(7000,14,0x9aa8b6,0xc9d3dc); grid.material.transparent=true; grid.material.opacity=.3; scene.add(grid);
+function utilColor(u){ const c=new THREE.Color(); if(u<=.5) c.setHSL(.33,.55,.45); else if(u<=1) c.setHSL(.33-.25*(u-.5)/.5,.7,.48); else c.setHSL(0,.75,.5); return c; }
+let mode="role";
+function paint(){
+  for (const t of tubes){ const m=t.userData.m; t.material.color.set(mode==="role"?ROLE[m.role][0]:utilColor(m.util)); }
+  legend.innerHTML = mode==="role" ? Object.values(ROLE).map(([c,n])=>`<span><i style="background:${c}"></i>${n}</span>`).join("")
+    : `<span><i style="background:hsl(119,55%,45%)"></i>under half of allowable</span><span><i style="background:hsl(60,70%,48%)"></i>half to full</span><span><i style="background:hsl(0,75%,50%)"></i>over allowable (crash case)</span><span>Utilisation = worst case from single_frame.py</span>`;
+  document.querySelectorAll("[data-col]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.col===mode)));
+}
+document.querySelectorAll("[data-col]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.col;paint();})); paint();
+document.getElementById("t-parts").addEventListener("change",e=>parts.forEach(o=>o.visible=e.target.checked));
+document.getElementById("t-wheels").addEventListener("change",e=>wheels.forEach(o=>o.visible=e.target.checked));
+const CAMS={iso:[[-3600,2600,4300],[0,450,0]],side:[[0,600,6200],[0,450,0]],top:[[0,6500,1],[0,0,0]],front:[[-5200,800,0],[0,450,0]]};
+function setCam(k){const[p,t]=CAMS[k];camera.position.set(...p);controls.target.set(...t);controls.update();document.querySelectorAll("[data-cam]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cam===k)));}
+document.querySelectorAll("[data-cam]").forEach(b=>b.addEventListener("click",()=>setCam(b.dataset.cam))); setCam("iso");
+const ray=new THREE.Raycaster(), mouse=new THREE.Vector2();
+renderer.domElement.addEventListener("pointermove",e=>{const r=renderer.domElement.getBoundingClientRect();mouse.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mouse,camera);
+  const h=ray.intersectObjects(pick.filter(o=>o.visible),false)[0]; if(!h){tip.hidden=true;return;}
+  const u=h.object.userData; tip.hidden=false;
+  tip.innerHTML = u.kind==="tube" ? `<b>${ROLE[u.m.role][1]}</b><br>${u.m.a} → ${u.m.b}<br>${u.m.d} × ${u.m.t} mm · utilisation ${u.m.util.toFixed(2)}` : `<b>${u.p.name}</b>${u.p.kg?`<br>${u.p.kg} kg`:""}`;
+  tip.style.left=Math.min(e.clientX-r.left+12,r.width-310)+"px"; tip.style.top=(e.clientY-r.top+12)+"px";});
+renderer.domElement.addEventListener("pointerleave",()=>tip.hidden=true);
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(stage); resize();
+(function loop(){controls.update();renderer.render(scene,camera);requestAnimationFrame(loop);})();
+</script>
