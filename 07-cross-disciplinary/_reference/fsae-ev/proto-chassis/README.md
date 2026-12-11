@@ -599,3 +599,39 @@ rear box tying J, K, N, L and the tail. 193 members, 80 nodes.
   single_layouts.py) overlaps the driver's feet and sits in the crush zone ahead of the bulkhead.
   The frame model lumps its mass inside the survival cell beside the footwell instead; its real
   position is George's call.
+
+### Frame v5.1: tapered main hoop and the crash load path (2026-12-11)
+
+George, 2026-12-11: fix the frontal crash load path, and "keep the taper over the driver's head from
+our previous design".
+
+- **Tapered main hoop:** the legs stay at ±540 mm (the battery bay width) up to the shoulder harness
+  bar (z 650), then lean in to a 300 mm wide top (±150, as narrowed on 2026-12-06). At helmet height
+  the legs are 107–367 mm outside the 6'2" helmet; the helmet is still 56 mm under the hoop line.
+- **Braces:** from 40 mm under the hoop top back to the rear bay bulkhead, 48° off the hoop. They
+  now cross over the battery bay, so the pack lifts out only with the braces **unpinned**: they need
+  FSAE-style removable braces with double-shear pinned joints (not detailed).
+- **Crash load path:**
+  - The Volt pack is held by crash-rated retention: it bolts to both bay walls at the floor rail and
+    the side impact rail (z 69 and 360), so its forward load goes into straight rails, not floor
+    ties.
+  - The drive unit's front mounts sit on the rear bay bulkhead (new node `du_f`, z 334), so its load
+    goes straight into the bay walls.
+  - The bay bulkhead is centred in the 52 mm gap between the pack and the drive unit.
+  - Every member is now sized for the 139 kN attenuator load at the tube's yield (305 MPa). The
+    catalogue gains 50.8 × 3.05 mm for the front hoop top and its rails. Sizes are mirrored, so the
+    frame is symmetric.
+
+| Result (est.)                               | v5             | v5.1                      |
+| ------------------------------------------- | -------------- | ------------------------- |
+| Tube mass / with 25% for nodes and brackets | 92 kg / 115 kg | 107 kg / 134 kg           |
+| Torsional stiffness                         | ~3,300 N·m/°   | ~6,700 N·m/°              |
+| Peak stress, 3 g bump / 1.2 g corner        | 145 / 98 MPa   | 97 / 93 MPa               |
+| Frontal crash, peak stress (tube yield 305) | ~3,270 MPa     | 292 MPa                   |
+| Battery lifts out                           | yes            | yes, with braces unpinned |
+
+- **Still open:** the attenuator that makes 139 kN (about 2.4× the standard part); a buckling check
+  on the compressed rails, which run near 0.9 of yield in the crash case; the brace pin joints and
+  battery brackets. At rule-minimum tubes the v5.1 geometry weighs 85 kg of tube (2,300 N·m/°) but
+  reaches ~3.5× yield in the crash case. The crash, not the driving loads, sizes this frame.
+  Stiffness is now well over target, so there's room to lighten members the crash case doesn't load.

@@ -41,8 +41,8 @@ th { font-weight:600 }
 </style>
 <div class="wrap">
   <header>
-    <div class="eyebrow">07-011 · single-seat racer · layout B-V2 · frame v5</div>
-    <h1>Frame v5: carries the driving loads, not yet a frontal crash</h1>
+    <div class="eyebrow">07-011 · single-seat racer · layout B-V2 · frame v5.1</div>
+    <h1>Frame v5.1: tapered main hoop, and a load path that takes the frontal crash</h1>
     <p class="lede">Mild-steel space frame around the Volt gen 2 pack, the Tesla drive unit and MX-5 ND subframes. FSAE rules as the reference. Sized with the beam model in single_frame.py. Every figure is an estimate; the front crossmember and drive unit are still estimated shapes.</p>
   </header>
   <div class="stats" id="stats"></div>
@@ -61,12 +61,13 @@ th { font-weight:600 }
   </section>
   <div class="cols">
     <div><h2>Open issues, most important first</h2><ol>
-      <li><b>Frontal crash load path fails.</b> <span>17.4 kJ to absorb (2.4× an FSAE car), ~139 kN mean at 20 g. The force enters high while the battery and drive unit sit low, so it bends tubes. Needs straight rails from the bulkhead to the battery-bay and drive-unit mounts, crash-rated battery retention, and a stronger attenuator.</span></li>
+      <li><b>The attenuator itself.</b> <span>The frame now carries ~139 kN mean (17.4 kJ, 2.4× an FSAE car's energy) without passing tube yield, in a linear model with no buckling check. The crash box that makes that force, about 2.4× the standard part, is not designed yet.</span></li>
+      <li><b>Removable main hoop braces.</b> <span>The braces now cross over the battery bay, so the pack lifts out only with them unpinned. They need FSAE-style double-shear pinned joints, not yet detailed.</span></li>
       <li><b>HV box placement.</b> <span>The layout put it in the nose, where it hits the driver's feet and sits in the crush zone. The frame model moved its mass beside the footwell inside the cell; where it really goes changes the 46/54 split.</span></li>
       <li><b>Drive unit size and ND rear crossmember</b> <span>are estimates, so rear clashes are unchecked.</span></li>
       <li><b>Front crossmember height</b> <span>is estimated from drawings; the footwell ties clear it by only millimetres.</span></li>
       <li><b>FSAE tube sizes</b> <span>are from memory; check against the current rulebook.</span></li>
-      <li><b>Not modelled:</b> <span>frame self-weight, buckling, harness, steering column and pedal mounts, a removable brace over the battery bay.</span></li>
+      <li><b>Not modelled:</b> <span>frame self-weight, buckling, harness, steering column and pedal mounts, the brace pin joints, battery retention brackets.</span></li>
     </ol></div>
     <div><h2>Tube schedule</h2><div class="tablebox"><table id="sched"></table></div></div>
   </div>
@@ -79,11 +80,12 @@ const ROLE = { hoop:["#c0392b","Main and front hoops"], brace:["#e67e22","Hoop b
   bh_support:["#5dade2","Bulkhead supports"], shoulder:["#d35400","Shoulder harness bar"], other:["#7f8c8d","Other frame tubes"] };
 const stats = [
   ["Frame mass (est.)", `${D.frame_kg} kg`, `${D.tube_kg} kg of tube + 25% nodes`, ""],
-  ["Torsional stiffness", `${D.kt.toLocaleString()} N·m/°`, "target 1,500–3,000", "ok"],
-  ["Worst driving load", `${Math.max(D.peaks.bump_3g,D.peaks["brake_1.2g"],D.peaks["corner_1.2g"])} MPa`, "3 g bump; 1.24× under welded yield (180), 2.1× under tube yield", "mid"],
+  ["Torsional stiffness", `${D.kt.toLocaleString()} N·m/°`, "above the 1,500–3,000 target: the crash tubes stiffen it", "ok"],
+  (() => { const w = Math.max(D.peaks.bump_3g, D.peaks["brake_1.2g"], D.peaks["corner_1.2g"], D.peaks["brake+corner"]);
+    return ["Worst driving load", `${w} MPa`, `${(180/w).toFixed(1)}× under welded yield (180), ${(305/w).toFixed(1)}× under tube yield`, "ok"]; })(),
   ["Helmet under hoop line", `${D.helmet_gap} mm`, "FSAE ≥ 50", "ok"],
-  ["Battery lifts out", D.lift_hits.length ? `${D.lift_hits.length} tubes over it` : "Yes", "no tube over the Volt block", D.lift_hits.length ? "bad" : "ok"],
-  ["Frontal crash", "Fails", `${(D.crash.energy_J/1000).toFixed(1)} kJ, ${(D.crash.force_N/1000).toFixed(0)} kN mean; members up to ${D.crash_other_max.toFixed(1)}× yield`, "bad"],
+  ["Battery lifts out", D.lift_hits.length ? `${D.lift_hits.length} tubes over it` : "Yes, braces unpinned", "only the two main hoop braces cross the Volt block", D.lift_hits.length ? "bad" : "mid"],
+  ["Frontal crash", D.peaks.crash_front <= 305 ? "Passes (linear)" : "Fails", `${(D.crash.energy_J/1000).toFixed(1)} kJ, ${(D.crash.force_N/1000).toFixed(0)} kN mean; peak ${D.peaks.crash_front} MPa vs 305 tube yield; no buckling check`, D.peaks.crash_front <= 305 ? "mid" : "bad"],
 ];
 document.getElementById("stats").innerHTML = stats.map(([l,v,s,c]) => `<div class="stat ${c}"><span>${l}</span><b>${v}</b><span>${s}</span></div>`).join("");
 const sch = Object.entries(D.schedule).sort((a,b)=>b[1]-a[1]);
