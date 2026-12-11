@@ -188,7 +188,9 @@ def frame_and_body(name, parts, wb, head_top):
     body = box("body panels (est.)", "body", x0, x1, -half - 15, half + 15, FLOOR - 5, 600, body_kg, "#bdc3c7")
     body["wire"] = True
     body["hidden"] = True
-    hv = box("HV box, BMS, DC-DC, 12 V, cooling (est.)", "chassis", wb - 120, wb + 260, -250, 250, 470, 600, HV_LV_KG, "#8e44ad")
+    # over the drive unit, 10 mm above its top (was z 470-600, 54 mm into it), behind the rear damper-top cross tube
+    hv_z0 = R + 25 + SDU[2] / 2 + 10  # drive unit centre zc + half its height + 10
+    hv = box("HV box, BMS, DC-DC, 12 V, cooling (est.)", "chassis", wb - 10, wb + 370, -250, 250, hv_z0, hv_z0 + 130, HV_LV_KG, "#8e44ad")
     return [frame, hoop, body, hv], 2 * half
 
 

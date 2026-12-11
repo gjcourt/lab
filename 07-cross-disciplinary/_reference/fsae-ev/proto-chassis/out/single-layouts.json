@@ -10,8 +10,8 @@
   "with_driver_kg": 928,
   "front_pct": 45,
   "rear_pct": 55,
-  "cg_z": 303,
-  "cg_z_car": 288,
+  "cg_z": 306,
+  "cg_z_car": 291,
   "battery_cg_z": 251,
   "frame_kg": 93.2,
   "lift": [
@@ -300,16 +300,16 @@
     "name": "HV box, BMS, DC-DC, 12 V, cooling (est.)",
     "group": "chassis",
     "x": [
-     1989.0,
-     2369.0
+     2099.0,
+     2479.0
     ],
     "y": [
      -250,
      250
     ],
     "z": [
-     470,
-     600
+     534.0,
+     664.0
     ],
     "kg": 45.0,
     "color": "#8e44ad",
@@ -746,8 +746,8 @@
   "with_driver_kg": 941,
   "front_pct": 37,
   "rear_pct": 63,
-  "cg_z": 303,
-  "cg_z_car": 288,
+  "cg_z": 306,
+  "cg_z_car": 292,
   "battery_cg_z": 251,
   "frame_kg": 102.9,
   "lift": [
@@ -1036,16 +1036,16 @@
     "name": "HV box, BMS, DC-DC, 12 V, cooling (est.)",
     "group": "chassis",
     "x": [
-     2281.90705497573,
-     2661.90705497573
+     2391.90705497573,
+     2771.90705497573
     ],
     "y": [
      -250,
      250
     ],
     "z": [
-     470,
-     600
+     534.0,
+     664.0
     ],
     "kg": 45.0,
     "color": "#8e44ad",
@@ -1482,8 +1482,8 @@
   "with_driver_kg": 928,
   "front_pct": 51,
   "rear_pct": 49,
-  "cg_z": 286,
-  "cg_z_car": 258,
+  "cg_z": 289,
+  "cg_z_car": 261,
   "battery_cg_z": 186,
   "frame_kg": 93.9,
   "lift": [
@@ -1773,16 +1773,16 @@
     "name": "HV box, BMS, DC-DC, 12 V, cooling (est.)",
     "group": "chassis",
     "x": [
-     1989.0,
-     2369.0
+     2099.0,
+     2479.0
     ],
     "y": [
      -250,
      250
     ],
     "z": [
-     470,
-     600
+     534.0,
+     664.0
     ],
     "kg": 45.0,
     "color": "#8e44ad",
@@ -2217,10 +2217,10 @@
   "body_width": 1120,
   "car_kg": 609,
   "with_driver_kg": 709,
-  "front_pct": 39,
-  "rear_pct": 61,
-  "cg_z": 334,
-  "cg_z_car": 319,
+  "front_pct": 38,
+  "rear_pct": 62,
+  "cg_z": 338,
+  "cg_z_car": 323,
   "battery_cg_z": 312,
   "frame_kg": 92.7,
   "lift": [
@@ -2509,16 +2509,16 @@
     "name": "HV box, BMS, DC-DC, 12 V, cooling (est.)",
     "group": "chassis",
     "x": [
-     2189.3070549757294,
-     2569.3070549757294
+     2299.3070549757294,
+     2679.3070549757294
     ],
     "y": [
      -250,
      250
     ],
     "z": [
-     470,
-     600
+     534.0,
+     664.0
     ],
     "kg": 45.0,
     "color": "#8e44ad",
@@ -2670,8 +2670,8 @@
   "with_driver_kg": 709,
   "front_pct": 46,
   "rear_pct": 54,
-  "cg_z": 334,
-  "cg_z_car": 319,
+  "cg_z": 338,
+  "cg_z_car": 323,
   "battery_cg_z": 312,
   "frame_kg": 92.7,
   "lift": [
@@ -2968,8 +2968,8 @@
      250
     ],
     "z": [
-     470,
-     600
+     534.0,
+     664.0
     ],
     "kg": 45.0,
     "color": "#8e44ad",

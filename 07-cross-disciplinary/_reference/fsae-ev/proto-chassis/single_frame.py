@@ -1,18 +1,18 @@
-"""Single-seat racer: frame v5 around layout B-V2 (07-011, design-spec D22).
+"""Single-seat racer: frame v5.1 around layout B-V (07-011, design-spec D22).
 
 George, 2026-12-11: single seat, Tesla small drive unit, Chevrolet Volt gen 2 pack behind the driver,
-HV box and cooling in the nose (B-V2), MX-5 ND subframes bolted in whole, driver's legs over the ND
+HV box over the drive unit (B-V; George moved it out of the nose 2026-12-11), MX-5 ND subframes bolted in whole, driver's legs over the ND
 front crossmember. "We have to redesign the frame now."
 
 What this does:
-- builds a node/tube mild-steel space frame around the B-V2 packaging (out/single-layouts.json);
+- builds a node/tube mild-steel space frame around the B-V packaging (out/single-layouts.json);
 - FSAE rules as the reference: main hoop, front hoop, main hoop braces, front bulkhead, side impact
   structure, shoulder harness bar, firewall; rule minimum tube sizes as the floor (sizes as recalled
   from the FSAE rules; check them against the current rulebook before buying tube);
 - puts the ND front (C, E, F, damper top D) and rear (J, K, N, damper top L) mount points on nodes,
   using road_frame.py's ND underbody data, front points from the front axle, rear from the rear axle;
 - sizes tubes with road_fea's beam element and road_frame's load cases (3 g bump, 1.2 g cornering,
-  1.2 g braking, 0.9 g + 0.9 g) at the B-V2 masses, plus a frontal crash case;
+  1.2 g braking, 0.9 g + 0.9 g) at the B-V masses, plus a frontal crash case;
 - checks torsional stiffness, the helmet's 50 mm under the hoop line, tube clashes with the packaged
   parts and the ND front crossmember envelope, and that the Volt block lifts straight out;
 - writes out/single-frame.json for a three.js viewer.
@@ -35,7 +35,7 @@ import numpy as np
 import road_fea as rf
 
 HERE = Path(__file__).parent
-LAYOUT = {r["key"]: r for r in json.loads((HERE / "out" / "single-layouts.json").read_text())}["B-V2"]
+LAYOUT = {r["key"]: r for r in json.loads((HERE / "out" / "single-layouts.json").read_text())}["B-V"]
 PARTS = LAYOUT["parts"]
 WB = float(LAYOUT["wheelbase"])
 G = 9.81
@@ -252,18 +252,20 @@ def build_elems(xyz0, members):
 
 def lumps(xyz0, idx):
     """Sprung masses from the layout: the Volt pack on its retention points on both bay walls, the drive
-    unit on its mounts, everything else spread over its 4 nearest frame nodes (HV box beside the
-    footwell, see the open item on its position)."""
+    unit and the HV box on their mounts, everything else spread over its 4 nearest frame nodes."""
     m = {}
     for p in PARTS:
         if p["group"] in ("wheel", "frame", "body") or p["kg"] <= 0:
             continue
         kg = p["kg"]
         q = np.array([(p[a][0] + p[a][1]) / 2 for a in ("x", "y", "z")])
-        if p["name"].startswith("HV box"):  # moved inside the survival cell beside the footwell (open item 1)
-            q = np.array([0.0, 0.0, 500.0])
         if p["group"] == "battery":  # crash-rated retention: bolted to both bay walls at the floor and side-impact rails
             mounts = [idx[k + s] for k in ("mh_lo", "bm_lo", "bb_lo", "mh_sis", "bm_sis", "bb_sis") for s in ("_L", "_R")]
+            for k in mounts:
+                m[k] = m.get(k, 0) + kg / len(mounts)
+            continue
+        if p["name"].startswith("HV box"):  # on a tray between the rear upper rails, over the drive unit
+            mounts = [idx[k + s] for k in ("rk_hi", "rn_hi") for s in ("_L", "_R")]
             for k in mounts:
                 m[k] = m.get(k, 0) + kg / len(mounts)
             continue
@@ -393,7 +395,7 @@ def checks(out):
     names = {v: k for k, v in out["idx"].items()}
     clash, mount_contacts = [], []
     boxes = [p for p in PARTS if p["group"] in ("battery", "drive", "driver", "chassis")
-             and not p["name"].startswith(("HV box", "ND rear subframe", "driver thighs", "driver shins", "driver feet"))]
+             and not p["name"].startswith(("ND rear subframe", "driver thighs", "driver shins", "driver feet"))]
     # legs: an inclined slab (the layout's leg boxes are axis-aligned bounds, far too big for this)
     th = math.radians(LAYOUT["leg_deg"])
     hip_x, hip_z, sole_x = LAYOUT["hip_x"], 82.0 + 110.0, LAYOUT["sole_x"]
@@ -439,7 +441,7 @@ def main():
         sched[f"{d} x {w}"] += lengths[m] / 1000
     worst = sorted(out["util"].items(), key=lambda kv: -kv[1])[:6]
     names = {v: k for k, v in out["idx"].items()}
-    print(f"frame v5 (single seat, B-V2): {len(members)} members, {len(out['xyz0'])} nodes, sized in {out['iterations']} steps")
+    print(f"frame v5.1 (single seat, B-V): {len(members)} members, {len(out['xyz0'])} nodes, sized in {out['iterations']} steps")
     print(f"sprung mass lumped {out['m_tot']:.0f} kg; tube {out['mass']:.1f} kg, +25% nodes/brackets = {out['mass'] * 1.25:.0f} kg")
     print(f"torsional stiffness {out['kt']:.0f} N m/deg (target 1,500-3,000)")
     print(f"main hoop top z {Z_MH_TOP:.0f}; helmet {ck['helmet_gap']} mm under the hoop line (rule >= 50)")
@@ -456,7 +458,7 @@ def main():
     print(f"attenuator: {CRASH['energy_J'] / 1000:.1f} kJ ({CRASH['energy_J'] / CRASH['energy_300kg_J']:.2f}x a 300 kg car), "
           f"{CRASH['crush_mm']:.0f} mm crush at {G_MEAN:.0f} g mean, {CRASH['force_N'] / 1000:.0f} kN mean force")
     data = dict(
-        layout="B-V2", wheelbase=WB, kt=round(out["kt"]), tube_kg=round(out["mass"], 1), frame_kg=round(out["mass"] * 1.25),
+        layout="B-V", wheelbase=WB, kt=round(out["kt"]), tube_kg=round(out["mass"], 1), frame_kg=round(out["mass"] * 1.25),
         mh_top_z=Z_MH_TOP, helmet_gap=ck["helmet_gap"], crash=CRASH,
         peaks={k: round(max(max(a, b) for a, b, *_ in st)) for k, st in out["res"].items()}, allow=ALLOW,
         schedule={k: round(v, 2) for k, v in sched.items()}, clashes=ck["clash"], lift_hits=ck["lift_hits"],

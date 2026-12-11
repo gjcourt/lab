@@ -511,6 +511,13 @@ George decides these; the spec does not assume an answer.
   no continuous power rating published; whether the (probably three) sections can be separated and
   re-boxed; used-pack health (no confirmed sold prices). Research:
   [battery-options.md](battery-options.md) §Volt gen 2.
+- **D22 update (2026-12-11, later): HV box moved to the rear, over the drive unit (layout B-V); B-V2
+  is dropped.** The frame pass found the nose position put the box in the attenuator's crush zone
+  and overlapping the 6'2" driver's feet, with HV cable running forward past the driver and back.
+  George picked "Rear, over the drive unit" over "beside the footwell". Split 38/62 front/rear with
+  driver (est.). The box now sits 10 mm above the drive unit (it overlapped it by 54 mm in the
+  earlier B-V model), behind the rear damper-top cross tube, on the rear upper rails. The 45 kg lump
+  includes the cooling; where the radiator goes is open. Frame v5.1: proto-chassis/README.md.
 
 ## References to gather (Phase 0)
 

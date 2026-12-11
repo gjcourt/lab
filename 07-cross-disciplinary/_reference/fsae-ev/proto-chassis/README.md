@@ -630,6 +630,11 @@ our previous design".
 | Frontal crash, peak stress (tube yield 305) | ~3,270 MPa     | 292 MPa                   |
 | Battery lifts out                           | yes            | yes, with braces unpinned |
 
+- **HV box moved to the rear (George, 2026-12-11; design-spec D22):** the frame is now built on
+  layout B-V. The box is 10 mm above the drive unit and behind the rear damper-top cross tube (x
+  2,299–2,679, z 534–664), on a tray between the rear upper rails, and the clash check now includes
+  it. Split 38/62 with driver. Re-sized: 106 kg of tube (~132 kg), ~6,100 N·m/°, worst driving load
+  118 MPa, crash peak 302 MPa vs 305. The v5.1 column above is the run before this move.
 - **Still open:** the attenuator that makes 139 kN (about 2.4× the standard part); a buckling check
   on the compressed rails, which run near 0.9 of yield in the crash case; the brace pin joints and
   battery brackets. At rule-minimum tubes the v5.1 geometry weighs 85 kg of tube (2,300 N·m/°) but
