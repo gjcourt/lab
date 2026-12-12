@@ -543,6 +543,9 @@ George decides these; the spec does not assume an answer.
 - **D22 update (2026-12-11): space (D7).** George chose to outsource the frame: a fabrication shop
   welds it and he assembles the car in a smaller space that stores and charges it (not found yet).
   The welding class and home fixture table drop out; the frame ships as a shop-ready package.
+- **D22 update (2026-12-11): run time (D9).** One 30-minute track session at full pace between
+  charges (George). Rough estimate puts the Volt pack at ~20–30 min, so a lap-energy check comes
+  before cooling is sized.
 
 ## References to gather (Phase 0)
 

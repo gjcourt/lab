@@ -26,7 +26,11 @@ In rough order: each block needs the ones above it. Decisions are asked one at a
 
 ### 1. Decisions still open from D22
 
-- **Run time** (R2: back to 30/60 min?). It sets how hard the pack and cooling are worked.
+- ~~Run time~~ **decided (George, 2026-12-11): one 30-minute track session at full pace** between
+  charges (autocross is then easy). The pack is fixed, so this sizes cooling and pack use. Rough
+  estimate: the Volt pack (18.4 kWh nominal) gives ~20–30 min at track pace, so 30 min may be at its
+  limit. **Next:** an energy check (lap simulation of Thunderhill at the car's power and mass)
+  before the cooling is sized; if it falls short, cap power or accept shorter sessions.
 - ~~Space~~ **decided (George, 2026-12-11): outsource the frame.** A fabrication shop welds the
   frame; George assembles the car in a smaller space that only has to store and charge it. That
   space is not found yet. The frame has to leave CAD as a shop-ready package: tube cut list with
