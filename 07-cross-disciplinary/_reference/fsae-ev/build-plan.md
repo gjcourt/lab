@@ -31,12 +31,11 @@ In rough order: each block needs the ones above it. Decisions are asked one at a
   estimate: the Volt pack (18.4 kWh nominal) gives ~20–30 min at track pace, so 30 min may be at its
   limit. **Next:** an energy check (lap simulation of Thunderhill at the car's power and mass)
   before the cooling is sized; if it falls short, cap power or accept shorter sessions.
-- ~~Space~~ **decided (George, 2026-12-11): outsource the frame.** A fabrication shop welds the
-  frame; George assembles the car in a smaller space that only has to store and charge it. That
-  space: George has a garage that fits a small welding table (George, 2026-12-11). The frame has to
-  leave CAD as a shop-ready package: tube cut list with notches, joint and weld spec, fixture
-  points, and the tab drawings. Get quotes from two or three chassis shops in Phase 2, and the home
-  welding class drops out of the plan.
+- ~~Space~~ **decided (George, 2026-12-11): George welds the frame himself, in his garage**, which
+  fits a small welding table. He first chose to outsource it, then changed after seeing the cost (a
+  shop-built one-off frame is roughly $10,000–20,000, estimated from listed prices; see the
+  2026-12-11 session). He expects to need MIG practice and fixtures to hold the frame square: see
+  [Frame fabrication](#frame-fabrication-george-welds-it) below.
 - **Venues** (George, 2026-12-06): autocross (SCCA SF Region, Crows Landing) first, private track
   days (Thunderhill formula group) second; see [venues.md](venues.md).
 - ~~Transport~~ **decided (George, 2026-12-11): rent a car trailer (and a tow vehicle if needed) per
@@ -66,7 +65,56 @@ The frame is built around estimated shapes. Before it is frozen:
 - Check the FSAE tube sizes against the current rulebook (the model uses sizes from memory).
 - Crash box: a press crush test of a pre-crushed sample or a supplier certificate, and an FEA or
   test of the plate on the bulkhead.
-- Freeze the frame, export it to Onshape, and order laser-cut, notched tube.
+- Freeze the frame, export it to Onshape, and order laser-cut, notched tube and bent hoops.
+- Export the fixture drawings (build board, node fixtures, pickup fixtures) from the same CAD.
+
+### Frame fabrication (George welds it)
+
+This is the spec's §4 fabrication plan, now with George welding all of it. Costs are rough
+estimates.
+
+**Material and cutting.** Mild steel (DOM/ERW) at FSAE sizes, as the beam model already assumes (305
+MPa tube yield, 180 MPa welded). Mild steel is what MIG suits; don't switch to 4130. Every tube is
+laser-cut and notched from the CAD by a tube-laser service, so fit-up doesn't depend on hand
+notching. The main and front hoops are ordered bent from a bending service rather than buying a
+bender. Est. $2,000–4,000 for tube, cutting and bends.
+
+**MIG practice before the frame** (proposed):
+
+1. A beginner MIG class at a community college or makerspace (cost and schedule to check).
+2. Practice on the frame's own tube sizes and walls, ordered with the frame tube: butt joints,
+   fish-mouth T joints at 90° and at shallow angles, cluster nodes with three or four tubes, and
+   vertical and overhead positions, because the frame can't always be turned.
+3. Test the practice welds: saw through them and etch the cut face to check penetration, and break T
+   joints in a vise to see whether the weld or the tube fails. Move to the frame only when a run of
+   coupons of each joint type passes.
+4. Build the welding table and the frame jig as the first real projects: they are practice that gets
+   used.
+
+**Fixtures to keep the frame square:**
+
+- **Small welding table** in the garage for flat sub-assemblies: bulkheads, hoop bracing, tabs and
+  brackets.
+- **Frame build board**: a flat, level base about the frame's length (~3 m) and width, for example a
+  ladder of rectangular steel tube on levelling feet, shimmed flat to about 1 mm. It has a
+  centreline and reference holes marked from the CAD datums. It must fit the garage with room to
+  work around it (length to check).
+- **Node fixtures**: laser-cut steel plates or uprights, exported from the CAD, that bolt to the
+  board at known positions and cradle each tube or node at its height. Hoop and bulkhead templates
+  hold those in plane.
+- **Pickup fixtures**: bolts through the suspension pickup holes locate the mounting tabs, so the
+  geometry comes from the jig, not from measuring.
+- **Welding sequence**: tack the whole frame in the jig first, check the diagonals and the pickups
+  against the CAD, then weld in short balanced stitches, alternating sides and letting it cool, with
+  the frame clamped in the jig until all the welding is done. Measure again after release.
+
+**Tools** (George already owns a helmet, gloves and jacket): MIG welder and gas (~$1,400, spec §12),
+angle grinder and flap discs, plenty of clamps and welding magnets, a square, level, tape and a
+cross-line laser, a fire extinguisher and ventilation. The welder likely needs a 240 V outlet in the
+garage (to check). Build board and fixtures est. $500–1,500.
+
+**Est. total for a self-built frame:** about $4,000–7,000 including tools, against ~$10,000–20,000
+for a shop-built one. This does not include George's time, which is the real cost.
 
 ### 4. Cockpit
 
@@ -148,16 +196,16 @@ sandwich) and how much of the car it covers are open.
 
 ## Build phases
 
-| Phase | Work                                                                                         | Exit                                                          |
-| ----- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| 0     | Close the D22 decisions (run time, venues and transport, budget, assembly space)             | Decisions recorded; budget v3                                 |
-| 1     | Buy and measure the drive unit, pack and ND subframes; choose the drive unit control         | Real dimensions in the model; pack health known               |
-| 2     | Finish the frame, cockpit, lamp and mirror mounts in CAD; crash box test; frame shop quotes  | Frame frozen; tube ordered; crush test passed                 |
-| 3     | Bench powertrain: drive unit, VCU and logging at low voltage, then HV, with the BECM decoded | Motor spins under VCU control; every §8 fault tested          |
-| 4     | Frame built by the shop; suspension, steering, brakes; rolling chassis                       | Rolling chassis, alignment set                                |
-| 5     | Pack re-box and test                                                                         | Pack passes isolation, BMS and charge tests                   |
-| 6     | HV box, cooling, LV harness, lights and mirrors; first low-speed runs in a lot               | Brake lock test; every shutdown path verified; all lamps work |
-| 7     | Body, shakedown, data-driven setup, first autocross or track day                             | Completes an event session                                    |
+| Phase | Work                                                                                             | Exit                                                          |
+| ----- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| 0     | Close the D22 decisions (run time, venues and transport, budget, assembly space)                 | Decisions recorded; budget v3                                 |
+| 1     | Buy and measure the drive unit, pack and ND subframes; choose the drive unit control             | Real dimensions in the model; pack health known               |
+| 2     | Finish the frame, cockpit, lamp and mirror mounts in CAD; crash box test; MIG class and practice | Frame frozen; tube ordered; crush test passed                 |
+| 3     | Bench powertrain: drive unit, VCU and logging at low voltage, then HV, with the BECM decoded     | Motor spins under VCU control; every §8 fault tested          |
+| 4     | Build the jig; weld the frame; suspension, steering, brakes; rolling chassis                     | Rolling chassis, alignment set                                |
+| 5     | Pack re-box and test                                                                             | Pack passes isolation, BMS and charge tests                   |
+| 6     | HV box, cooling, LV harness, lights and mirrors; first low-speed runs in a lot                   | Brake lock test; every shutdown path verified; all lamps work |
+| 7     | Body, shakedown, data-driven setup, first autocross or track day                                 | Completes an event session                                    |
 
 ## Later, if the car is registered
 
