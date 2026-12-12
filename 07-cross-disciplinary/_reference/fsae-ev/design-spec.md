@@ -556,6 +556,10 @@ George decides these; the spec does not assume an answer.
 - **D22 update (2026-12-11): transport (R8).** Rent a car trailer per event (George).
 - **D22 update (2026-12-11): budget (R10).** $50,000 cap, all in (George), up from $42,000; budget
   v3 ([build-plan.md](build-plan.md)) estimates ~$28,000–61,000, ~$44,000 in the middle.
+- **D22 update (2026-12-12): drive unit and controller.** EV West's Model 3 rear drive unit starter
+  kit with the EV Controls T2-C controller, $9,900 (George; 277–408 V, up to 220 kW, 88 kg), instead
+  of a used unit with an AEM or open-source control board. Budget v3 moves to ~$36,000–67,000,
+  ~$51,000 in the middle, about $1,000 over the cap.
 
 ## References to gather (Phase 0)
 

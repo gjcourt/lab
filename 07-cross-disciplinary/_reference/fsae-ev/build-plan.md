@@ -47,8 +47,9 @@ In rough order: each block needs the ones above it. Decisions are asked one at a
   event.** No trailer to store; tie-down points on the frame and a winch or push-on plan are needed,
   and the car must roll and steer without HV power.
 - ~~Budget~~ **decided (George, 2026-12-11): $50,000 cap, all in** (raised from the road car's
-  $42,000). Budget v3 below puts the single-seat car at ~$28,000–61,000, ~$44,000 in the middle, so
-  the cap covers the middle with room for a line or two to come in high.
+  $42,000). Budget v3 below put the single-seat car at ~$28,000–61,000, ~$44,000 in the middle. With
+  the EV West drive unit kit (2026-12-12) it is ~$36,000–67,000, ~$51,000 in the middle: about
+  $1,000 over the cap, so one of the levers below is needed.
 
 All the D22 decisions are now closed; Phase 0 is done except finding real prices.
 
@@ -61,8 +62,12 @@ The frame is built around estimated shapes. Before it is frozen:
   re-boxed, and measure them (the model uses one 520 × 1,000 × 460 mm block).
 - Buy or measure the **ND subframes**: the rear crossmember and the front crossmember height are
   estimates, and the footwell ties clear the front one by only millimetres.
-- Choose how the **drive unit is controlled** (the Tesla inverter needs a third-party control board)
-  and confirm it can cap power near the pack's ~120 kW.
+- ~~Choose how the drive unit is controlled~~ **decided (George, 2026-12-12): EV West's Model 3 rear
+  drive unit starter kit with the EV Controls T2-C controller, $9,900.** George is comfortable
+  tuning, but the kit takes out the hardware risk (a used unit of unknown condition, and inverter
+  failures on an unproven control board) on his first HV system. Ask EV West before ordering whether
+  the unit is new or used and tested, whether the T2-C can switch between the two power maps and cap
+  power near the pack's ~120 kW, and whether coolant and oil-pump control are included.
 
 #### Sourcing round 1 (2026-12-12)
 
@@ -89,9 +94,8 @@ fall inside their existing ranges. Two things move:
 
 - **Drive unit route.** A bare used unit plus the AEM board and a VCU300 comes to ~$5,500–7,000. EV
   West's $9,900 kit is the plug-and-play option and replaces three budget lines (drive unit, board,
-  VCU) plus some of the axle line. That's ~$3,000–6,000 over budget v3's low end, and the kit comes
-  with a known-working controller. The open-source board is cheapest but asks the most of George's
-  time.
+  VCU) plus some of the axle line. The open-source board is cheapest but asks the most of George's
+  time. **George chose the kit (2026-12-12);** budget v3 below now carries it.
 - **Donor ND versus separate parts.** About $2,200 buys the four corners and the rack from Redline,
   before brakes. A salvage ND at ~$1,750–7,500 plus fees also brings brakes, pedals, wheels and the
   subframes, and the rest resells (Redline asks $3,000 for a used 2.0 long block). There's no
@@ -251,10 +255,8 @@ _est._ have no source yet.
 
 | Area       | Line                                                                                          | Low     | High    | Basis                                                                     |
 | ---------- | --------------------------------------------------------------------------------------------- | ------- | ------- | ------------------------------------------------------------------------- |
-| Powertrain | Tesla small drive unit, used                                                                  | $500    | $1,500  | eBay asking ~$260–1,320 (part 1035000-00-J); condition unknown            |
-| Powertrain | AEM SDU control board (30-8403)                                                               | $1,080  | $1,130  | AEM, JEGS, Vivid listings                                                 |
-| Powertrain | Vehicle control unit (AEM VCU200, or an open-source board)                                    | $400    | $1,600  | VCU200 ~$1,500–1,580 (one listing discontinued); open-source _est._       |
-| Powertrain | Stub axles and halfshafts, drive unit to ND hubs                                              | $1,000  | $2,500  | EV West stub axles $750; halfshafts _est._                                |
+| Powertrain | EV West Model 3 rear drive unit starter kit, EV Controls T2-C (decided 2026-12-12)            | $9,900  | $9,900  | EV West listing, 2026-12-12; includes controller, pedal, 2 axles          |
+| Powertrain | Halfshafts or adapters, kit axles to ND hubs                                                  | $500    | $1,800  | _est._; depends on what the kit's axles fit                               |
 | Battery    | Volt gen 2 pack, used                                                                         | $1,500  | $4,000  | eBay asking $1,000–3,000; repair-trade salvage $2,500–6,000               |
 | Battery    | Re-box: enclosure, mounts, cooling plumbing, harness                                          | $800    | $2,000  | _est._                                                                    |
 | HV         | IMD, contactors, main fuse, precharge, MSD, BSPD, TSAL, shutdown buttons, inertia switch      | $1,700  | $2,600  | hv-systems-options.md (EV200s ~$480, fuse ~$350–500, IMD _est._ $300–500) |
@@ -276,8 +278,8 @@ _est._ have no source yet.
 | LV         | Dash, logger, CAN tools, fuse/relay box or power module, harness, pedal sensors, switch panel | $1,000  | $2,500  | _est._                                                                    |
 | LV         | DOT lamps, mirrors, brackets                                                                  | $300    | $800    | _est._                                                                    |
 | Body       | Panels, nose, sidepods (not designed)                                                         | $500    | $2,500  | _est._                                                                    |
-|            | **Parts**                                                                                     | ~21,100 | ~47,000 |                                                                           |
-|            | **Parts + 15% contingency**                                                                   | ~24,300 | ~54,100 |                                                                           |
+|            | **Parts**                                                                                     | ~28,500 | ~52,000 |                                                                           |
+|            | **Parts + 15% contingency**                                                                   | ~32,800 | ~59,800 |                                                                           |
 
 **Outside the parts total:**
 
@@ -289,15 +291,14 @@ _est._ have no source yet.
 - **Running costs per event, not costed:** trailer (and tow vehicle) rental, entry (SCCA SF Region
   Solo $60/day in 2026, plus membership), tyre wear.
 
-**All in: ~$28,000 (low) to ~$61,000 (high); the middle of every range comes to ~$44,000.** The
-spread is mostly used-part condition (drive unit, pack, ND parts), the crash box test, and the body,
-which isn't designed.
+**All in: ~$36,000 (low) to ~$67,000 (high); the middle of every range comes to ~$51,000, about
+$1,000 over the $50,000 cap** (it was ~$44,000 before the drive unit kit, 2026-12-12). The spread is
+mostly used-part condition (pack, ND parts), the crash box test, and the body, which isn't designed.
 
 **Levers if it runs high:**
 
 - Buy a damaged ND as a parts donor: subframes, arms, knuckles, hubs, brakes, rack, pedals and
   wheels in one purchase, reselling the rest (price not researched).
-- An open-source VCU instead of the VCU200 (~$1,000 less), at the cost of more of George's time.
 - BC Racing coilovers rather than Fortune Auto (~$600 less); used wheels.
 - A minimal first body (nose and side panels only), with the rest later.
 
