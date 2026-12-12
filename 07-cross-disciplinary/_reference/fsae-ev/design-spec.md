@@ -530,10 +530,10 @@ George decides these; the spec does not assume an answer.
   proto-chassis/README.md and crash_box.py.
 - **D22 update (2026-12-11): torsional stiffness target ≥ 3,500 N·m/° (George: "target torsional
   stiffness above 3500")**, up from 1,500–3,000. Frame v5.3 after the weight pass: ~4,190 N·m/°,
-  ~108 kg (86 kg of tube). The battery-bay floor X is dropped, with one corner-to-corner diagonal
-  put back under the pack, and the cockpit floor X kept (George). A 2 mm 5052 tray, bonded and
-  riveted under the bay floor tubes, closes the bay (George, 2026-12-11; 3.5 kg, adds ~no
-  stiffness).
+  ~108 kg (86 kg of tube). The battery-bay floor X is dropped, with one straight crossmember across
+  mid-bay under the pack (George; it replaced a corner-to-corner diagonal for better tray coverage),
+  and the cockpit floor X kept (George). A 2 mm 5052 tray, bonded and riveted under the bay floor
+  tubes, closes the bay (George, 2026-12-11; 3.5 kg, adds ~no stiffness).
 - **D22 update (2026-12-11): lights, blinkers and mirrors (George: "I would like to add lights and
   blinkers and mirrors to the car").** Track now, street later: DOT-marked lamps and CVC-compliant
   mirrors, so a later registration doesn't mean replacing them; the rest of R11 stays dropped. Plan:

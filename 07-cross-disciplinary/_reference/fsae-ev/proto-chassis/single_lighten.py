@@ -57,7 +57,7 @@ PROTECT = {"bm_lo|bm_sis|side", "bm_sis|bm_hi|side", "bb_lo|bb_sis|side", "bb_si
            "s_lo|mh_lo|x", "fh_lo|s_lo|x",  # cockpit floor X: kept (George, 2026-12-11)
            "bb_lo|bb_hi|x", "bb_lo|bb_lo|cross", "bb_sis|bb_sis|cross", "bb_hi|bb_hi|cross",
            "bb_c|bb_c|cross", "du_f|du_f|cross",  # battery bay rear bulkhead: the pack's rear-impact wall
-           "mh_lo|bb_lo|diag"}  # battery bay floor diagonal: put back by George, 2026-12-11
+           "bm_lo|bm_lo|cross"}  # battery bay floor crossmember under the pack: George, 2026-12-11 (replaced the diagonal)
 
 
 def protected(c):

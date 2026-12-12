@@ -100,6 +100,10 @@ def mh_top_z():
 Z_MH_TOP = mh_top_z()
 
 
+# tubes the weight pass removed that George put back: the mid-bay floor crossmember under the pack
+# (2026-12-11; best tray coverage, 160 mm max unsupported, for ~1 kg; replaces the floor diagonal)
+KEEP = {"bm_lo|bm_lo|cross"}
+
 # tubes removed by the weight-saving pass (single_lighten.py, out/single-lighten.json); FRAME_VARIANT overrides
 _LIGHT = HERE / "out" / "single-lighten.json"
 VARIANT = json.loads(__import__("os").environ.get("FRAME_VARIANT", "null")) or (
@@ -208,8 +212,10 @@ def geometry():
     if VARIANT.get("bay_floor_x", False):  # dropped 2026-12-11 (George): ~3 kg, no loss; the pack tray closes the bay
         M.append(("mh_lo", "bm_lo", "x", "other"))
         M.append(("bm_lo", "bb_lo", "x", "other"))
-    if VARIANT.get("bay_floor_diag", True):  # George, 2026-12-11: one floor diagonal, corner to corner, under the pack
+    if VARIANT.get("bay_floor_diag", False):  # George 2026-12-11: put back, then replaced the same day by the mid-bay crossmember (KEEP)
         M.append(("mh_lo", "bb_lo", "diag", "other"))
+    if VARIANT.get("bay_floor_bigx", False):  # option studied 2026-12-11: one X corner to corner (no centre joint in the model)
+        M.append(("mh_lo", "bb_lo", "x", "other"))
     M.append(("bb_lo", "bb_hi", "x", "other"))  # rear bay bulkhead X (behind the block)
     side("other", "bb_c", "du_f", "bb_hi")
     side("other", "bb_sis", "du_f", "bb_lo")
@@ -232,7 +238,7 @@ def geometry():
     side("other", "bb_lo", "J")
     cross("other", "J", "L", "tail_lo", "tail_hi", "bb_c")
     M.append(("tail_lo", "tail_hi", "x", "other"))
-    gone = set(VARIANT.get("remove", []))
+    gone = set(VARIANT.get("remove", [])) - KEEP
     M = [t for t in M if f"{t[0]}|{t[1]}|{t[2]}" not in gone]
     return n, M
 

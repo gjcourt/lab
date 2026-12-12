@@ -726,6 +726,18 @@ it is kept out of the weight pass. The frame re-sizes to 86.5 kg of tube (+0.5 k
 unchanged at ~4,190 N·m/° and the diagonal runs at 0.36 of its stress limit. The pack tray that
 closes the bay is still to be designed.
 
+**Battery bay floor crossmember replaces the diagonal (2026-12-11).** When the tubes went to
+pre-cutting, George asked whether the floor should be an X for battery protection and weight. Four
+layouts were compared, using the farthest point under the pack from any floor tube as a stand-in for
+how far a ground strike can push the tray up into the pack (the tray-to-pack gap is the ~25 mm tube
+depth): no floor tube 301 mm; the diagonal 222 mm (+1.1 kg); an X 175 mm (+2.4 kg); a straight
+crossmember across mid-bay (bm_lo, the tube the weight pass removed) 160 mm (+1.0 kg). Torsion is
+4,194–4,198 N·m/° for all of them. George chose the crossmember: best coverage, the diagonal's
+weight, square-ended and welded at empty mid-wall nodes, and its top sits 0.3 mm under the pack's
+base as a backstop. It is in `KEEP` in `single_frame.py` and protected in `single_lighten.py`; the X
+stays available as `FRAME_VARIANT` `bay_floor_bigx`. Result: 86.5 kg of tube, 4,198 N·m/°, tray
+shear 1.2 MPa against 14.4 MPa buckling. A real ground-strike case is still not modelled.
+
 **Battery bay tray (2026-12-11).** George chose 2 mm 5052-H32 sheet, bonded and riveted under the
 bay floor tubes (over a honeycomb panel, steel sheet or a bolted cover), 3.5 kg. The pack still
 lifts out the top. `single_frame.py` models it as two shear panels (main hoop to mid bay, mid bay to
@@ -733,9 +745,9 @@ bay bulkhead), each replaced by a pin-ended X of the same shear stiffness (A = G
 and reads the panel shear from the corner displacements. Result (est.): torsion 4,191 → 4,198 N·m/°,
 worst panel shear 0.6 MPa against 14.4 MPa elastic shear buckling (edges simply supported). Torsion
 goes round the bay's walls and bulkheads, not across its floor, which is also why the diagonal added
-nothing. The tray's job is to close and protect the bay. Not checked: a ground strike or the pack
-dropping onto the tray. The tray's underside is ~54 mm above the ground at the estimated ride
-height.
+nothing. (The diagonal was later replaced by a crossmember; see the paragraph above.) The tray's job
+is to close and protect the bay. Not checked: a ground strike or the pack dropping onto the tray.
+The tray's underside is ~54 mm above the ground at the estimated ride height.
 
 - **Not modelled after the pass:** the pedal box, steering column and seat mounts. The footwell and
   front hoop floor ties that went may come back as their mounts.
