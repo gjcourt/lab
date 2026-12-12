@@ -540,6 +540,9 @@ George decides these; the spec does not assume an answer.
   [build-plan.md](build-plan.md) §8. Lamp source: universal DOT LED lamps on frame brackets, not
   donor lamps; mirrors: race-style on stalks near the front hoop; switchgear: a dash switch panel
   (George, 2026-12-11).
+- **D22 update (2026-12-11): space (D7).** George chose to outsource the frame: a fabrication shop
+  welds it and he assembles the car in a smaller space that stores and charges it (not found yet).
+  The welding class and home fixture table drop out; the frame ships as a shop-ready package.
 
 ## References to gather (Phase 0)
 

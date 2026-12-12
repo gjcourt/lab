@@ -27,8 +27,12 @@ In rough order: each block needs the ones above it. Decisions are asked one at a
 ### 1. Decisions still open from D22
 
 - **Run time** (R2: back to 30/60 min?). It sets how hard the pack and cooling are worked.
-- **Venues and transport** (R8): trailer, tow vehicle, where the car is stored and worked on. George
-  paused the project on 2026-12-07 for lack of space, so this one gates the build.
+- ~~Space~~ **decided (George, 2026-12-11): outsource the frame.** A fabrication shop welds the
+  frame; George assembles the car in a smaller space that only has to store and charge it. That
+  space is not found yet. The frame has to leave CAD as a shop-ready package: tube cut list with
+  notches, joint and weld spec, fixture points, and the tab drawings. Get quotes from two or three
+  chassis shops in Phase 2, and the home welding class drops out of the plan.
+- **Venues and transport** (R8): trailer and tow vehicle, and which tracks or autocross events.
 - **Budget** (R10): the $42,000 cap was set for the road car.
 
 ### 2. Source and measure the big donor parts
@@ -137,11 +141,11 @@ sandwich) and how much of the car it covers are open.
 
 | Phase | Work                                                                                         | Exit                                                          |
 | ----- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| 0     | Close the D22 decisions (run time, venues and transport, budget, space)                      | Decisions recorded; budget v3                                 |
+| 0     | Close the D22 decisions (run time, venues and transport, budget, assembly space)             | Decisions recorded; budget v3                                 |
 | 1     | Buy and measure the drive unit, pack and ND subframes; choose the drive unit control         | Real dimensions in the model; pack health known               |
-| 2     | Finish the frame, cockpit, lamp and mirror mounts in CAD; crash box test; welding class      | Frame frozen; tube ordered; crush test passed                 |
+| 2     | Finish the frame, cockpit, lamp and mirror mounts in CAD; crash box test; frame shop quotes  | Frame frozen; tube ordered; crush test passed                 |
 | 3     | Bench powertrain: drive unit, VCU and logging at low voltage, then HV, with the BECM decoded | Motor spins under VCU control; every §8 fault tested          |
-| 4     | Frame fabrication, suspension, steering, brakes; rolling chassis                             | Rolling chassis, alignment set                                |
+| 4     | Frame built by the shop; suspension, steering, brakes; rolling chassis                       | Rolling chassis, alignment set                                |
 | 5     | Pack re-box and test                                                                         | Pack passes isolation, BMS and charge tests                   |
 | 6     | HV box, cooling, LV harness, lights and mirrors; first low-speed runs in a lot               | Brake lock test; every shutdown path verified; all lamps work |
 | 7     | Body, shakedown, data-driven setup, first autocross or track day                             | Completes an event session                                    |
