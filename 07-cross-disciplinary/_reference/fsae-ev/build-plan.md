@@ -41,7 +41,8 @@ In rough order: each block needs the ones above it. Decisions are asked one at a
 - ~~Transport~~ **decided (George, 2026-12-11): rent a car trailer (and a tow vehicle if needed) per
   event.** No trailer to store; tie-down points on the frame and a winch or push-on plan are needed,
   and the car must roll and steer without HV power.
-- **Budget** (R10): the $42,000 cap was set for the road car.
+- **Budget** (R10): the $42,000 cap was set for the road car. Budget v3 below puts the single-seat
+  car at ~$28,000–61,000 all in, ~$44,000 in the middle.
 
 ### 2. Source and measure the big donor parts
 
@@ -193,6 +194,65 @@ pressure sensor that feeds the BSPD, and a headlamp relay. Wiring comes with the
 No bodywork has been designed. The lamps, mirrors, radiator ducting and crash box need a nose, side
 pods and a rear deck to sit in or behind. Material (fibreglass, aluminium panels or composite
 sandwich) and how much of the car it covers are open.
+
+## Budget v3 (2026-12-11)
+
+Rebuilt for the single-seat car: Tesla small drive unit, Volt gen 2 pack, ND suspension, a frame
+George welds himself. It replaces spec §12's v2 table, which priced the earlier FSAE-size car. These
+are listing prices and estimates, not quotes: used-part prices are asking prices, and lines marked
+_est._ have no source yet.
+
+| Area       | Line                                                                                          | Low     | High    | Basis                                                                     |
+| ---------- | --------------------------------------------------------------------------------------------- | ------- | ------- | ------------------------------------------------------------------------- |
+| Powertrain | Tesla small drive unit, used                                                                  | $500    | $1,500  | eBay asking ~$260–1,320 (part 1035000-00-J); condition unknown            |
+| Powertrain | AEM SDU control board (30-8403)                                                               | $1,080  | $1,130  | AEM, JEGS, Vivid listings                                                 |
+| Powertrain | Vehicle control unit (AEM VCU200, or an open-source board)                                    | $400    | $1,600  | VCU200 ~$1,500–1,580 (one listing discontinued); open-source _est._       |
+| Powertrain | Stub axles and halfshafts, drive unit to ND hubs                                              | $1,000  | $2,500  | EV West stub axles $750; halfshafts _est._                                |
+| Battery    | Volt gen 2 pack, used                                                                         | $1,500  | $4,000  | eBay asking $1,000–3,000; repair-trade salvage $2,500–6,000               |
+| Battery    | Re-box: enclosure, mounts, cooling plumbing, harness                                          | $800    | $2,000  | _est._                                                                    |
+| HV         | IMD, contactors, main fuse, precharge, MSD, BSPD, TSAL, shutdown buttons, inertia switch      | $1,700  | $2,600  | hv-systems-options.md (EV200s ~$480, fuse ~$350–500, IMD _est._ $300–500) |
+| HV         | HV cable, lugs, conduit                                                                       | $300    | $700    | _est._                                                                    |
+| HV         | Charger, 6.6 kW for a ~355 V pack, and inlet                                                  | $800    | $1,800  | hv-systems-options.md (6.6 kW units ~$730–1,820)                          |
+| HV         | DC-DC and 12 V LiFePO4                                                                        | $450    | $800    | 220–450 V DC-DCs ~$390–425 (hv-systems-options.md); battery _est._        |
+| Cooling    | Pump, radiator, fan, hoses, reservoir                                                         | $500    | $900    | hv-systems-options.md _est._, longer hoses to the nose                    |
+| Frame      | Tube, laser cutting and notching, bent hoops                                                  | $2,000  | $4,000  | _est._                                                                    |
+| Frame      | Build board, fixtures, welding consumables                                                    | $500    | $1,500  | _est._                                                                    |
+| Frame      | Sheet aluminium: bay tray, firewall, floors; rivets, adhesive                                 | $200    | $500    | _est._                                                                    |
+| Frame      | Crash box: honeycomb, anti-intrusion plate, crush test                                        | $1,000  | $3,000  | _est._; no current honeycomb price found, test cost unknown               |
+| Chassis    | ND subframes, arms, knuckles, hubs, brakes (used)                                             | $1,500  | $3,500  | eBay single ND parts $50–620 each; no complete ND subframe price found    |
+| Chassis    | Coilovers and softer front springs                                                            | $1,300  | $2,200  | BC Racing BR (ND) $1,195; Fortune Auto 500 ~$1,800–1,925                  |
+| Chassis    | Steering: rack, column, U-joints, quick-release hub, wheel                                    | $500    | $1,300  | Kaz rack $850, QR hub ~$123 (chassis-parts-options.md); ND rack _est._    |
+| Chassis    | Pedal box, master cylinders, lines, bias bar, pressure sensors, vacuum pump                   | $800    | $1,400  | Wilwood pedal ~$400 (chassis-parts-options.md); rest _est._               |
+| Chassis    | Wheels, 17" (4)                                                                               | $1,100  | $1,800  | Enkei RPF1 17" 4x100 ~$280–300 each                                       |
+| Chassis    | Tyres, 200-treadwear track tyres (first set)                                                  | $800    | $1,000  | Falken RT660+ 17" ~$214 each                                              |
+| Cockpit    | Seat, 6-point harness, head restraint, mounts; fire extinguisher                              | $600    | $1,500  | harness ~$140–170 (chassis-parts-options.md); rest _est._                 |
+| LV         | Dash, logger, CAN tools, fuse/relay box or power module, harness, pedal sensors, switch panel | $1,000  | $2,500  | _est._                                                                    |
+| LV         | DOT lamps, mirrors, brackets                                                                  | $300    | $800    | _est._                                                                    |
+| Body       | Panels, nose, sidepods (not designed)                                                         | $500    | $2,500  | _est._                                                                    |
+|            | **Parts**                                                                                     | ~21,100 | ~47,000 |                                                                           |
+|            | **Parts + 15% contingency**                                                                   | ~24,300 | ~54,100 |                                                                           |
+
+**Outside the parts total:**
+
+- **Tools, ~$2,300–3,800:** MIG welder, gas and wire (~$1,400, George's price, 2026-12-05); grinder,
+  clamps, magnets and a cross-line laser; HV-rated tools, gloves, a CAT III meter and an insulation
+  tester; a MIG class (cost to check). George owns a welding helmet, gloves and jacket.
+- **Driver gear, ~$1,200–3,000 (est.):** helmet, head-and-neck restraint, suit, gloves and shoes, if
+  not already owned.
+- **Running costs per event, not costed:** trailer (and tow vehicle) rental, entry (SCCA SF Region
+  Solo $60/day in 2026, plus membership), tyre wear.
+
+**All in: ~$28,000 (low) to ~$61,000 (high); the middle of every range comes to ~$44,000.** The
+spread is mostly used-part condition (drive unit, pack, ND parts), the crash box test, and the body,
+which isn't designed.
+
+**Levers if it runs high:**
+
+- Buy a damaged ND as a parts donor: subframes, arms, knuckles, hubs, brakes, rack, pedals and
+  wheels in one purchase, reselling the rest (price not researched).
+- An open-source VCU instead of the VCU200 (~$1,000 less), at the cost of more of George's time.
+- BC Racing coilovers rather than Fortune Auto (~$600 less); used wheels.
+- A minimal first body (nose and side panels only), with the rest later.
 
 ## Build phases
 

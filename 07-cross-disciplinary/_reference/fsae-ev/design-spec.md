@@ -299,6 +299,9 @@ closes, not to price parts.
 | Seat, harness, safety gear, LV electronics and logging     | $800–1,200                      | $800–1,200                |
 | **Total (excluding tools)**                                | **~$12,000–21,000**             | **~$8,000–16,500**        |
 
+**For the D22 single-seat car, budget v3 in [build-plan.md](build-plan.md) replaces this section's
+tables** (2026-12-11).
+
 ### 12.1 Budget v2: from the component write-ups (2026-12-05)
 
 Built from the option write-ups instead of the first-pass guesses above. Still listing prices, not
