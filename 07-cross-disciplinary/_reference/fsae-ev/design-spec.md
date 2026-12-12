@@ -548,8 +548,8 @@ George decides these; the spec does not assume an answer.
   in his garage, which fits a small welding table. §4's plan stands: mild steel, laser-cut and
   notched tube, MIG, practice first. Fixtures and practice plan: [build-plan.md](build-plan.md).
 - **D22 update (2026-12-11): run time (D9).** One 30-minute track session at full pace between
-  charges (George). Rough estimate puts the Volt pack at ~20–30 min, so a lap-energy check comes
-  before cooling is sized.
+  charges (George). The lap-energy check (proto-chassis/lap_energy.py) gives ~13–15 min at full pace
+  on the Volt pack's 14–16 kWh usable; 30 min needs a ~40 kW cap. Reopened (build-plan.md).
 - **D22 update (2026-12-11): transport (R8).** Rent a car trailer per event (George).
 - **D22 update (2026-12-11): budget (R10).** $50,000 cap, all in (George), up from $42,000; budget
   v3 ([build-plan.md](build-plan.md)) estimates ~$28,000–61,000, ~$44,000 in the middle.

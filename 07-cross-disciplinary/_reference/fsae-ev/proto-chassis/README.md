@@ -766,3 +766,25 @@ The pass stopped because no single further removal kept every tube under its all
 not the loads (25 tubes run under a quarter of their allowable). A first run without the rear bay
 bulkhead protected took that bulkhead out too (81.8 kg); it's the pack's wall against the drive unit
 in a rear hit, which the model doesn't load, so it stays.
+
+## Design checks, 2026-12-11
+
+**Lap energy (`lap_energy.py`).** Point-mass lap simulation (power- and traction-limited
+acceleration, braking at the grip limit, corners at the grip limit) on a representative 4.95 km
+course with Thunderhill East's length; the corner list is made up, not Thunderhill's geometry.
+Inputs (est.): 717 kg with driver, CdA 0.60, Crr 0.012, μ 1.10, 40/60, 120 kW pack cap, 88% drive
+efficiency, 40 kW regen at 80%. Result: 2:30 lap, 119 km/h average, 206 km/h top, **2.62 kWh a lap
+net of regen, 63 kW average**. The Volt pack's 14 kWh usable (GM's window) to 16 kWh (a wider one,
+est.) lasts **13–15 min at full pace**, against George's 30-minute session. Power caps: 100 kW 15–17
+min (+3.6 s a lap), 80 kW 18–20 (+8.5 s), 60 kW 22–25 (+15.5 s), 50 kW 25–29 (+20 s), 40 kW 30–35
+(+26.5 s). Heat at full pace: ~5.7 kW in the pack (251 A rms through an estimated 90 mΩ) and ~8.1 kW
+in the drive unit and inverter, which sizes the radiator. The pack resistance is a guess with no
+datasheet read; the lap figures are good to perhaps ±20%.
+
+**Ground strike on the bay tray (`tray_strike.py`).** Hand check of a point strike at the farthest
+point from a tube (160 mm), as a circular plate: plastic collapse at 2πMp–4πMp, which doesn't depend
+on the span. The 2 mm 5052 tray dents at **1.2–2.4 kN (17–34% of the car's weight)** and deflects
+~24–30 mm at that load, about the 25 mm gap to the pack's base. So the 2 mm tray is a debris and
+closure panel, not a skid plate: a hard strike between tubes can dent it into the pack. 3 mm dents
+at 2.7–5.5 kN (5.3 kg), 4 mm at 4.9–9.7 kN (7.0 kg), 5 mm at 7.6–15.2 kN (8.8 kg). Not yet decided:
+thicker tray, skid strips, a stronger pack-box floor, or ride height.

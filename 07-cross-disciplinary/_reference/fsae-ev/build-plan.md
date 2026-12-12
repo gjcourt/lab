@@ -27,10 +27,12 @@ In rough order: each block needs the ones above it. Decisions are asked one at a
 ### 1. Decisions still open from D22
 
 - ~~Run time~~ **decided (George, 2026-12-11): one 30-minute track session at full pace** between
-  charges (autocross is then easy). The pack is fixed, so this sizes cooling and pack use. Rough
-  estimate: the Volt pack (18.4 kWh nominal) gives ~20–30 min at track pace, so 30 min may be at its
-  limit. **Next:** an energy check (lap simulation of Thunderhill at the car's power and mass)
-  before the cooling is sized; if it falls short, cap power or accept shorter sessions.
+  charges (autocross is then easy). **The energy check (2026-12-11, `proto-chassis/lap_energy.py`)
+  says the pack can't do it at full pace:** on a representative 3-mile course the car uses ~2.6 kWh
+  a lap (63 kW average), so 14–16 kWh usable lasts **~13–15 min** at full pace (the earlier 20–30
+  min guess was too high). Capping power stretches it: 80 kW ~18–20 min, 60 kW ~22–25 min, 40 kW
+  ~30–35 min (+26 s a lap). Heat at full pace (est.): ~6 kW in the pack and ~8 kW in the drive unit
+  and inverter. **Reopened: run time vs power vs pack (asked next).**
 - ~~Space~~ **decided (George, 2026-12-11): George welds the frame himself, in his garage**, which
   fits a small welding table. He first chose to outsource it, then changed after seeing the cost (a
   shop-built one-off frame is roughly $10,000–20,000, estimated from listed prices; see the
