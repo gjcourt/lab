@@ -64,6 +64,45 @@ The frame is built around estimated shapes. Before it is frozen:
 - Choose how the **drive unit is controlled** (the Tesla inverter needs a third-party control board)
   and confirm it can cap power near the pack's ~120 kW.
 
+#### Sourcing round 1 (2026-12-12)
+
+A web search for prices and conversion notes, done before anything is bought. These are asking
+prices from sellers' pages, not quotes. Anything taken only from a search-result snippet is marked
+_snippet_; nothing has been checked with a seller.
+
+| Part                                | Option                                                                              | Price         | What we know / what's open                                                                                                                                                                                                                                                |
+| ----------------------------------- | ----------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Volt gen 2 pack                     | Salvage pack from a wrecked Volt                                                    | ~$2,500–6,000 | Blog estimate, no listing found. The BECM (the pack's own controller) sits inside the pack, so a whole pack normally includes it.                                                                                                                                         |
+| Volt gen 2 pack                     | Remanufactured, Greentec Auto                                                       | $7,999        | 36-month warranty ([page](https://greentecauto.com/product-category/chevrolet/volt/volt-2016-2019)). Doesn't say whether the BECM and harness are included.                                                                                                               |
+| Pack controller (BMS)               | Keep the stock BECM                                                                 | $0            | Forum builders have run it in a standalone pack by powering its front connector. A replacement BECM needs GM software, and NHTSA investigated BECM faults on 2016–19 Volts (PE23-002, reported closed in 2025).                                                           |
+| Pack controller (BMS)               | Aftermarket BMS                                                                     | not priced    | Gen 2 modules have no boards of their own, so any BMS wires to every cell group. SimpBMS was gen 1 only in the threads found; one gen 2 build used Thunderstruck.                                                                                                         |
+| Tesla small drive unit              | Used, bare                                                                          | ~$1,450       | One stale eBay listing for a Model 3 rear drive unit (_snippet_). No sold prices found.                                                                                                                                                                                   |
+| Tesla small drive unit + controller | EV West starter kit, Model 3 rear DU, EV Controls T2-C                              | $9,900        | 277–408 V, up to 220 kW, 88 kg; includes the controller, pedal, axles and pre-charge parts ([page](https://evwest.com/tesla-model-3-rear-drive-unit-starter-kit-ev-controls-t2-c-controller)). New or used not stated.                                                    |
+| Drive unit controller               | AEM SDU board 30-8403 + AEM VCU                                                     | ~$1,000 + VCU | Board ~$990–1,130 at resellers. The VCU300 is ~$3,500–4,200 (_snippet_); whether the cheaper VCU200 pairs with it is unconfirmed. "Drive-mode switches" are listed, but two power maps aren't stated. One seller says the board isn't for sale in California (_snippet_). |
+| Drive unit controller               | Open-source board (Damien Maguire's SDU board, stm32-sine firmware)                 | not priced    | Supports the Model S/X small drive unit, front and rear. A Model 3/Y open board is still in development.                                                                                                                                                                  |
+| ND corners                          | Redline Auto Parts, used: front knuckle with arms ×2, rear knuckle, hub and arms ×2 | ~$1,400       | Rear $299.99 (fetched, [page](https://www.redlineautoparts.com/mazda-miata/2016-2022-nd-mx-5-miata/2016-2021-mazda-mx5-miata-driver-rear-spindle-hub-w-control-arms-35k-nd039)); front $399.99 (_snippet_). Low-mileage donors. Some arms don't fit 2022+ cars.           |
+| ND steering rack                    | Redline, used, with motor                                                           | $799.99       | _Snippet._ It's an electric rack; the car would need its motor powered or removed.                                                                                                                                                                                        |
+| ND donor car                        | Salvage auction (Copart)                                                            | ~$1,750–7,500 | Prices from auction aggregator sites, not Copart's own records. A California buyer without a dealer licence needs a broker, except on "No License Required" lots. Fees are ~8–10% plus a gate fee and transport.                                                          |
+
+**What this changes in budget v3.** Mostly nothing: the pack, the bare drive unit and the ND parts
+fall inside their existing ranges. Two things move:
+
+- **Drive unit route.** A bare used unit plus the AEM board and a VCU300 comes to ~$5,500–7,000. EV
+  West's $9,900 kit is the plug-and-play option and replaces three budget lines (drive unit, board,
+  VCU) plus some of the axle line. That's ~$3,000–6,000 over budget v3's low end, and the kit comes
+  with a known-working controller. The open-source board is cheapest but asks the most of George's
+  time.
+- **Donor ND versus separate parts.** About $2,200 buys the four corners and the rack from Redline,
+  before brakes. A salvage ND at ~$1,750–7,500 plus fees also brings brakes, pedals, wheels and the
+  subframes, and the rest resells (Redline asks $3,000 for a used 2.0 long block). There's no
+  sold-price data yet for the engine, gearbox or interior, so the net cost is still open.
+
+**Still open before buying:** ask the drive unit kit and pack sellers what's included and whether
+it's new or used; confirm with AEM whether two power maps and California sale are supported; check
+eBay sold listings by hand (the search tools couldn't reach them); confirm the ND knuckle materials
+and bolt pattern (fitment sites give 4×100, 54.1 mm bore) from a Mazda source; check a pack donor's
+VIN at nhtsa.gov/recalls.
+
 ### 3. Finish the frame
 
 - Pedal box, steering column, seat and harness mounts. Some tubes the weight pass removed may come
