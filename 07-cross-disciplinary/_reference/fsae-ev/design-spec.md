@@ -546,6 +546,7 @@ George decides these; the spec does not assume an answer.
 - **D22 update (2026-12-11): run time (D9).** One 30-minute track session at full pace between
   charges (George). Rough estimate puts the Volt pack at ~20–30 min, so a lap-energy check comes
   before cooling is sized.
+- **D22 update (2026-12-11): transport (R8).** Rent a car trailer per event (George).
 
 ## References to gather (Phase 0)
 

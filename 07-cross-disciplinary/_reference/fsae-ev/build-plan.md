@@ -33,10 +33,15 @@ In rough order: each block needs the ones above it. Decisions are asked one at a
   before the cooling is sized; if it falls short, cap power or accept shorter sessions.
 - ~~Space~~ **decided (George, 2026-12-11): outsource the frame.** A fabrication shop welds the
   frame; George assembles the car in a smaller space that only has to store and charge it. That
-  space is not found yet. The frame has to leave CAD as a shop-ready package: tube cut list with
-  notches, joint and weld spec, fixture points, and the tab drawings. Get quotes from two or three
-  chassis shops in Phase 2, and the home welding class drops out of the plan.
-- **Venues and transport** (R8): trailer and tow vehicle, and which tracks or autocross events.
+  space: George has a garage that fits a small welding table (George, 2026-12-11). The frame has to
+  leave CAD as a shop-ready package: tube cut list with notches, joint and weld spec, fixture
+  points, and the tab drawings. Get quotes from two or three chassis shops in Phase 2, and the home
+  welding class drops out of the plan.
+- **Venues** (George, 2026-12-06): autocross (SCCA SF Region, Crows Landing) first, private track
+  days (Thunderhill formula group) second; see [venues.md](venues.md).
+- ~~Transport~~ **decided (George, 2026-12-11): rent a car trailer (and a tow vehicle if needed) per
+  event.** No trailer to store; tie-down points on the frame and a winch or push-on plan are needed,
+  and the car must roll and steer without HV power.
 - **Budget** (R10): the $42,000 cap was set for the road car.
 
 ### 2. Source and measure the big donor parts
