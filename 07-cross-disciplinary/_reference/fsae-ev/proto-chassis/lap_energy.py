@@ -90,6 +90,7 @@ def lap():
 
 
 def main():
+    global P_BATT
     r = lap()
     laps = SESSION_MIN * 60 / r["t"]
     need = laps * r["e"]
@@ -99,12 +100,16 @@ def main():
     print(f"30 min = {laps:.1f} laps -> {need:.1f} kWh; usable {E_USABLE[0]:.0f}-{E_USABLE[1]:.0f} kWh "
           f"-> lasts {E_USABLE[0] / r['e'] * r['t'] / 60:.0f}-{E_USABLE[1] / r['e'] * r['t'] / 60:.0f} min at full pace")
     for cap in (100e3, 80e3, 60e3, 50e3, 40e3):
-        global P_BATT
         keep, P_BATT = P_BATT, cap
         c = lap()
         P_BATT = keep
         print(f"  power cap {cap / 1e3:.0f} kW: lap +{c['t'] - r['t']:.1f} s, {c['e']:.2f} kWh/lap, "
               f"lasts {E_USABLE[0] / c['e'] * c['t'] / 60:.0f}-{E_USABLE[1] / c['e'] * c['t'] / 60:.0f} min")
+    keep, P_BATT = P_BATT, 80e3  # George 2026-12-11: ~80 kW track map
+    t80 = lap()
+    P_BATT = keep
+    print(f"track map 80 kW heat: pack ~{t80['i_rms'] ** 2 * R_PACK / 1e3:.1f} kW, drive unit + inverter "
+          f"~{t80['drive_loss'] * 3.6e6 / t80['t'] / 1e3:.1f} kW")
     q_pack = r["i_rms"] ** 2 * R_PACK
     q_drive = r["drive_loss"] * 3.6e6 / r["t"]
     print(f"heat at full pace: pack ~{q_pack / 1e3:.1f} kW (I_rms {r['i_rms']:.0f} A, peak {r['i_peak']:.0f} A, "
