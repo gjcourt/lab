@@ -1,0 +1,149 @@
+{
+ "energy_J": 17640,
+ "mass_kg": 720.0,
+ "v_ms": 7.0,
+ "g_limit": 20.0,
+ "stroke_eff": 0.7,
+ "box": {
+  "core": "5/32-5052-2.6",
+  "crush_MPa": 0.621,
+  "w": 600.0,
+  "h": 250.0,
+  "force_kN": 93.1,
+  "g_mean": 13.2,
+  "stroke_mm": 190,
+  "length_mm": 280,
+  "kg": 1.75,
+  "x": [
+   -671,
+   -391
+  ],
+  "y": [
+   -300.0,
+   300.0
+  ],
+  "z": [
+   380.0,
+   630.0
+  ]
+ },
+ "force_mean_N": 93100,
+ "force_design_N": 117772,
+ "design_factors": {
+  "scatter": 1.15,
+  "peak": 1.1
+ },
+ "aip": {
+  "build": "3 mm 6061-T6 skins on 60 mm 1/8-5052-8.1 core",
+  "x": [
+   -391,
+   -325
+  ],
+  "y": [
+   -300.0,
+   300.0
+  ],
+  "z": [
+   360.0,
+   700.0
+  ],
+  "kg": 5.9,
+  "skin_MPa": 187,
+  "skin_allow_MPa": 276.0,
+  "core_shear_MPa": 3.74,
+  "core_shear_min_MPa": 4.62
+ },
+ "post": {
+  "line_N_per_mm": 236,
+  "moment_Nmm": 1177715,
+  "tube": [
+   50.8,
+   3.05
+  ],
+  "stress_MPa": 228
+ },
+ "share": {
+  "bh_lo": 0.20571428571428568,
+  "bh_mid": 0.6252857142857143,
+  "bh_hi": 0.169
+ },
+ "candidates": [
+  {
+   "core": "5/32-5052-2.6",
+   "crush_MPa": 0.621,
+   "w": 600.0,
+   "h": 250.0,
+   "force_kN": 93.1,
+   "g_mean": 13.2,
+   "stroke_mm": 190,
+   "length_mm": 280,
+   "kg": 1.75
+  },
+  {
+   "core": "3/8-5052-3.0",
+   "crush_MPa": 0.827,
+   "w": 500.0,
+   "h": 250.0,
+   "force_kN": 103.4,
+   "g_mean": 14.6,
+   "stroke_mm": 171,
+   "length_mm": 250,
+   "kg": 1.5
+  },
+  {
+   "core": "1/4-5052-3.4",
+   "crush_MPa": 1.034,
+   "w": 400.0,
+   "h": 250.0,
+   "force_kN": 103.4,
+   "g_mean": 14.6,
+   "stroke_mm": 171,
+   "length_mm": 250,
+   "kg": 1.36
+  },
+  {
+   "core": "1/8-5052-3.1",
+   "crush_MPa": 0.896,
+   "w": 400.0,
+   "h": 250.0,
+   "force_kN": 89.6,
+   "g_mean": 12.7,
+   "stroke_mm": 197,
+   "length_mm": 290,
+   "kg": 1.44
+  },
+  {
+   "core": "3/16-5052-3.1",
+   "crush_MPa": 0.896,
+   "w": 400.0,
+   "h": 250.0,
+   "force_kN": 89.6,
+   "g_mean": 12.7,
+   "stroke_mm": 197,
+   "length_mm": 290,
+   "kg": 1.44
+  },
+  {
+   "core": "5/32-5052-3.8",
+   "crush_MPa": 1.276,
+   "w": 300.0,
+   "h": 250.0,
+   "force_kN": 95.7,
+   "g_mean": 13.5,
+   "stroke_mm": 184,
+   "length_mm": 270,
+   "kg": 1.23
+  },
+  {
+   "core": "3/8-5052-3.7",
+   "crush_MPa": 1.241,
+   "w": 300.0,
+   "h": 250.0,
+   "force_kN": 93.1,
+   "g_mean": 13.2,
+   "stroke_mm": 190,
+   "length_mm": 280,
+   "kg": 1.24
+  }
+ ]
+}

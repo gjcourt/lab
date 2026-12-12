@@ -1,0 +1,2451 @@
+{
+ "layout": "B-V",
+ "wheelbase": 2309.0,
+ "kt": 4198,
+ "tube_kg": 86.5,
+ "frame_kg": 108,
+ "mh_top_z": 1100,
+ "helmet_gap": 56,
+ "crash": {
+  "energy_J": 17640,
+  "energy_300kg_J": 7350.0,
+  "crush_mm": 190,
+  "force_N": 117772,
+  "force_mean_N": 93100,
+  "box": "5/32-5052-2.6",
+  "box_size": [
+   600.0,
+   250.0,
+   280
+  ],
+  "aip": "3 mm 6061-T6 skins on 60 mm 1/8-5052-8.1 core"
+ },
+ "tray": {
+  "tau": {
+   "bump_3g": [
+    0.0,
+    0.0
+   ],
+   "corner_1.2g": [
+    0.2,
+    0.5
+   ],
+   "brake_1.2g": [
+    0.1,
+    0.1
+   ],
+   "brake+corner": [
+    0.0,
+    0.2
+   ],
+   "crash_front": [
+    1.0,
+    1.2
+   ],
+   "torsion_1kNm": [
+    0.1,
+    0.1
+   ]
+  },
+  "tau_cr": [
+   14.4,
+   17.8
+  ],
+  "kg": 3.51,
+  "build": "2 mm 5052-H32 sheet, bonded and riveted under the bay floor tubes"
+ },
+ "tray_clearance": 54.3,
+ "peaks": {
+  "bump_3g": 111,
+  "corner_1.2g": 100,
+  "brake_1.2g": 57,
+  "brake+corner": 79,
+  "crash_front": 304
+ },
+ "allow": {
+  "bump_3g": 180.0,
+  "corner_1.2g": 180.0,
+  "brake_1.2g": 180.0,
+  "brake+corner": 180.0,
+  "crash_front": 305.0
+ },
+ "schedule": {
+  "50.8 x 3.05": 0.68,
+  "25.4 x 1.65": 47.36,
+  "31.75 x 2.11": 1.86,
+  "38.1 x 2.11": 3.81,
+  "31.75 x 2.41": 1.03,
+  "38.1 x 3.05": 1.46,
+  "25.4 x 2.11": 3.89,
+  "25.4 x 2.41": 7.03,
+  "31.75 x 1.65": 3.08,
+  "38.1 x 2.41": 1.31,
+  "44.45 x 3.05": 0.58
+ },
+ "clashes": [
+  [
+   "fw2_L",
+   "fh_sis_L",
+   "ND front crossmember / rack zone (envelope est. ",
+   0
+  ],
+  [
+   "fw2_R",
+   "fh_sis_R",
+   "ND front crossmember / rack zone (envelope est. ",
+   0
+  ]
+ ],
+ "lift_hits": [],
+ "crash_other_max": 0,
+ "nodes": {
+  "C_L": [
+   -65.0,
+   393.5,
+   316.0
+  ],
+  "C_R": [
+   -65.0,
+   -393.5,
+   316.0
+  ],
+  "D_L": [
+   0.0,
+   526.0,
+   681.0
+  ],
+  "D_R": [
+   0.0,
+   -526.0,
+   681.0
+  ],
+  "E_L": [
+   58.0,
+   393.5,
+   282.0
+  ],
+  "E_R": [
+   58.0,
+   -393.5,
+   282.0
+  ],
+  "F_L": [
+   365.0,
+   349.5,
+   234.0
+  ],
+  "F_R": [
+   365.0,
+   -349.5,
+   234.0
+  ],
+  "J_L": [
+   1950.0,
+   520.0,
+   133.0
+  ],
+  "J_R": [
+   1950.0,
+   -520.0,
+   133.0
+  ],
+  "K_L": [
+   2140.0,
+   432.0,
+   341.0
+  ],
+  "K_R": [
+   2140.0,
+   -432.0,
+   341.0
+  ],
+  "L_L": [
+   2270.0,
+   500.0,
+   629.0
+  ],
+  "L_R": [
+   2270.0,
+   -500.0,
+   629.0
+  ],
+  "N_L": [
+   2444.0,
+   390.0,
+   295.0
+  ],
+  "N_R": [
+   2444.0,
+   -390.0,
+   295.0
+  ],
+  "bh_lo_L": [
+   -300.0,
+   300.0,
+   360.0
+  ],
+  "bh_lo_R": [
+   -300.0,
+   -300.0,
+   360.0
+  ],
+  "bh_mid_L": [
+   -300.0,
+   300.0,
+   500.0
+  ],
+  "bh_mid_R": [
+   -300.0,
+   -300.0,
+   500.0
+  ],
+  "bh_hi_L": [
+   -300.0,
+   300.0,
+   700.0
+  ],
+  "bh_hi_R": [
+   -300.0,
+   -300.0,
+   700.0
+  ],
+  "fu_D_L": [
+   0.0,
+   300.0,
+   700.0
+  ],
+  "fu_D_R": [
+   0.0,
+   -300.0,
+   700.0
+  ],
+  "fu_F_L": [
+   365.0,
+   290.0,
+   700.0
+  ],
+  "fu_F_R": [
+   365.0,
+   -290.0,
+   700.0
+  ],
+  "fw1_L": [
+   -65.0,
+   300.0,
+   360.0
+  ],
+  "fw1_R": [
+   -65.0,
+   -300.0,
+   360.0
+  ],
+  "fw2_L": [
+   250.0,
+   300.0,
+   360.0
+  ],
+  "fw2_R": [
+   250.0,
+   -300.0,
+   360.0
+  ],
+  "fw2x_L": [
+   250.0,
+   300.0,
+   318.0
+  ],
+  "fw2x_R": [
+   250.0,
+   -300.0,
+   318.0
+  ],
+  "fl_L": [
+   470.0,
+   340.0,
+   69.0
+  ],
+  "fl_R": [
+   470.0,
+   -340.0,
+   69.0
+  ],
+  "fh_lo_L": [
+   600.0,
+   320.0,
+   69.0
+  ],
+  "fh_lo_R": [
+   600.0,
+   -320.0,
+   69.0
+  ],
+  "fh_sis_L": [
+   600.0,
+   320.0,
+   360.0
+  ],
+  "fh_sis_R": [
+   600.0,
+   -320.0,
+   360.0
+  ],
+  "fh_top_L": [
+   600.0,
+   250.0,
+   700.0
+  ],
+  "fh_top_R": [
+   600.0,
+   -250.0,
+   700.0
+  ],
+  "s_lo_L": [
+   973.5,
+   420.0,
+   69.0
+  ],
+  "s_lo_R": [
+   973.5,
+   -420.0,
+   69.0
+  ],
+  "s_sis_L": [
+   973.5,
+   420.0,
+   360.0
+  ],
+  "s_sis_R": [
+   973.5,
+   -420.0,
+   360.0
+  ],
+  "s_hi_L": [
+   973.5,
+   400.0,
+   650.0
+  ],
+  "s_hi_R": [
+   973.5,
+   -400.0,
+   650.0
+  ],
+  "mh_lo_L": [
+   1347.0,
+   540.0,
+   69.0
+  ],
+  "mh_lo_R": [
+   1347.0,
+   -540.0,
+   69.0
+  ],
+  "mh_sis_L": [
+   1347.0,
+   540.0,
+   360.0
+  ],
+  "mh_sis_R": [
+   1347.0,
+   -540.0,
+   360.0
+  ],
+  "mh_sh_L": [
+   1347.0,
+   540.0,
+   650.0
+  ],
+  "mh_sh_R": [
+   1347.0,
+   -540.0,
+   650.0
+  ],
+  "mh_br_L": [
+   1347.0,
+   184.7,
+   1060.0
+  ],
+  "mh_br_R": [
+   1347.0,
+   -184.7,
+   1060.0
+  ],
+  "mh_top_L": [
+   1347.0,
+   150.0,
+   1100.0
+  ],
+  "mh_top_R": [
+   1347.0,
+   -150.0,
+   1100.0
+  ],
+  "bm_lo_L": [
+   1667.3,
+   540.0,
+   69.0
+  ],
+  "bm_lo_R": [
+   1667.3,
+   -540.0,
+   69.0
+  ],
+  "bm_sis_L": [
+   1667.3,
+   540.0,
+   360.0
+  ],
+  "bm_sis_R": [
+   1667.3,
+   -540.0,
+   360.0
+  ],
+  "bm_hi_L": [
+   1667.3,
+   540.0,
+   650.0
+  ],
+  "bm_hi_R": [
+   1667.3,
+   -540.0,
+   650.0
+  ],
+  "bb_lo_L": [
+   1953.3,
+   540.0,
+   69.0
+  ],
+  "bb_lo_R": [
+   1953.3,
+   -540.0,
+   69.0
+  ],
+  "bb_sis_L": [
+   1953.3,
+   540.0,
+   360.0
+  ],
+  "bb_sis_R": [
+   1953.3,
+   -540.0,
+   360.0
+  ],
+  "bb_hi_L": [
+   1953.3,
+   540.0,
+   650.0
+  ],
+  "bb_hi_R": [
+   1953.3,
+   -540.0,
+   650.0
+  ],
+  "bb_c_L": [
+   1953.3,
+   250.0,
+   69.0
+  ],
+  "bb_c_R": [
+   1953.3,
+   -250.0,
+   69.0
+  ],
+  "du_f_L": [
+   1953.3,
+   250.0,
+   334.0
+  ],
+  "du_f_R": [
+   1953.3,
+   -250.0,
+   334.0
+  ],
+  "rk_lo_L": [
+   2140.0,
+   440.0,
+   150.0
+  ],
+  "rk_lo_R": [
+   2140.0,
+   -440.0,
+   150.0
+  ],
+  "rk_hi_L": [
+   2270.0,
+   440.0,
+   629.0
+  ],
+  "rk_hi_R": [
+   2270.0,
+   -440.0,
+   629.0
+  ],
+  "rn_lo_L": [
+   2444.0,
+   420.0,
+   200.0
+  ],
+  "rn_lo_R": [
+   2444.0,
+   -420.0,
+   200.0
+  ],
+  "rn_hi_L": [
+   2444.0,
+   420.0,
+   600.0
+  ],
+  "rn_hi_R": [
+   2444.0,
+   -420.0,
+   600.0
+  ],
+  "tail_lo_L": [
+   2709.0,
+   380.0,
+   200.0
+  ],
+  "tail_lo_R": [
+   2709.0,
+   -380.0,
+   200.0
+  ],
+  "tail_hi_L": [
+   2709.0,
+   380.0,
+   560.0
+  ],
+  "tail_hi_R": [
+   2709.0,
+   -380.0,
+   560.0
+  ]
+ },
+ "members": [
+  {
+   "a": "bh_lo_L",
+   "b": "bh_mid_L",
+   "role": "bulkhead",
+   "d": 50.8,
+   "t": 3.05,
+   "util": 0.303
+  },
+  {
+   "a": "bh_lo_R",
+   "b": "bh_mid_R",
+   "role": "bulkhead",
+   "d": 50.8,
+   "t": 3.05,
+   "util": 0.26
+  },
+  {
+   "a": "bh_mid_L",
+   "b": "bh_hi_L",
+   "role": "bulkhead",
+   "d": 50.8,
+   "t": 3.05,
+   "util": 0.307
+  },
+  {
+   "a": "bh_mid_R",
+   "b": "bh_hi_R",
+   "role": "bulkhead",
+   "d": 50.8,
+   "t": 3.05,
+   "util": 0.286
+  },
+  {
+   "a": "bh_lo_L",
+   "b": "bh_lo_R",
+   "role": "bulkhead",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.324
+  },
+  {
+   "a": "bh_hi_L",
+   "b": "bh_hi_R",
+   "role": "bulkhead",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.491
+  },
+  {
+   "a": "bh_lo_L",
+   "b": "bh_hi_R",
+   "role": "bulkhead",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.225
+  },
+  {
+   "a": "bh_lo_R",
+   "b": "bh_hi_L",
+   "role": "bulkhead",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.248
+  },
+  {
+   "a": "bh_hi_L",
+   "b": "fu_D_L",
+   "role": "bh_support",
+   "d": 31.75,
+   "t": 2.11,
+   "util": 0.84
+  },
+  {
+   "a": "bh_hi_R",
+   "b": "fu_D_R",
+   "role": "bh_support",
+   "d": 31.75,
+   "t": 2.11,
+   "util": 0.777
+  },
+  {
+   "a": "fu_D_L",
+   "b": "fu_F_L",
+   "role": "bh_support",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.858
+  },
+  {
+   "a": "fu_D_R",
+   "b": "fu_F_R",
+   "role": "bh_support",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.81
+  },
+  {
+   "a": "fu_F_L",
+   "b": "fh_top_L",
+   "role": "bh_support",
+   "d": 38.1,
+   "t": 2.11,
+   "util": 0.871
+  },
+  {
+   "a": "fu_F_R",
+   "b": "fh_top_R",
+   "role": "bh_support",
+   "d": 38.1,
+   "t": 2.11,
+   "util": 0.574
+  },
+  {
+   "a": "C_L",
+   "b": "bh_lo_L",
+   "role": "bh_support",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.713
+  },
+  {
+   "a": "C_R",
+   "b": "bh_lo_R",
+   "role": "bh_support",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.626
+  },
+  {
+   "a": "C_L",
+   "b": "E_L",
+   "role": "bh_support",
+   "d": 31.75,
+   "t": 2.41,
+   "util": 0.848
+  },
+  {
+   "a": "C_R",
+   "b": "E_R",
+   "role": "bh_support",
+   "d": 31.75,
+   "t": 2.41,
+   "util": 0.57
+  },
+  {
+   "a": "E_L",
+   "b": "F_L",
+   "role": "bh_support",
+   "d": 38.1,
+   "t": 2.11,
+   "util": 0.997
+  },
+  {
+   "a": "E_R",
+   "b": "F_R",
+   "role": "bh_support",
+   "d": 38.1,
+   "t": 2.11,
+   "util": 0.439
+  },
+  {
+   "a": "F_L",
+   "b": "fl_L",
+   "role": "bh_support",
+   "d": 38.1,
+   "t": 3.05,
+   "util": 0.933
+  },
+  {
+   "a": "F_R",
+   "b": "fl_R",
+   "role": "bh_support",
+   "d": 38.1,
+   "t": 3.05,
+   "util": 0.365
+  },
+  {
+   "a": "fl_L",
+   "b": "fh_lo_L",
+   "role": "bh_support",
+   "d": 31.75,
+   "t": 2.11,
+   "util": 0.929
+  },
+  {
+   "a": "fl_R",
+   "b": "fh_lo_R",
+   "role": "bh_support",
+   "d": 31.75,
+   "t": 2.11,
+   "util": 0.691
+  },
+  {
+   "a": "bh_lo_L",
+   "b": "fw1_L",
+   "role": "bh_support",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.841
+  },
+  {
+   "a": "bh_lo_R",
+   "b": "fw1_R",
+   "role": "bh_support",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.733
+  },
+  {
+   "a": "fw1_L",
+   "b": "fw2_L",
+   "role": "bh_support",
+   "d": 38.1,
+   "t": 2.11,
+   "util": 0.534
+  },
+  {
+   "a": "fw1_R",
+   "b": "fw2_R",
+   "role": "bh_support",
+   "d": 38.1,
+   "t": 2.11,
+   "util": 0.851
+  },
+  {
+   "a": "fw2_L",
+   "b": "fh_sis_L",
+   "role": "bh_support",
+   "d": 38.1,
+   "t": 2.11,
+   "util": 0.636
+  },
+  {
+   "a": "fw2_R",
+   "b": "fh_sis_R",
+   "role": "bh_support",
+   "d": 38.1,
+   "t": 2.11,
+   "util": 0.949
+  },
+  {
+   "a": "bh_mid_L",
+   "b": "fw1_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.11,
+   "util": 0.668
+  },
+  {
+   "a": "bh_mid_R",
+   "b": "fw1_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.11,
+   "util": 0.901
+  },
+  {
+   "a": "fw2_L",
+   "b": "fw2x_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.34
+  },
+  {
+   "a": "fw2_R",
+   "b": "fw2x_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.474
+  },
+  {
+   "a": "E_L",
+   "b": "fw2x_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.11,
+   "util": 0.542
+  },
+  {
+   "a": "E_R",
+   "b": "fw2x_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.11,
+   "util": 0.251
+  },
+  {
+   "a": "C_L",
+   "b": "fw1_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.603
+  },
+  {
+   "a": "C_R",
+   "b": "fw1_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.7
+  },
+  {
+   "a": "E_L",
+   "b": "fw2_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.11,
+   "util": 0.721
+  },
+  {
+   "a": "E_R",
+   "b": "fw2_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.11,
+   "util": 0.302
+  },
+  {
+   "a": "F_L",
+   "b": "fw2_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.753
+  },
+  {
+   "a": "F_R",
+   "b": "fw2_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.507
+  },
+  {
+   "a": "bh_mid_L",
+   "b": "fu_D_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.11,
+   "util": 0.736
+  },
+  {
+   "a": "bh_mid_R",
+   "b": "fu_D_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.11,
+   "util": 0.557
+  },
+  {
+   "a": "D_L",
+   "b": "fu_D_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.51
+  },
+  {
+   "a": "D_R",
+   "b": "fu_D_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.354
+  },
+  {
+   "a": "C_L",
+   "b": "D_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.574
+  },
+  {
+   "a": "C_R",
+   "b": "D_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.16
+  },
+  {
+   "a": "D_L",
+   "b": "E_L",
+   "role": "other",
+   "d": 31.75,
+   "t": 1.65,
+   "util": 0.705
+  },
+  {
+   "a": "D_R",
+   "b": "E_R",
+   "role": "other",
+   "d": 31.75,
+   "t": 1.65,
+   "util": 0.443
+  },
+  {
+   "a": "D_L",
+   "b": "fu_F_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.472
+  },
+  {
+   "a": "D_R",
+   "b": "fu_F_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.384
+  },
+  {
+   "a": "fu_D_L",
+   "b": "fw1_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.664
+  },
+  {
+   "a": "fu_D_R",
+   "b": "fw1_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.534
+  },
+  {
+   "a": "fl_L",
+   "b": "fh_sis_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.539
+  },
+  {
+   "a": "fl_R",
+   "b": "fh_sis_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.407
+  },
+  {
+   "a": "fw2x_L",
+   "b": "fw2x_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.604
+  },
+  {
+   "a": "fu_F_L",
+   "b": "fu_F_R",
+   "role": "other",
+   "d": 31.75,
+   "t": 2.11,
+   "util": 0.69
+  },
+  {
+   "a": "fh_lo_L",
+   "b": "fh_sis_L",
+   "role": "hoop",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.48
+  },
+  {
+   "a": "fh_lo_R",
+   "b": "fh_sis_R",
+   "role": "hoop",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.33
+  },
+  {
+   "a": "fh_sis_L",
+   "b": "fh_top_L",
+   "role": "hoop",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.317
+  },
+  {
+   "a": "fh_sis_R",
+   "b": "fh_top_R",
+   "role": "hoop",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.702
+  },
+  {
+   "a": "fh_top_L",
+   "b": "fh_top_R",
+   "role": "hoop",
+   "d": 38.1,
+   "t": 3.05,
+   "util": 0.965
+  },
+  {
+   "a": "fh_sis_L",
+   "b": "s_sis_L",
+   "role": "sis",
+   "d": 31.75,
+   "t": 2.41,
+   "util": 0.489
+  },
+  {
+   "a": "fh_sis_R",
+   "b": "s_sis_R",
+   "role": "sis",
+   "d": 31.75,
+   "t": 2.41,
+   "util": 0.977
+  },
+  {
+   "a": "s_sis_L",
+   "b": "mh_sis_L",
+   "role": "sis",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.375
+  },
+  {
+   "a": "s_sis_R",
+   "b": "mh_sis_R",
+   "role": "sis",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.411
+  },
+  {
+   "a": "fh_lo_L",
+   "b": "s_lo_L",
+   "role": "sis",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.652
+  },
+  {
+   "a": "fh_lo_R",
+   "b": "s_lo_R",
+   "role": "sis",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.836
+  },
+  {
+   "a": "s_lo_L",
+   "b": "mh_lo_L",
+   "role": "sis",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.394
+  },
+  {
+   "a": "s_lo_R",
+   "b": "mh_lo_R",
+   "role": "sis",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.518
+  },
+  {
+   "a": "fh_lo_L",
+   "b": "s_sis_L",
+   "role": "sis",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.135
+  },
+  {
+   "a": "fh_lo_R",
+   "b": "s_sis_R",
+   "role": "sis",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.416
+  },
+  {
+   "a": "s_sis_L",
+   "b": "mh_lo_L",
+   "role": "sis",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.492
+  },
+  {
+   "a": "s_sis_R",
+   "b": "mh_lo_R",
+   "role": "sis",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.423
+  },
+  {
+   "a": "fh_top_L",
+   "b": "s_hi_L",
+   "role": "other",
+   "d": 38.1,
+   "t": 2.41,
+   "util": 0.782
+  },
+  {
+   "a": "fh_top_R",
+   "b": "s_hi_R",
+   "role": "other",
+   "d": 38.1,
+   "t": 2.41,
+   "util": 0.99
+  },
+  {
+   "a": "s_hi_L",
+   "b": "mh_sh_L",
+   "role": "other",
+   "d": 38.1,
+   "t": 2.11,
+   "util": 0.916
+  },
+  {
+   "a": "s_hi_R",
+   "b": "mh_sh_R",
+   "role": "other",
+   "d": 38.1,
+   "t": 2.11,
+   "util": 0.472
+  },
+  {
+   "a": "s_sis_L",
+   "b": "s_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.37
+  },
+  {
+   "a": "s_sis_R",
+   "b": "s_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.176
+  },
+  {
+   "a": "fh_sis_L",
+   "b": "s_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.11,
+   "util": 0.538
+  },
+  {
+   "a": "fh_sis_R",
+   "b": "s_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.11,
+   "util": 0.652
+  },
+  {
+   "a": "s_lo_L",
+   "b": "s_lo_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.121
+  },
+  {
+   "a": "mh_lo_L",
+   "b": "mh_lo_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.189
+  },
+  {
+   "a": "s_lo_L",
+   "b": "mh_lo_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.209
+  },
+  {
+   "a": "s_lo_R",
+   "b": "mh_lo_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.151
+  },
+  {
+   "a": "fh_lo_L",
+   "b": "s_lo_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.398
+  },
+  {
+   "a": "fh_lo_R",
+   "b": "s_lo_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.329
+  },
+  {
+   "a": "mh_lo_L",
+   "b": "mh_sis_L",
+   "role": "hoop",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.497
+  },
+  {
+   "a": "mh_lo_R",
+   "b": "mh_sis_R",
+   "role": "hoop",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.633
+  },
+  {
+   "a": "mh_sis_L",
+   "b": "mh_sh_L",
+   "role": "hoop",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.396
+  },
+  {
+   "a": "mh_sis_R",
+   "b": "mh_sh_R",
+   "role": "hoop",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.567
+  },
+  {
+   "a": "mh_sh_L",
+   "b": "mh_br_L",
+   "role": "hoop",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.474
+  },
+  {
+   "a": "mh_sh_R",
+   "b": "mh_br_R",
+   "role": "hoop",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.556
+  },
+  {
+   "a": "mh_br_L",
+   "b": "mh_top_L",
+   "role": "hoop",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.702
+  },
+  {
+   "a": "mh_br_R",
+   "b": "mh_top_R",
+   "role": "hoop",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.841
+  },
+  {
+   "a": "mh_top_L",
+   "b": "mh_top_R",
+   "role": "hoop",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.691
+  },
+  {
+   "a": "mh_sh_L",
+   "b": "mh_sh_R",
+   "role": "shoulder",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.655
+  },
+  {
+   "a": "mh_br_L",
+   "b": "bb_hi_L",
+   "role": "brace",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.523
+  },
+  {
+   "a": "mh_br_R",
+   "b": "bb_hi_R",
+   "role": "brace",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.718
+  },
+  {
+   "a": "mh_sh_L",
+   "b": "bm_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.11,
+   "util": 0.866
+  },
+  {
+   "a": "mh_sh_R",
+   "b": "bm_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.11,
+   "util": 0.883
+  },
+  {
+   "a": "bm_hi_L",
+   "b": "bb_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.249
+  },
+  {
+   "a": "bm_hi_R",
+   "b": "bb_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.502
+  },
+  {
+   "a": "mh_sis_L",
+   "b": "bm_sis_L",
+   "role": "sis",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.512
+  },
+  {
+   "a": "mh_sis_R",
+   "b": "bm_sis_R",
+   "role": "sis",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.621
+  },
+  {
+   "a": "bm_sis_L",
+   "b": "bb_sis_L",
+   "role": "sis",
+   "d": 38.1,
+   "t": 3.05,
+   "util": 0.76
+  },
+  {
+   "a": "bm_sis_R",
+   "b": "bb_sis_R",
+   "role": "sis",
+   "d": 38.1,
+   "t": 3.05,
+   "util": 0.945
+  },
+  {
+   "a": "mh_lo_L",
+   "b": "bm_lo_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.586
+  },
+  {
+   "a": "mh_lo_R",
+   "b": "bm_lo_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.59
+  },
+  {
+   "a": "bm_lo_L",
+   "b": "bb_lo_L",
+   "role": "other",
+   "d": 38.1,
+   "t": 2.11,
+   "util": 0.831
+  },
+  {
+   "a": "bm_lo_R",
+   "b": "bb_lo_R",
+   "role": "other",
+   "d": 38.1,
+   "t": 2.11,
+   "util": 0.866
+  },
+  {
+   "a": "bm_lo_L",
+   "b": "bm_sis_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.477
+  },
+  {
+   "a": "bm_lo_R",
+   "b": "bm_sis_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.615
+  },
+  {
+   "a": "bm_sis_L",
+   "b": "bm_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.514
+  },
+  {
+   "a": "bm_sis_R",
+   "b": "bm_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.678
+  },
+  {
+   "a": "bb_lo_L",
+   "b": "bb_sis_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.434
+  },
+  {
+   "a": "bb_lo_R",
+   "b": "bb_sis_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.253
+  },
+  {
+   "a": "bb_sis_L",
+   "b": "bb_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.157
+  },
+  {
+   "a": "bb_sis_R",
+   "b": "bb_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.162
+  },
+  {
+   "a": "mh_lo_L",
+   "b": "bm_sis_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.327
+  },
+  {
+   "a": "mh_lo_R",
+   "b": "bm_sis_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.415
+  },
+  {
+   "a": "bm_sis_L",
+   "b": "bb_lo_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.137
+  },
+  {
+   "a": "bm_sis_R",
+   "b": "bb_lo_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.214
+  },
+  {
+   "a": "mh_sis_L",
+   "b": "bm_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.404
+  },
+  {
+   "a": "mh_sis_R",
+   "b": "bm_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.35
+  },
+  {
+   "a": "bm_hi_L",
+   "b": "bb_sis_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.597
+  },
+  {
+   "a": "bm_hi_R",
+   "b": "bb_sis_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.646
+  },
+  {
+   "a": "bm_lo_L",
+   "b": "bm_lo_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.146
+  },
+  {
+   "a": "bb_lo_L",
+   "b": "bb_lo_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.107
+  },
+  {
+   "a": "bb_hi_L",
+   "b": "bb_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.251
+  },
+  {
+   "a": "bb_sis_L",
+   "b": "bb_sis_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.261
+  },
+  {
+   "a": "bb_lo_L",
+   "b": "bb_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.234
+  },
+  {
+   "a": "bb_lo_R",
+   "b": "bb_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.067
+  },
+  {
+   "a": "bb_c_L",
+   "b": "du_f_L",
+   "role": "other",
+   "d": 31.75,
+   "t": 1.65,
+   "util": 0.641
+  },
+  {
+   "a": "bb_c_R",
+   "b": "du_f_R",
+   "role": "other",
+   "d": 31.75,
+   "t": 1.65,
+   "util": 0.6
+  },
+  {
+   "a": "bb_sis_L",
+   "b": "du_f_L",
+   "role": "other",
+   "d": 44.45,
+   "t": 3.05,
+   "util": 0.849
+  },
+  {
+   "a": "bb_sis_R",
+   "b": "du_f_R",
+   "role": "other",
+   "d": 44.45,
+   "t": 3.05,
+   "util": 0.971
+  },
+  {
+   "a": "du_f_L",
+   "b": "du_f_R",
+   "role": "other",
+   "d": 38.1,
+   "t": 2.41,
+   "util": 0.881
+  },
+  {
+   "a": "bb_lo_L",
+   "b": "bb_c_L",
+   "role": "other",
+   "d": 31.75,
+   "t": 1.65,
+   "util": 0.826
+  },
+  {
+   "a": "bb_lo_R",
+   "b": "bb_c_R",
+   "role": "other",
+   "d": 31.75,
+   "t": 1.65,
+   "util": 0.762
+  },
+  {
+   "a": "J_L",
+   "b": "bb_c_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.267
+  },
+  {
+   "a": "J_R",
+   "b": "bb_c_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.263
+  },
+  {
+   "a": "J_L",
+   "b": "rk_lo_L",
+   "role": "other",
+   "d": 31.75,
+   "t": 2.11,
+   "util": 0.806
+  },
+  {
+   "a": "J_R",
+   "b": "rk_lo_R",
+   "role": "other",
+   "d": 31.75,
+   "t": 2.11,
+   "util": 0.659
+  },
+  {
+   "a": "rk_lo_L",
+   "b": "rn_lo_L",
+   "role": "other",
+   "d": 31.75,
+   "t": 1.65,
+   "util": 0.779
+  },
+  {
+   "a": "rk_lo_R",
+   "b": "rn_lo_R",
+   "role": "other",
+   "d": 31.75,
+   "t": 1.65,
+   "util": 0.507
+  },
+  {
+   "a": "rn_lo_L",
+   "b": "tail_lo_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.624
+  },
+  {
+   "a": "rn_lo_R",
+   "b": "tail_lo_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.441
+  },
+  {
+   "a": "bb_hi_L",
+   "b": "rk_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.376
+  },
+  {
+   "a": "bb_hi_R",
+   "b": "rk_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.374
+  },
+  {
+   "a": "rk_hi_L",
+   "b": "rn_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.263
+  },
+  {
+   "a": "rk_hi_R",
+   "b": "rn_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.261
+  },
+  {
+   "a": "rn_hi_L",
+   "b": "tail_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.254
+  },
+  {
+   "a": "rn_hi_R",
+   "b": "tail_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.289
+  },
+  {
+   "a": "K_L",
+   "b": "rk_lo_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.254
+  },
+  {
+   "a": "K_R",
+   "b": "rk_lo_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.516
+  },
+  {
+   "a": "K_L",
+   "b": "rk_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.205
+  },
+  {
+   "a": "K_R",
+   "b": "rk_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.471
+  },
+  {
+   "a": "L_L",
+   "b": "rk_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.619
+  },
+  {
+   "a": "L_R",
+   "b": "rk_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.614
+  },
+  {
+   "a": "L_L",
+   "b": "rk_lo_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.301
+  },
+  {
+   "a": "L_R",
+   "b": "rk_lo_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.301
+  },
+  {
+   "a": "N_L",
+   "b": "rn_lo_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.759
+  },
+  {
+   "a": "N_R",
+   "b": "rn_lo_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.728
+  },
+  {
+   "a": "N_L",
+   "b": "rn_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.455
+  },
+  {
+   "a": "N_R",
+   "b": "rn_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.456
+  },
+  {
+   "a": "bb_sis_L",
+   "b": "rk_lo_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.382
+  },
+  {
+   "a": "bb_sis_R",
+   "b": "rk_lo_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.384
+  },
+  {
+   "a": "bb_sis_L",
+   "b": "rk_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.6
+  },
+  {
+   "a": "bb_sis_R",
+   "b": "rk_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.41,
+   "util": 0.676
+  },
+  {
+   "a": "rk_lo_L",
+   "b": "rn_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.223
+  },
+  {
+   "a": "rk_lo_R",
+   "b": "rn_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.256
+  },
+  {
+   "a": "rn_lo_L",
+   "b": "tail_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.149
+  },
+  {
+   "a": "rn_lo_R",
+   "b": "tail_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.241
+  },
+  {
+   "a": "tail_lo_L",
+   "b": "tail_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.173
+  },
+  {
+   "a": "tail_lo_R",
+   "b": "tail_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.09
+  },
+  {
+   "a": "J_L",
+   "b": "bb_lo_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.11,
+   "util": 0.89
+  },
+  {
+   "a": "J_R",
+   "b": "bb_lo_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 2.11,
+   "util": 0.649
+  },
+  {
+   "a": "L_L",
+   "b": "L_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.247
+  },
+  {
+   "a": "tail_lo_L",
+   "b": "tail_lo_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.296
+  },
+  {
+   "a": "tail_hi_L",
+   "b": "tail_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.207
+  },
+  {
+   "a": "bb_c_L",
+   "b": "bb_c_R",
+   "role": "other",
+   "d": 31.75,
+   "t": 1.65,
+   "util": 0.517
+  },
+  {
+   "a": "tail_lo_L",
+   "b": "tail_hi_R",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.164
+  },
+  {
+   "a": "tail_lo_R",
+   "b": "tail_hi_L",
+   "role": "other",
+   "d": 25.4,
+   "t": 1.65,
+   "util": 0.18
+  }
+ ],
+ "parts": [
+  {
+   "name": "17\" wheel + tyre (ND)",
+   "group": "wheel",
+   "wheel": true,
+   "x": [
+    -309.0,
+    309.0
+   ],
+   "y": [
+    645.0,
+    850.0
+   ],
+   "z": [
+    0,
+    618.0
+   ],
+   "kg": 17.0,
+   "color": "#222"
+  },
+  {
+   "name": "17\" wheel + tyre (ND)",
+   "group": "wheel",
+   "wheel": true,
+   "x": [
+    -309.0,
+    309.0
+   ],
+   "y": [
+    -850.0,
+    -645.0
+   ],
+   "z": [
+    0,
+    618.0
+   ],
+   "kg": 17.0,
+   "color": "#222"
+  },
+  {
+   "name": "17\" wheel + tyre (ND)",
+   "group": "wheel",
+   "wheel": true,
+   "x": [
+    2000.3070549757294,
+    2618.3070549757294
+   ],
+   "y": [
+    650.0,
+    855.0
+   ],
+   "z": [
+    0,
+    618.0
+   ],
+   "kg": 17.0,
+   "color": "#222"
+  },
+  {
+   "name": "17\" wheel + tyre (ND)",
+   "group": "wheel",
+   "wheel": true,
+   "x": [
+    2000.3070549757294,
+    2618.3070549757294
+   ],
+   "y": [
+    -855.0,
+    -650.0
+   ],
+   "z": [
+    0,
+    618.0
+   ],
+   "kg": 17.0,
+   "color": "#222"
+  },
+  {
+   "name": "ND front crossmember / rack zone (envelope est. from drawings)",
+   "group": "chassis",
+   "x": [
+    -250.0,
+    100.0
+   ],
+   "y": [
+    -330.0,
+    330.0
+   ],
+   "z": [
+    149.0,
+    329.0
+   ],
+   "kg": 10.0,
+   "color": "#2980b9",
+   "lift": null
+  },
+  {
+   "name": "ND front crossmember / rack zone (envelope est. from drawings)",
+   "group": "chassis",
+   "x": [
+    100.0,
+    250.0
+   ],
+   "y": [
+    -330.0,
+    330.0
+   ],
+   "z": [
+    149.0,
+    289.0
+   ],
+   "kg": 10.0,
+   "color": "#2980b9",
+   "lift": null
+  },
+  {
+   "name": "ND front crossmember / rack zone (envelope est. from drawings)",
+   "group": "chassis",
+   "x": [
+    250.0,
+    420.0
+   ],
+   "y": [
+    -330.0,
+    330.0
+   ],
+   "z": [
+    149.0,
+    244.0
+   ],
+   "kg": 10.0,
+   "color": "#2980b9",
+   "lift": null
+  },
+  {
+   "name": "ND front crossmember / rack zone (envelope est. from drawings)",
+   "group": "chassis",
+   "x": [
+    -250.0,
+    450.0
+   ],
+   "y": [
+    330.0,
+    560.0
+   ],
+   "z": [
+    149.0,
+    429.0
+   ],
+   "kg": 15.0,
+   "color": "#2980b9",
+   "lift": null
+  },
+  {
+   "name": "ND front crossmember / rack zone (envelope est. from drawings)",
+   "group": "chassis",
+   "x": [
+    -250.0,
+    450.0
+   ],
+   "y": [
+    -560.0,
+    -330.0
+   ],
+   "z": [
+    149.0,
+    429.0
+   ],
+   "kg": 15.0,
+   "color": "#2980b9",
+   "lift": null
+  },
+  {
+   "name": "ND rear subframe + suspension + brakes (donor, est.)",
+   "group": "chassis",
+   "x": [
+    2059.3070549757294,
+    2559.3070549757294
+   ],
+   "y": [
+    -560,
+    560
+   ],
+   "z": [
+    120,
+    420
+   ],
+   "kg": 50.0,
+   "color": "#2980b9",
+   "lift": null
+  },
+  {
+   "name": "Tesla small drive unit (est. size + mass)",
+   "group": "drive",
+   "x": [
+    1979.3070549757294,
+    2429.3070549757294
+   ],
+   "y": [
+    -310.0,
+    310.0
+   ],
+   "z": [
+    144.0,
+    524.0
+   ],
+   "kg": 75.0,
+   "color": "#2c3e50",
+   "lift": null
+  },
+  {
+   "name": "HV box, DC-DC, 12 V, pump (est.)",
+   "group": "chassis",
+   "x": [
+    2299.3070549757294,
+    2679.3070549757294
+   ],
+   "y": [
+    -250,
+    250
+   ],
+   "z": [
+    534.0,
+    664.0
+   ],
+   "kg": 37.0,
+   "color": "#8e44ad",
+   "lift": null
+  },
+  {
+   "name": "radiator + fan, nose (est.)",
+   "group": "chassis",
+   "x": [
+    -581.0,
+    -401.0
+   ],
+   "y": [
+    -220.0,
+    220.0
+   ],
+   "z": [
+    640.0,
+    760.0
+   ],
+   "kg": 8.0,
+   "color": "#3498db",
+   "lift": null
+  },
+  {
+   "name": "crash box: 5/32-5052-2.6 honeycomb, pre-crushed (crash_box.py)",
+   "group": "crash",
+   "x": [
+    -671,
+    -391
+   ],
+   "y": [
+    -300.0,
+    300.0
+   ],
+   "z": [
+    380.0,
+    630.0
+   ],
+   "kg": 1.75,
+   "color": "#f1c40f",
+   "lift": null
+  },
+  {
+   "name": "anti-intrusion plate: 3 mm 6061-T6 skins on 60 mm 1/8-5052-8.1 core",
+   "group": "crash",
+   "x": [
+    -391,
+    -325
+   ],
+   "y": [
+    -300.0,
+    300.0
+   ],
+   "z": [
+    360.0,
+    700.0
+   ],
+   "kg": 5.9,
+   "color": "#7f8c8d",
+   "lift": null
+  },
+  {
+   "name": "driver thighs (6'2\", legs up 20 deg, est.)",
+   "group": "driver",
+   "x": [
+    413.2688802366513,
+    882.3070549757297
+   ],
+   "y": [
+    -170,
+    170
+   ],
+   "z": [
+    122.0,
+    432.7159343395743
+   ],
+   "kg": 20.0,
+   "color": "#f0b27a",
+   "lift": null
+  },
+  {
+   "name": "driver shins (6'2\", legs up 20 deg, est.)",
+   "group": "driver",
+   "x": [
+    -55.7692945024271,
+    413.2688802366513
+   ],
+   "y": [
+    -170,
+    170
+   ],
+   "z": [
+    292.7159343395743,
+    603.4318686791486
+   ],
+   "kg": 9.0,
+   "color": "#f0b27a",
+   "lift": null
+  },
+  {
+   "name": "driver feet (6'2\", legs up 20 deg, est.)",
+   "group": "driver",
+   "x": [
+    -160.0,
+    -55.7692945024271
+   ],
+   "y": [
+    -170,
+    170
+   ],
+   "z": [
+    463.4318686791486,
+    683.3687429768318
+   ],
+   "kg": 3.0,
+   "color": "#f0b27a",
+   "lift": null
+  },
+  {
+   "name": "driver torso (28 deg recline)",
+   "group": "driver",
+   "x": [
+    762.3070549757297,
+    1179.199848430885
+   ],
+   "y": [
+    -230,
+    230
+   ],
+   "z": [
+    132.0,
+    705.6031926355661
+   ],
+   "kg": 60.0,
+   "color": "#f0b27a",
+   "lift": null
+  },
+  {
+   "name": "driver head + helmet",
+   "group": "driver",
+   "x": [
+    1069.199848430885,
+    1369.199848430885
+   ],
+   "y": [
+    -150.0,
+    150.0
+   ],
+   "z": [
+    675.6031926355661,
+    975.6031926355661
+   ],
+   "kg": 8.0,
+   "color": "#f5cba7",
+   "lift": null
+  },
+  {
+   "name": "seat",
+   "group": "chassis",
+   "x": [
+    632.3070549757297,
+    1142.3070549757297
+   ],
+   "y": [
+    -280.0,
+    280.0
+   ],
+   "z": [
+    82.0,
+    107.0
+   ],
+   "kg": 12.0,
+   "color": "#7f8c8d",
+   "lift": null
+  },
+  {
+   "name": "Chevy Volt gen 2 pack, re-boxed (183 kg; block size est.)",
+   "group": "battery",
+   "x": [
+    1407.3070549757297,
+    1927.3070549757297
+   ],
+   "y": [
+    -500.0,
+    500.0
+   ],
+   "z": [
+    82.0,
+    542.0
+   ],
+   "kg": 183.0,
+   "color": "#c0392b",
+   "lift": "yes, as one block or by section once the rear deck is off (sections unconfirmed)"
+  },
+  {
+   "name": "battery bay tray: 2 mm 5052-H32 sheet, bonded and riveted under the bay floor tubes",
+   "group": "tray",
+   "x": [
+    1347.0,
+    1953.3070549757297
+   ],
+   "y": [
+    -540.0,
+    540.0
+   ],
+   "z": [
+    54.3,
+    56.3
+   ],
+   "kg": 3.51,
+   "color": "#95a5a6"
+  }
+ ]
+}
