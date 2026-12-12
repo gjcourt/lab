@@ -786,5 +786,7 @@ point from a tube (160 mm), as a circular plate: plastic collapse at 2πMp–4π
 on the span. The 2 mm 5052 tray dents at **1.2–2.4 kN (17–34% of the car's weight)** and deflects
 ~24–30 mm at that load, about the 25 mm gap to the pack's base. So the 2 mm tray is a debris and
 closure panel, not a skid plate: a hard strike between tubes can dent it into the pack. 3 mm dents
-at 2.7–5.5 kN (5.3 kg), 4 mm at 4.9–9.7 kN (7.0 kg), 5 mm at 7.6–15.2 kN (8.8 kg). Not yet decided:
-thicker tray, skid strips, a stronger pack-box floor, or ride height.
+at 2.7–5.5 kN (5.3 kg), 4 mm at 4.9–9.7 kN (7.0 kg), 5 mm at 7.6–15.2 kN (8.8 kg). **George,
+2026-12-12: 4 mm tray** (7.0 kg, +3.5 kg). The frame re-sizes to 87.5 kg of tube, 4,273 N·m/° (the
+thicker tray adds a little shear stiffness), tray shear 0.6 MPa against 57.5 MPa buckling, tray
+underside ~52 mm above the ground.

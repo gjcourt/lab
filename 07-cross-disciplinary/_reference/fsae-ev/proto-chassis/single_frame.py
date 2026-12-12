@@ -76,12 +76,12 @@ X_BM = (VOLT["x"][0] + VOLT["x"][1]) / 2  # mid bay station
 Z_SIS = 360.0  # upper side impact member (FSAE: ~265-320 mm above the lowest frame point; here ~290)
 Z_SH = 650.0  # shoulder harness bar and battery bay top rail (above the block top 542)
 
-# --- battery bay tray (George, 2026-12-11: 2 mm 5052 sheet, bonded and riveted under the floor tubes) -----
+# --- battery bay tray (George, 2026-12-11: 5052 sheet, 2 mm then 4 mm on 12-12 for ground strikes; bonded and riveted under the floor tubes) -----
 # Modelled as two shear panels (main hoop to mid bay, mid bay to bay bulkhead), each stood in for by an
 # equivalent pin-ended X of the same shear stiffness: A = G t L^3 / (2 E a b). Panel shear stress comes
 # from the corner displacements. The pack still lifts out the top; the tray is fixed.
-TRAY = dict(t=2.0, E=70.0e3, G=26.0e3, nu=0.33, rho=2.68e-6, tau_y=110.0, edge_k=5.35,  # 5052-H32 (shear yield est.)
-            build="2 mm 5052-H32 sheet, bonded and riveted under the bay floor tubes")
+TRAY = dict(t=4.0, E=70.0e3, G=26.0e3, nu=0.33, rho=2.68e-6, tau_y=110.0, edge_k=5.35,  # 5052-H32 (shear yield est.)
+            build="4 mm 5052-H32 sheet, bonded and riveted under the bay floor tubes")
 _TRAY_Z1 = LO - 25.4 / 2  # against the underside of the floor tubes
 PARTS.append(dict(name=f"battery bay tray: {TRAY['build']}", group="tray", x=[X_MH, X_BB], y=[-MH_Y, MH_Y],
                   z=[_TRAY_Z1 - TRAY["t"], _TRAY_Z1], kg=round((X_BB - X_MH) * 2 * MH_Y * TRAY["t"] * TRAY["rho"], 2),

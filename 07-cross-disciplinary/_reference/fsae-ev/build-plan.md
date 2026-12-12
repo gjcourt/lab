@@ -14,7 +14,7 @@ later, but don't plan the rest of registration (R11 stays dropped).
 | Area                | State                                                                                                                                                   |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Layout              | B-V: Volt gen 2 pack behind the driver, Tesla small drive unit at the rear, HV box over it, radiator in the nose. ~620 kg car (est.), 40/60 with driver |
-| Frame               | v5.3 beam model: ~108 kg plus a 3.5 kg bay tray, ~4,200 N·m/°, every load case and the frontal crash pass (linear)                                      |
+| Frame               | v5.3 beam model: ~109 kg plus a 7 kg bay tray (4 mm), ~4,270 N·m/°, every load case and the frontal crash pass (linear)                                 |
 | Crash structure     | Honeycomb crash box and sandwich anti-intrusion plate sized on paper                                                                                    |
 | Suspension, brakes  | MX-5 ND subframes, uprights, hubs and brakes, 17" wheels (D15)                                                                                          |
 | Battery             | Volt gen 2 pack, re-boxed, GM's own BMS (BECM)                                                                                                          |
