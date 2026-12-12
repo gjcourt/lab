@@ -41,8 +41,11 @@ In rough order: each block needs the ones above it. Decisions are asked one at a
 - ~~Transport~~ **decided (George, 2026-12-11): rent a car trailer (and a tow vehicle if needed) per
   event.** No trailer to store; tie-down points on the frame and a winch or push-on plan are needed,
   and the car must roll and steer without HV power.
-- **Budget** (R10): the $42,000 cap was set for the road car. Budget v3 below puts the single-seat
-  car at ~$28,000–61,000 all in, ~$44,000 in the middle.
+- ~~Budget~~ **decided (George, 2026-12-11): $50,000 cap, all in** (raised from the road car's
+  $42,000). Budget v3 below puts the single-seat car at ~$28,000–61,000, ~$44,000 in the middle, so
+  the cap covers the middle with room for a line or two to come in high.
+
+All the D22 decisions are now closed; Phase 0 is done except finding real prices.
 
 ### 2. Source and measure the big donor parts
 
@@ -258,7 +261,7 @@ which isn't designed.
 
 | Phase | Work                                                                                             | Exit                                                          |
 | ----- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
-| 0     | Close the D22 decisions (run time, venues and transport, budget, assembly space)                 | Decisions recorded; budget v3                                 |
+| 0     | Close the D22 decisions (all closed 2026-12-11); real prices for the big used parts              | Decisions recorded; budget v3                                 |
 | 1     | Buy and measure the drive unit, pack and ND subframes; choose the drive unit control             | Real dimensions in the model; pack health known               |
 | 2     | Finish the frame, cockpit, lamp and mirror mounts in CAD; crash box test; MIG class and practice | Frame frozen; tube ordered; crush test passed                 |
 | 3     | Bench powertrain: drive unit, VCU and logging at low voltage, then HV, with the BECM decoded     | Motor spins under VCU control; every §8 fault tested          |

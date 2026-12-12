@@ -551,6 +551,8 @@ George decides these; the spec does not assume an answer.
   charges (George). Rough estimate puts the Volt pack at ~20–30 min, so a lap-energy check comes
   before cooling is sized.
 - **D22 update (2026-12-11): transport (R8).** Rent a car trailer per event (George).
+- **D22 update (2026-12-11): budget (R10).** $50,000 cap, all in (George), up from $42,000; budget
+  v3 ([build-plan.md](build-plan.md)) estimates ~$28,000–61,000, ~$44,000 in the middle.
 
 ## References to gather (Phase 0)
 
