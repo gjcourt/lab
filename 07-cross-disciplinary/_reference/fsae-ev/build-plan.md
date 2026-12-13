@@ -99,7 +99,9 @@ fall inside their existing ranges. Two things move:
 - **Donor ND versus separate parts.** About $2,200 buys the four corners and the rack from Redline,
   before brakes. A salvage ND at ~$1,750–7,500 plus fees also brings brakes, pedals, wheels and the
   subframes, and the rest resells (Redline asks $3,000 for a used 2.0 long block). There's no
-  sold-price data yet for the engine, gearbox or interior, so the net cost is still open.
+  sold-price data yet for the engine, gearbox or interior, so the net cost is still open. **George,
+  2026-12-12: price it out first** — watch a few salvage auctions and pull eBay sold prices for the
+  2.0 engine, 6-speed gearbox, seats and top before choosing.
 
 **Still open before buying:** ask the drive unit kit and pack sellers what's included and whether
 it's new or used; confirm with AEM whether two power maps and California sale are supported; check
