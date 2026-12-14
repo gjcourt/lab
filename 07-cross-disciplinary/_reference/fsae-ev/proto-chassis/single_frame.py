@@ -64,7 +64,7 @@ def nd_point(k):
 
 # --- Stations (mm; x rearward from the front axle, y left, z up) ----------------------------------
 LO = 69.0  # floor tube centreline: under the 70 mm tray line (est. track ride height)
-X_BH = -300.0  # front bulkhead: pedals ahead of the soles (sole x ~ -160)
+X_BH = -440.0  # front bulkhead; moved 140 mm forward 2026-12-13 so forward-mounted master cylinders clear it at every pedal plate position (cockpit.py, George). Keep equal to crash_box.py X_BH.
 BH_Y, BH_LO, BH_HI = 300.0, 360.0, 700.0  # bulkhead opening; bottom edge clears the crossmember front
 X_FH, FH_TOP = 600.0, 700.0  # front hoop: behind the knees, over the thighs, above the steering wheel
 X_MH = float(LAYOUT["hoop_x"])  # main hoop, 465 mm behind the hip (draft 3)
@@ -629,7 +629,7 @@ def main():
         sched[f"{d} x {w}"] += lengths[m] / 1000
     worst = sorted(out["util"].items(), key=lambda kv: -kv[1])[:6]
     names = {v: k for k, v in out["idx"].items()}
-    print(f"frame v5.3 (single seat, B-V): {len(members)} members, {len(out['xyz0'])} nodes, sized in {out['iterations']} steps")
+    print(f"frame v5.4 (single seat, B-V): {len(members)} members, {len(out['xyz0'])} nodes, sized in {out['iterations']} steps")
     print(f"sprung mass lumped {out['m_tot']:.0f} kg; tube {out['mass']:.1f} kg, +25% nodes/brackets = {out['mass'] * 1.25:.0f} kg")
     print(f"torsional stiffness {out['kt']:.0f} N m/deg (target >= 3,500, George 2026-12-11)")
     print(f"main hoop top z {Z_MH_TOP:.0f}; helmet {ck['helmet_gap']} mm under the hoop line (rule >= 50)")

@@ -9,28 +9,28 @@
   "range_mm": 100.0,
   "plate_z": 379,
   "forward_mc_overlap_mm": {
-   "6'2\" (forward)": 125,
-   "5'7\" (rearward)": 50
+   "6'2\" (forward)": -15,
+   "5'7\" (rearward)": -90
   }
  },
  "brakes": {
   "axles": {
    "front": {
-    "share": 0.576,
-    "torque_Nm": 752,
-    "line_MPa": 4.0
+    "share": 0.588,
+    "torque_Nm": 766,
+    "line_MPa": 4.08
    },
    "rear": {
-    "share": 0.424,
-    "torque_Nm": 553,
-    "line_MPa": 5.73
+    "share": 0.412,
+    "torque_Nm": 538,
+    "line_MPa": 5.58
    }
   },
   "pick": {
    "front_in": 0.813,
    "rear_in": 0.7,
-   "pedal_kgf": 45.1,
-   "bar_front": 0.48
+   "pedal_kgf": 44.9,
+   "bar_front": 0.5
   },
   "decel_g": 1.2,
   "pedal_ratio": 6.25

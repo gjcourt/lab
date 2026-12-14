@@ -575,6 +575,12 @@ George decides these; the spec does not assume an answer.
 - **D22 update (2026-12-13): seat.** One fixed shell sized for the 6'2" driver, with moulded foam
   inserts for smaller drivers; the shell bolts to fixed frame tabs (George). The harness bar height
   is checked against both drivers' shoulder heights.
+- **D22 update (2026-12-13): front bulkhead 140 mm forward.** Cockpit pass 1 (`cockpit.py`) found
+  forward-mounted master cylinders hit the bulkhead by 50–125 mm across the pedal plate's range;
+  George chose to move the bulkhead (and the crash box, plate and radiator ahead of it) forward
+  rather than reverse-mount pedals or move the driver. Frame v5.4: 90.1 kg tube (+2.6), ~4,530
+  N·m/deg, crash 299/305 MPa; car length ~3,580 mm (+140), mass and balance unchanged; the master
+  cylinders clear by ~16 mm at the 6'2" setting.
 
 ## References to gather (Phase 0)
 

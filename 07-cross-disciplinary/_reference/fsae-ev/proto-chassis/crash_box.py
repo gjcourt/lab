@@ -41,7 +41,7 @@ HEXCEL_5052_CRUSH = {
 }
 
 # Packaging (mm; x rearward from the front axle, as single_frame.py)
-X_BH = -300.0  # front bulkhead tube centreline
+X_BH = -440.0  # front bulkhead tube centreline; moved 140 mm forward 2026-12-13 for the master cylinders (cockpit.py, George). Keep equal to single_frame.py X_BH.
 BH_HALF_W, BH_Z = 300.0, (360.0, 700.0)
 TUBE_R_MAX = 25.4  # largest bulkhead tube radius (50.8 mm OD)
 BOX_W_MAX, BOX_Z = 600.0, (380.0, 630.0)  # under the radiator (bottom 640)

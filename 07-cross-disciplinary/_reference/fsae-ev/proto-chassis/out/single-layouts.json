@@ -2212,7 +2212,7 @@
   "key": "B-V",
   "title": "Behind the driver, Volt pack",
   "wheelbase": 2309,
-  "length": 3440,
+  "length": 3580,
   "width": 1710,
   "body_width": 1120,
   "car_kg": 617,
@@ -2528,8 +2528,8 @@
     "name": "radiator + fan, nose (est.)",
     "group": "chassis",
     "x": [
-     -581.0,
-     -401.0
+     -721.0,
+     -541.0
     ],
     "y": [
      -220.0,
@@ -2547,8 +2547,8 @@
     "name": "crash box: 5/32-5052-2.6 honeycomb, pre-crushed (crash_box.py)",
     "group": "crash",
     "x": [
-     -671,
-     -391
+     -811,
+     -531
     ],
     "y": [
      -300.0,
@@ -2566,8 +2566,8 @@
     "name": "anti-intrusion plate: 3 mm 6061-T6 skins on 60 mm 1/8-5052-8.1 core",
     "group": "crash",
     "x": [
-     -391,
-     -325
+     -531,
+     -465
     ],
     "y": [
      -300.0,

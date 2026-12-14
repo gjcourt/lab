@@ -85,7 +85,7 @@ def pedal_geometry(pad_x):
 
 # --- brakes (ND hardware, est.) -----------------------------------------------------------------
 M_KG = 717.0
-CG_Z = 320.0  # (est.)
+CG_Z = 342.0  # with driver, single_layouts.py B-V (est.)
 WB = FRAME["wheelbase"]
 FRONT_STATIC = 0.41
 DECEL_G = 1.2  # design stop on 200-treadwear track tyres (lap_energy.py MU = 1.10, plus margin)
