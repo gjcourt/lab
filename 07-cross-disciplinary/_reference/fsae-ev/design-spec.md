@@ -560,9 +560,9 @@ George decides these; the spec does not assume an answer.
   kit with the EV Controls T2-C controller, $9,900 (George; 277–408 V, up to 220 kW, 88 kg), instead
   of a used unit with an AEM or open-source control board. Budget v3 moves to ~$36,000–67,000,
   ~$51,000 in the middle, about $1,000 over the cap.
-- **D22 update (2026-12-13): driver fit (R1).** The single seater fits drivers 5'7"–6'2"
-  (1702–1880 mm); George, at 5'7", is the main driver. The frame stays sized around the 6'2" driver
-  for helmet-to-hoop clearance. Adjustment is a **sliding pedal plate** bolted to the floor rails at
+- **D22 update (2026-12-13): driver fit (R1).** The single seater fits drivers 5'7"–6'2" (1702–1880
+  mm); George, at 5'7", is the main driver. The frame stays sized around the 6'2" driver for
+  helmet-to-hoop clearance. Adjustment is a **sliding pedal plate** bolted to the floor rails at
   several positions; the seat and harness stay fixed (George). Cockpit controls are modelled in the
   Python frame first, then sent to Onshape.
 - **D22 update (2026-12-13): brakes, no booster.** Wilwood floor-mount pedal, two compact master
