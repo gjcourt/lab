@@ -1,13 +1,15 @@
-"""Cockpit controls for the single seater (07-011): pedal plate, brakes, steering, seat and harness.
+"""Cockpit controls for the single seater (07-011): pedal box, brakes, steering, seat and harness.
 
 Decisions (design-spec D22 updates, George 2026-12-13): fits 5'7"-6'2", George (5'7") is the main
-driver; sliding pedal plate, seat and harness fixed; no brake booster (Wilwood-style floor pedal,
+driver; sliding pedal box, seat and harness fixed; no brake booster (hanging pedals since 2026-12-14,
 two master cylinders, balance bar); ND rack with the assist off; one seat shell sized for 6'2" with
 foam inserts.
 
 Method: both drivers sit on the same fixed seat (the 5'7" driver on a foam insert). Each driver's
-ball of foot lands on the brake pad, so the plate's slide range is the fore-aft spread of the two
-feet. Brake line pressures come from the axle loads at the target deceleration; pedal force from the
+ball of foot lands on the brake pad, so the pedal box's slide range is the fore-aft spread of the two
+feet. Hanging pedals (George 2026-12-14): with the seat 75 mm up and the legs at 12 deg the pads sit
+only ~140 mm above the floor-pedal plate, too short a floor pedal, so the box hangs from two carrier
+rails level with the upper front rails and slides along them. Brake line pressures come from the axle loads at the target deceleration; pedal force from the
 master cylinder bores and pedal ratio. The wheel sits where both drivers reach it with bent arms and
 the rim clears both drivers' thighs. Harness angles are checked against the FSAE limits.
 
@@ -59,14 +61,18 @@ def shoulder(stature):
     return hip(stature) + SHOULDER_K * stature * TORSO
 
 
-# --- pedal plate ---------------------------------------------------------------------------------
-TALL_BALL = np.array([part("driver feet")["x"][0], TALL_HIP[1] + LEG_K * 1880 * math.sin(math.radians(20))])
-PAD_Z = TALL_BALL[1]  # brake pad contact height, fixed: the plate slides horizontally
-PLATE_Z = N["fw1_L"][2] + 12.7 + 6.0  # 6 mm plate on the footwell floor rails' tops (z 360 centreline)
-PIVOT_ABOVE_PLATE = 30.0  # pedal pivot above the plate (est.)
-PEDAL_LEAN = math.radians(20)  # pedal arm leans rearward from vertical, toward the foot (est.)
+# --- hanging pedal box ----------------------------------------------------------------------------
+LAYOUT_LEG_DEG = next(r for r in json.loads((HERE / "out" / "single-layouts.json").read_text()) if r["key"] == "B-V")["leg_deg"]
+TALL_BALL = np.array([part("driver feet")["x"][0], TALL_HIP[1] + LEG_K * 1880 * math.sin(math.radians(LAYOUT_LEG_DEG))])
+PAD_Z = TALL_BALL[1]  # brake pad contact height, fixed: the box slides horizontally
+PLATE_Z = N["pc_f_L"][2] + 12.7 + 6.0  # 6 mm box base plate on top of the carrier rails (25.4 mm, est.)
+PIVOT_ABOVE_PLATE = 30.0  # pedal pivot above the base plate (est.)
+PEDAL_LEAN = math.radians(LAYOUT_LEG_DEG)  # pad forward of the pivot so the arm is square to the leg's push (est.)
 MC_LEN = 150.0  # compact master cylinder body + pushrod clevis, along its axis (est.)
-POSITIONS_STEP = 25.0  # mm between plate bolt positions
+MC_R = 25.0  # master cylinder body + reservoir boss radius (est.)
+# The MCs lie forward on top of the base plate, driven from a stub of the pedal arm above the pivot:
+# below the pivot the pushrods would sit at rail height, inside the base plate.
+POSITIONS_STEP = 25.0  # mm between pedal box bolt positions
 
 
 def ball_x(stature):
@@ -78,8 +84,8 @@ def ball_x(stature):
 
 def pedal_geometry(pad_x):
     pivot_z = PLATE_Z + PIVOT_ABOVE_PLATE
-    arm = (PAD_Z - pivot_z) / math.cos(PEDAL_LEAN)
-    pivot_x = pad_x - arm * math.sin(PEDAL_LEAN)
+    arm = (pivot_z - PAD_Z) / math.cos(PEDAL_LEAN)
+    pivot_x = pad_x + arm * math.sin(PEDAL_LEAN)
     return pivot_x, pivot_z, arm
 
 
@@ -92,7 +98,7 @@ DECEL_G = 1.2  # design stop on 200-treadwear track tyres (lap_energy.py MU = 1.
 TYRE_R = 309.0
 PAD_MU = 0.42  # (est.)
 ND = {"front": dict(piston_mm=51.1, rotor_mm=258.0), "rear": dict(piston_mm=34.9, rotor_mm=280.0)}  # ND base calipers (est., not checked against a Mazda source)
-PEDAL_RATIO = 6.25  # floor-mount pedal (est.; Wilwood quotes ~5:1 to 7:1)
+PEDAL_RATIO = 6.25  # hanging pedal (est.; ~5:1 to 7:1 is the usual range, recalled)
 MC_BORES_IN = (0.625, 0.700, 0.750, 0.813, 0.875)
 PEDAL_KGF_TARGET = (35.0, 60.0)  # comfortable hard-stop pedal force band (est.)
 
@@ -192,17 +198,32 @@ def main():
     for n, s in DRIVERS.items():
         print(f"  {n}: hip x {hip(s)[0]:.0f} z {hip(s)[1]:.0f}; ball of foot x {feet[n][0]:.0f} (legs up {feet[n][1]:.1f} deg); "
               f"shoulder x {shoulder(s)[0]:.0f} z {shoulder(s)[1]:.0f}")
-    print(f"pedal plate: pad height z {PAD_Z:.0f}, slides {aft - fwd:.0f} mm between the two drivers -> "
+    print(f"pedal box: pad height z {PAD_Z:.0f}, slides {aft - fwd:.0f} mm between the two drivers -> "
           f"{n_pos} bolt positions every {POSITIONS_STEP:.0f} mm ({slide:.0f} mm range, one spare)")
     clash = {}
     for label, pad_x in (("6'2\" (forward)", fwd), ("5'7\" (rearward)", aft)):
         px, pz, arm = pedal_geometry(pad_x)
-        mc_front = px - MC_LEN - 30.0  # clevis sits ~30 mm ahead of the pivot line
+        mc_front = px - MC_LEN - 30.0  # MCs lie forward along the box, clevis ~30 mm ahead of the pivot line
         clash[label] = round(bulk_face - mc_front)
-        print(f"  {label}: pivot x {px:.0f} z {pz:.0f} (arm {arm:.0f} mm); forward-mounted MCs reach x {mc_front:.0f}, "
-              f"bulkhead inner face x {bulk_face:.0f} -> {'CLASH ' + str(round(bulk_face - mc_front)) + ' mm' if mc_front < bulk_face else 'clear'}")
-    out["pedal"] = dict(pad_z=round(PAD_Z), ball_x={k: round(v[0]) for k, v in feet.items()}, positions=n_pos,
-                        range_mm=slide, plate_z=round(PLATE_Z), forward_mc_overlap_mm=clash)
+        print(f"  {label}: pivot x {px:.0f} z {pz:.0f} (arm {arm:.0f} mm, pushrods {arm / PEDAL_RATIO:.0f} mm above the pivot); "
+              f"MCs reach x {mc_front:.0f}, bulkhead inner face x {bulk_face:.0f} -> "
+              f"{'CLASH ' + str(round(bulk_face - mc_front)) + ' mm' if mc_front < bulk_face else 'clear'}")
+    # the frame's pedal load case must match this geometry (single_frame.py PEDAL_* constants)
+    pc = FRAME["pedal_case"]
+    rear_pad = aft + POSITIONS_STEP  # the spare rearmost setting
+    if abs(pc["pad_z"] - PAD_Z) > 10 or abs(pc["pad_x"] - rear_pad) > 10 or abs(pc["leg_deg"] - LAYOUT_LEG_DEG) > 1:
+        print(f"  WARNING: single_frame.py pedal case (pad x {pc['pad_x']} z {pc['pad_z']}, {pc['leg_deg']} deg) is stale: "
+              f"expected pad x {rear_pad:.0f} z {PAD_Z:.0f}, {LAYOUT_LEG_DEG} deg")
+    px_r, _, _ = pedal_geometry(rear_pad)
+    print(f"  box at its rearmost setting: front bolts ~x {px_r - MC_LEN - 70:.0f}, rear bolts ~x {px_r + 40:.0f} "
+          f"(frame load case uses {pc['bolts_x']})")
+    px0, pz0, arm0 = pedal_geometry(fwd)
+    box_top = pz0 + arm0 / PEDAL_RATIO + MC_R
+    print(f"  box top (MCs) z {box_top:.0f}: the nose bodywork has to clear it over x {px0 - MC_LEN - 40:.0f} to "
+          f"{pedal_geometry(aft + POSITIONS_STEP)[0] + 40:.0f}")
+    out["pedal"] = dict(kind="hanging", pad_z=round(PAD_Z), ball_x={k: round(v[0]) for k, v in feet.items()}, positions=n_pos,
+                        range_mm=slide, plate_z=round(PLATE_Z), pivot_z=round(pz0), arm_mm=round(arm0), box_top_z=round(box_top),
+                        forward_mc_overlap_mm=clash)
 
     axles, pick, ok = brakes()
     print(f"brakes at {DECEL_G} g: front {axles['front']['share']:.0%} of the braking, {axles['front']['line_MPa']} MPa line; "
@@ -238,12 +259,12 @@ def main():
           ", ".join(f"{n} {lap[n]['deg']} deg ({'ok' if lap[n]['ok'] else 'out'})" for n in DRIVERS))
     out["harness"] = dict(shoulder=sh, lap=lap, bar_z=round(SH_BAR[1]))
 
-    # parts for the viewer: the 5'7" driver outline, pedal plate at both ends, wheel
+    # parts for the viewer: the 5'7" driver outline, pedal box over its slide range, wheel
     s = DRIVERS["5'7\""]
     h, b, shd = hip(s), np.array([aft, PAD_Z]), shoulder(s)
     parts = [
-        box("pedal plate + floor pedals, slide range (cockpit.py, est.)", "cockpit", (fwd - 90, aft + 40), (-130, 130),
-            (PLATE_Z - 6, PAD_Z + 40), 6.0, "#2e86c1"),
+        box("hanging pedal box + MCs, slide range (cockpit.py, est.)", "cockpit", (px0 - MC_LEN - 40, pedal_geometry(aft + POSITIONS_STEP)[0] + 40),
+            (-100, 100), (PAD_Z - 40, box_top), 6.0, "#2e86c1"),
         box("5'7\" driver legs (cockpit.py)", "driver", (b[0], h[0]), (-150, 150), (h[1] - THIGH_HALF, PAD_Z + 80), 0.0, "#58d68d"),
         box("5'7\" driver torso (cockpit.py)", "driver", (h[0] - 100, shd[0] + 40), (-210, 210), (h[1] - 50, shd[1] + 60), 0.0, "#58d68d"),
     ]

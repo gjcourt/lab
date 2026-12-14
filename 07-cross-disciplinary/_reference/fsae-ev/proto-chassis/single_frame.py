@@ -48,6 +48,7 @@ def part(prefix):
 VOLT = part("Chevy Volt")
 SDU = part("Tesla small drive unit")
 HELMET = part("driver head")
+SEAT = part("seat")
 
 # --- ND mount points (road_frame.py: ND Bodyshop Manual underbody dimensions; datum height est.) ----
 Z_DATUM = 110.0  # ND underbody datum above ground (est., as road_frame.py)
@@ -66,9 +67,9 @@ def nd_point(k):
 LO = 69.0  # floor tube centreline: under the 70 mm tray line (est. track ride height)
 X_BH = -440.0  # front bulkhead; moved 140 mm forward 2026-12-13 so forward-mounted master cylinders clear it at every pedal plate position (cockpit.py, George). Keep equal to crash_box.py X_BH.
 BH_Y, BH_LO, BH_HI = 300.0, 360.0, 700.0  # bulkhead opening; bottom edge clears the crossmember front
-PR_Y = 110.0  # pedal plate rails, y each side (plate 260 wide, cockpit.py)
-PR_XM = -220.0  # plate front bolts at the 6'2" setting, under the pedal pivots (cockpit.py); rear bolts at fw1
-X_FH, FH_TOP = 600.0, 700.0  # front hoop: behind the knees, over the thighs, above the steering wheel
+PC_Y = 110.0  # hanging-pedal carrier rails, y each side, level with the upper rails at BH_HI (cockpit.py; George 2026-12-14)
+PC_XM, PC_XP = -220.0, 40.0  # pedal box front (MC) and rear (pivot) bolts at its rearmost slide setting (cockpit.py)
+X_FH, FH_TOP = 600.0, 775.0  # front hoop: behind the knees, over the thighs, above the steering wheel (+75 with the seat, 2026-12-14)
 X_MH = float(LAYOUT["hoop_x"])  # main hoop, 465 mm behind the hip (draft 3)
 MH_Y = 540.0  # main hoop legs as wide as the battery bay, up to the shoulder harness bar
 MH_TOP_Y = 150.0  # tapered over the head, 300 mm across the top as in the earlier design (George, 2026-12-06 and 12-11)
@@ -76,7 +77,7 @@ BRACE_DROP = 40.0  # brace attachment below the hoop top (FSAE: within 160 mm)
 X_BB = VOLT["x"][1] + 26  # rear bay bulkhead, centred in the 52 mm gap between the Volt block and the drive unit
 X_BM = (VOLT["x"][0] + VOLT["x"][1]) / 2  # mid bay station
 Z_SIS = 360.0  # upper side impact member (FSAE: ~265-320 mm above the lowest frame point; here ~290)
-Z_SH = 650.0  # shoulder harness bar and battery bay top rail (above the block top 542)
+Z_SH = 725.0  # shoulder harness bar and battery bay top rail (above the block top 542); +75 with the seat, 2026-12-14
 
 # --- battery bay tray (George, 2026-12-11: 5052 sheet, 2 mm then 4 mm on 12-12 for ground strikes; bonded and riveted under the floor tubes) -----
 # Modelled as two shear panels (main hoop to mid bay, mid bay to bay bulkhead), each stood in for by an
@@ -122,8 +123,9 @@ def geometry():
         "fu_D": (n["D"][0], 300.0, BH_HI), "fu_F": (n["F"][0], 290.0, BH_HI),  # straight upper crash rail
         "fw1": (-65.0, 300.0, Z_FW[-65.0]), "fw2": (250.0, 300.0, Z_FW[250.0]),
         "fw2x": (250.0, 300.0, 318.0),  # footwell cross tie under the legs, over the crossmember
-        # pedal plate rails (cockpit.py): bulkhead bottom cross to the footwell cross at fw1, under the 6 mm plate
-        "pr_f": (X_BH, PR_Y, BH_LO), "pr_m": (PR_XM, PR_Y, BH_LO), "pr_r": (-65.0, PR_Y, Z_FW[-65.0]),
+        # hanging-pedal carrier rails (cockpit.py): bulkhead top cross to the upper cross at fu_F; the pedal box
+        # bolts on top and slides along them, pedals hang between them
+        "pc_f": (X_BH, PC_Y, BH_HI), "pc_m": (PC_XM, PC_Y, BH_HI), "pc_p": (PC_XP, PC_Y, BH_HI), "pc_r": (n["F"][0], PC_Y, BH_HI),
         # front hoop and side impact structure
         "fl": (470.0, 340.0, LO), "fh_lo": (X_FH, 320.0, LO), "fh_sis": (X_FH, 320.0, Z_SIS), "fh_top": (X_FH, 250.0, FH_TOP),
         "s_lo": ((X_FH + X_MH) / 2, 420.0, LO), "s_sis": ((X_FH + X_MH) / 2, 420.0, Z_SIS), "s_hi": ((X_FH + X_MH) / 2, 400.0, Z_SH),
@@ -152,8 +154,9 @@ def geometry():
 
     # front bulkhead (rule: bulkhead; X-braced plane), and its support back to the front hoop
     side("bulkhead", "bh_lo", "bh_mid", "bh_hi")
-    side("bulkhead", "bh_lo", "pr_f")  # bulkhead bottom cross, split where the pedal rails land
-    cross("bulkhead", "pr_f", "bh_hi")
+    cross("bulkhead", "bh_lo")
+    side("bulkhead", "bh_hi", "pc_f")  # bulkhead top cross, split where the pedal carrier rails land
+    cross("bulkhead", "pc_f")
     M.append(("bh_lo", "bh_hi", "x", "bulkhead"))
     side("bh_support", "bh_hi", "fu_D", "fu_F", "fh_top")
     side("bh_support", "bh_lo", "C", "E", "F", "fl", "fh_lo")
@@ -174,11 +177,11 @@ def geometry():
     side("other", "fu_F", "fw2")
     side("other", "fu_D", "fw1")
     side("other", "fh_sis", "fl")
-    cross("other", "fw2x", "fu_F")
-    # pedal plate rails and the footwell cross at fw1 they land on (put back 2026-12-13: the weight pass had removed it)
-    side("other", "fw1", "pr_r")
-    cross("other", "pr_r")
-    side("other", "pr_f", "pr_m", "pr_r")
+    cross("other", "fw2x")
+    # hanging-pedal carrier rails (2026-12-14; replaced the 12-13 floor plate rails when the legs went to 12 deg)
+    side("other", "fu_F", "pc_r")  # upper cross at fu_F, split where the rails land
+    cross("other", "pc_r")
+    side("other", "pc_f", "pc_m", "pc_p", "pc_r")
     if VARIANT.get("front_top_cross", False):
         cross("other", "fu_D")  # ties the front damper tops across, over the driver's feet
     # front hoop (rule: hoop) and its bracing forward to the bulkhead structure
@@ -354,15 +357,16 @@ def load_cases(xyz, idx, masses):
             i = idx[k + suf]
             loads[i] = loads.get(i, 0) + np.array([F_ATT / 2 * share, 0, 0])  # wall pushes the bulkhead rearward (+x)
     out["crash_front"] = loads
-    # FSAE brake pedal load (2000 N, recalled): along the 6'2" driver's leg at the pad, carried by the plate
-    # into the rails at its front bolts (pr_m) and rear bolts (pr_r); the MC reaction stays inside the plate
+    # FSAE brake pedal load (2000 N, recalled): along the driver's leg at the pad, carried by the hanging pedal box
+    # into the carrier rails at its front bolts (pc_m) and rear bolts (pc_p), box at its rearmost setting (the
+    # bolts furthest into the rail span); the MC reaction stays inside the box
     F = PEDAL_N * np.array([-math.cos(math.radians(PEDAL_LEG_DEG)), 0.0, math.sin(math.radians(PEDAL_LEG_DEG))])
-    xf, xr, h = PR_XM, -65.0, PEDAL_PAD_Z - BH_LO
+    xf, xr, h = PC_XM, PC_XP, PEDAL_PAD_Z - BH_HI  # h < 0: the pad hangs below the rails
     front = (xr - PEDAL_PAD_X) / (xr - xf)
-    fz_f = F[2] * front + F[0] * h / (xr - xf)  # forward push on the pad tips the plate nose-down
+    fz_f = F[2] * front + F[0] * h / (xr - xf)
     fz_r = F[2] * (1 - front) - F[0] * h / (xr - xf)
     loads = {}
-    for k, fz in (("pr_m", fz_f), ("pr_r", fz_r)):
+    for k, fz in (("pc_m", fz_f), ("pc_p", fz_r)):
         for suf in ("_L", "_R"):
             loads[idx[k + suf]] = np.array([F[0] / 4, 0.0, fz / 2])
     out["pedal_2kN"] = loads
@@ -378,8 +382,8 @@ CRASH = dict(energy_J=BOX["energy_J"], energy_300kg_J=0.5 * 300 * BOX["v_ms"] **
              box_size=[BOX["box"]["w"], BOX["box"]["h"], BOX["box"]["length_mm"]], aip=BOX["aip"]["build"])
 POST = tuple(BOX["post"]["tube"])  # bulkhead side posts carry the plate in bending (sized in crash_box.py)
 CRASH_ROLES = () if __import__("os").environ.get("NO_CRASH_SIZING") else ("bulkhead", "bh_support", "hoop", "shoulder", "brace", "sis", "other")  # every member sized for the attenuator load
-PEDAL_N, PEDAL_LEG_DEG = 2000.0, 20.0  # FSAE pedal load (recalled); 6'2" leg rises 20 deg to the pad (cockpit.py)
-PEDAL_PAD_X, PEDAL_PAD_Z = -160.0, 571.0  # 6'2" brake pad contact (cockpit.py)
+PEDAL_N, PEDAL_LEG_DEG = 2000.0, 12.0  # FSAE pedal load (recalled); legs rise 12 deg to the pad (cockpit.py)
+PEDAL_PAD_X, PEDAL_PAD_Z = -50.0, 498.0  # brake pad contact at the box's rearmost setting (cockpit.py checks these)
 ALLOW = {"pedal_2kN": rf.SY_WELD, "bump_3g": rf.SY_WELD, "corner_1.2g": rf.SY_WELD, "brake_1.2g": rf.SY_WELD, "brake+corner": rf.SY_WELD,
          "crash_front": 305.0}  # running cases at welded yield (180 MPa: 1.7x to the tube's 305 MPa); crash at tube yield
 
@@ -609,7 +613,7 @@ def checks(out):
              and not p["name"].startswith(("ND rear subframe", "driver thighs", "driver shins", "driver feet"))]
     # legs: an inclined slab (the layout's leg boxes are axis-aligned bounds, far too big for this)
     th = math.radians(LAYOUT["leg_deg"])
-    hip_x, hip_z, sole_x = LAYOUT["hip_x"], 82.0 + 110.0, LAYOUT["sole_x"]
+    hip_x, hip_z, sole_x = LAYOUT["hip_x"], SEAT["z"][0] + 110.0, LAYOUT["sole_x"]
     for m, (a, b) in enumerate(members):
         r = sizes[m][0] / 2
         for t in np.linspace(0, 1, 60):
@@ -652,7 +656,7 @@ def main():
         sched[f"{d} x {w}"] += lengths[m] / 1000
     worst = sorted(out["util"].items(), key=lambda kv: -kv[1])[:6]
     names = {v: k for k, v in out["idx"].items()}
-    print(f"frame v5.5 (single seat, B-V): {len(members)} members, {len(out['xyz0'])} nodes, sized in {out['iterations']} steps")
+    print(f"frame v5.6 (single seat, B-V): {len(members)} members, {len(out['xyz0'])} nodes, sized in {out['iterations']} steps")
     print(f"sprung mass lumped {out['m_tot']:.0f} kg; tube {out['mass']:.1f} kg, +25% nodes/brackets = {out['mass'] * 1.25:.0f} kg")
     print(f"torsional stiffness {out['kt']:.0f} N m/deg (target >= 3,500, George 2026-12-11)")
     print(f"main hoop top z {Z_MH_TOP:.0f}; helmet {ck['helmet_gap']} mm under the hoop line (rule >= 50)")
@@ -679,6 +683,7 @@ def main():
         peaks={k: round(max(max(a, b) for a, b, *_ in st)) for k, st in out["res"].items()}, allow=ALLOW,
         schedule={k: round(v, 2) for k, v in sched.items()}, clashes=ck["clash"], lift_hits=ck["lift_hits"],
         crash_other_max=round(max(out["crash_other"].values(), default=0), 2),
+        pedal_case=dict(leg_deg=PEDAL_LEG_DEG, pad_x=PEDAL_PAD_X, pad_z=PEDAL_PAD_Z, bolts_x=[PC_XM, PC_XP]),
         nodes={names[i]: [round(float(v), 1) for v in out["xyz0"][i]] for i in range(len(out["xyz0"]))},
         members=[dict(a=names[a], b=names[b], role=roles[m], d=sizes[m][0], t=sizes[m][1], util=round(out["util"].get(m, 0), 3))
                  for m, (a, b) in enumerate(members)],

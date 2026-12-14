@@ -47,7 +47,10 @@ SOLE_X = -380.0  # soles ahead of the front axle, as in draft 3 (-397)
 HIP_ABOVE_SEAT = 110.0  # hip point above the seat floor (est.)
 HIP_TO_HOOP = 465.0  # draft 3
 LEG_HALF_T = 70.0  # leg axis to underside (thigh/calf, est.)
-LEG_DEG = 20  # working leg rise (2026-12-11): 12 deg -> ~2,680 mm wheelbase, 20 -> ~2,310, 30 -> ~2,140 (B-V2, est.)
+LEG_DEG = 12  # working leg rise. 2026-12-11: 20 deg (12 deg on the tray floor -> ~2,680 mm wheelbase, 20 -> ~2,310).
+# 2026-12-14 (George, comfort; seat_study.py): seat raised 75 mm so 12 deg legs clear the crossmember with the feet where
+# they were: hip angle 98 -> 106 deg, wheelbase +53 mm, head +75 mm, CG +8 mm, ~+0.2 s and +0.8% energy a lap (est.)
+SEAT_RAISE = 75.0  # seat floor above the tray top
 LEG_CLEAR = 45.0  # leg underside above the crossmember top: footwell floor tube + gap (est.)
 # ND front crossmember envelope relative to the front wheel centre (estimated 2026-12-11 from the
 # underbody mount heights - C +15, E -20, F -65 mm vs a stock wheel centre - and the steering-gear
@@ -95,6 +98,7 @@ def leg_clearance(theta, hip_z, sole_x=SOLE_X):
 
 def driver(floor_z):
     """Driver envelope from the seat floor height. Returns parts, firewall x, head top, leg info."""
+    floor_z = floor_z + SEAT_RAISE
     hip_z = floor_z + HIP_ABOVE_SEAT
     # flattest legs that clear the crossmember (comfort, pedal reach), then the most forward hip
     best = None

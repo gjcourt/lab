@@ -581,6 +581,19 @@ George decides these; the spec does not assume an answer.
   rather than reverse-mount pedals or move the driver. Frame v5.4: 90.1 kg tube (+2.6), ~4,530
   N·m/deg, crash 299/305 MPa; car length ~3,580 mm (+140), mass and balance unchanged; the master
   cylinders clear by ~16 mm at the 6'2" setting.
+- **D22 update (2026-12-14): seat 75 mm higher, legs flatter, for comfort.** George asked to
+  optimise a little for comfort with aero and performance in mind, and accepted a slightly taller
+  car. `seat_study.py` swept seat height, leg angle and recline; the pick is the seat floor 75 mm
+  higher and the legs at 12° (was 20°), recline 28° unchanged. Hip angle 98° → 106° (est.),
+  wheelbase 2,362 mm (+53), helmet and main hoop +75 mm (hoop top z 1,170), CG 350 mm (+8), about
+  +0.2 s and +0.8% energy a lap (est.). Front hoop top and shoulder bar rise 75 mm with the driver.
+- **D22 update (2026-12-14): hanging pedals.** Flatter legs put the pads 73 mm lower (z 498), too
+  close to the floor plate for a floor pedal (95 mm arm). George chose hanging pedals first, with
+  16° legs on floor pedals as the fallback if they proved too hard. The pedal box bolts on top of
+  two carrier rails at the upper-rail height (z 700) and slides along them for the 5'7"–6'2" range,
+  replacing the floor plate rails of 2026-12-13. Pedal arm ~257 mm, master cylinders on top of the
+  box (top ~z 815, so the nose bodywork must clear it). Frame v5.6: 94.8 kg tube, ~119 kg with
+  brackets, ~4,840 N·m/deg, crash 304/305 MPa, 2,000 N pedal load 103 MPa (all est.).
 
 ## References to gather (Phase 0)
 
