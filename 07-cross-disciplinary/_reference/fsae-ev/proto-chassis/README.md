@@ -434,7 +434,18 @@ track or class asks for a specific size.
 
 ## Onshape
 
-**Document:**
+**Single-seat racer (current, 2026-12-13):**
+[07-011 single-seat racer](https://cad.onshape.com/documents/81f83c6d632e8c47b3496463/w/5d93687999c755c33cdcc3cb/e/718b8ce78b7bf995db1f8748)
+(public). [single_onshape.py](single_onshape.py) reads `out/single-frame.json` (frame v5.3, layout
+B-V, 4 mm bay tray) and writes `out/onshape-single/single_frame.fs`, one Feature Studio with two
+features: **07-011 frame tubes** (186 tubes at their sized OD and wall; filter by size or show
+centrelines only) and **07-011 packaging** (the layout's 23 blocks: wheels, ND crossmember and rear
+subframe envelopes, drive unit, HV box, radiator, crash box and plate, driver, seat, pack and tray;
+filter by group). The block sizes are the layout's estimates, not supplier CAD. Creating the
+document cost 8 API calls; `--dry-run` writes the file with none. After a model change, paste the
+regenerated file into the Feature Studio by hand.
+
+**Earlier FSAE frame (2026-12-06, superseded):**
 [07-011 FSAE EV frame](https://cad.onshape.com/documents/d43d36bdb5fcf6640bcc3741/w/725c106a287ad1d324f4eb82/e/700c2dada11d1ceb0bb003ce)
 (public: the free plan makes every document public).
 
