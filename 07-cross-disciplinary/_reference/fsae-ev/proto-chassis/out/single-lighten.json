@@ -1,0 +1,181 @@
+{
+ "kt_min": 3500.0,
+ "removed": [
+  "mh_lo|mh_sis|x",
+  "mh_sis|mh_sis|cross",
+  "du_f|bb_hi|side",
+  "bm_lo|bm_lo|cross",
+  "J|J|cross",
+  "du_f|bb_lo|side",
+  "fu_F|fw2|side",
+  "fh_lo|fh_lo|cross",
+  "fu_F|F|side",
+  "fw1|fw1|cross"
+ ],
+ "history": [
+  {
+   "removed": [],
+   "mass": 96.32378418513395,
+   "kt": 4533.731662262161,
+   "max_util": 0.9932882465064661,
+   "clash": 2,
+   "lift": 0,
+   "members": 200
+  },
+  {
+   "removed": [
+    "mh_lo|mh_sis|x"
+   ],
+   "mass": 93.87655804070707,
+   "kt": 4284.924926866273,
+   "max_util": 0.9965308688813537,
+   "clash": 2,
+   "lift": 0,
+   "members": 198
+  },
+  {
+   "removed": [
+    "mh_lo|mh_sis|x",
+    "mh_sis|mh_sis|cross"
+   ],
+   "mass": 92.32451631604638,
+   "kt": 4352.423213483883,
+   "max_util": 0.9738182816229419,
+   "clash": 2,
+   "lift": 0,
+   "members": 197
+  },
+  {
+   "removed": [
+    "mh_lo|mh_sis|x",
+    "mh_sis|mh_sis|cross",
+    "du_f|bb_hi|side"
+   ],
+   "mass": 91.19958149654886,
+   "kt": 4347.790482468062,
+   "max_util": 0.9792252862827384,
+   "clash": 2,
+   "lift": 0,
+   "members": 195
+  },
+  {
+   "removed": [
+    "mh_lo|mh_sis|x",
+    "mh_sis|mh_sis|cross",
+    "du_f|bb_hi|side",
+    "bm_lo|bm_lo|cross"
+   ],
+   "mass": 89.97523869257662,
+   "kt": 4236.758705684287,
+   "max_util": 0.9922264832704635,
+   "clash": 2,
+   "lift": 0,
+   "members": 194
+  },
+  {
+   "removed": [
+    "mh_lo|mh_sis|x",
+    "mh_sis|mh_sis|cross",
+    "du_f|bb_hi|side",
+    "bm_lo|bm_lo|cross",
+    "J|J|cross"
+   ],
+   "mass": 88.97828842140564,
+   "kt": 4236.6954520769405,
+   "max_util": 0.9924133024978907,
+   "clash": 2,
+   "lift": 0,
+   "members": 193
+  },
+  {
+   "removed": [
+    "mh_lo|mh_sis|x",
+    "mh_sis|mh_sis|cross",
+    "du_f|bb_hi|side",
+    "bm_lo|bm_lo|cross",
+    "J|J|cross",
+    "du_f|bb_lo|side"
+   ],
+   "mass": 87.94614576598327,
+   "kt": 4218.888869231591,
+   "max_util": 0.9923047883774667,
+   "clash": 2,
+   "lift": 0,
+   "members": 191
+  },
+  {
+   "removed": [
+    "mh_lo|mh_sis|x",
+    "mh_sis|mh_sis|cross",
+    "du_f|bb_hi|side",
+    "bm_lo|bm_lo|cross",
+    "J|J|cross",
+    "du_f|bb_lo|side",
+    "fu_F|fw2|side"
+   ],
+   "mass": 87.809427290629,
+   "kt": 4305.772337394704,
+   "max_util": 0.9985230653181048,
+   "clash": 2,
+   "lift": 0,
+   "members": 189
+  },
+  {
+   "removed": [
+    "mh_lo|mh_sis|x",
+    "mh_sis|mh_sis|cross",
+    "du_f|bb_hi|side",
+    "bm_lo|bm_lo|cross",
+    "J|J|cross",
+    "du_f|bb_lo|side",
+    "fu_F|fw2|side",
+    "fh_lo|fh_lo|cross"
+   ],
+   "mass": 86.99880873402073,
+   "kt": 4236.176369644898,
+   "max_util": 0.9925282389486836,
+   "clash": 2,
+   "lift": 0,
+   "members": 188
+  },
+  {
+   "removed": [
+    "mh_lo|mh_sis|x",
+    "mh_sis|mh_sis|cross",
+    "du_f|bb_hi|side",
+    "bm_lo|bm_lo|cross",
+    "J|J|cross",
+    "du_f|bb_lo|side",
+    "fu_F|fw2|side",
+    "fh_lo|fh_lo|cross",
+    "fu_F|F|side"
+   ],
+   "mass": 86.83885369570991,
+   "kt": 4269.868970336365,
+   "max_util": 0.9868560193133202,
+   "clash": 2,
+   "lift": 0,
+   "members": 186
+  },
+  {
+   "removed": [
+    "mh_lo|mh_sis|x",
+    "mh_sis|mh_sis|cross",
+    "du_f|bb_hi|side",
+    "bm_lo|bm_lo|cross",
+    "J|J|cross",
+    "du_f|bb_lo|side",
+    "fu_F|fw2|side",
+    "fh_lo|fh_lo|cross",
+    "fu_F|F|side",
+    "fw1|fw1|cross"
+   ],
+   "mass": 86.02978385508756,
+   "kt": 4193.132737257557,
+   "max_util": 0.98660570091046,
+   "clash": 2,
+   "lift": 0,
+   "members": 185
+  }
+ ]
+}

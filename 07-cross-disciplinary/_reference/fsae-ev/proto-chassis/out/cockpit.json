@@ -1,0 +1,173 @@
+{
+ "pedal": {
+  "kind": "hanging",
+  "pad_z": 498,
+  "ball_x": {
+   "6'2\"": -150,
+   "5'7\"": -75
+  },
+  "positions": 5,
+  "range_mm": 100.0,
+  "plate_z": 719,
+  "pivot_z": 749,
+  "arm_mm": 257,
+  "box_top_z": 815,
+  "forward_mc_overlap_mm": {
+   "6'2\" (forward)": -138,
+   "5'7\" (rearward)": -213
+  }
+ },
+ "brakes": {
+  "axles": {
+   "front": {
+    "share": 0.584,
+    "torque_Nm": 761,
+    "line_MPa": 4.05
+   },
+   "rear": {
+    "share": 0.416,
+    "torque_Nm": 543,
+    "line_MPa": 5.63
+   }
+  },
+  "pick": {
+   "front_in": 0.813,
+   "rear_in": 0.7,
+   "pedal_kgf": 44.9,
+   "bar_front": 0.49
+  },
+  "decel_g": 1.2,
+  "pedal_ratio": 6.25
+ },
+ "steering": {
+  "wheel_xz": [
+   670,
+   590
+  ],
+  "reach": {
+   "6'2\"": 0.284,
+   "5'7\"": 0.283
+  },
+  "rim_top": 725,
+  "ahead_of_hoop": -70,
+  "pinion": [
+   -120.0,
+   190.0,
+   200.0
+  ],
+  "pinion_is_placeholder": true
+ },
+ "harness": {
+  "shoulder": {
+   "6'2\"": {
+    "shoulder_xz": [
+     1183,
+     734
+    ],
+    "belt_deg": -2.5,
+    "ok": true
+   },
+   "5'7\"": {
+    "shoulder_xz": [
+     1133,
+     719
+    ],
+    "belt_deg": 1.3,
+    "ok": true
+   }
+  },
+  "lap": {
+   "anchor_xz": [
+    995,
+    181
+   ],
+   "6'2\"": {
+    "deg": 55.0,
+    "ok": true
+   },
+   "5'7\"": {
+    "deg": 53.0,
+    "ok": true
+   }
+  },
+  "bar_z": 725
+ },
+ "parts": [
+  {
+   "name": "hanging pedal box + MCs, slide range (cockpit.py, est.)",
+   "group": "cockpit",
+   "x": [
+    -286.6,
+    43.1
+   ],
+   "y": [
+    -100,
+    100
+   ],
+   "z": [
+    457.6,
+    814.8
+   ],
+   "kg": 6.0,
+   "color": "#2e86c1",
+   "lift": null
+  },
+  {
+   "name": "5'7\" driver legs (cockpit.py)",
+   "group": "driver",
+   "x": [
+    -75.3,
+    908.5
+   ],
+   "y": [
+    -150,
+    150
+   ],
+   "z": [
+    226.1,
+    577.6
+   ],
+   "kg": 0.0,
+   "color": "#58d68d",
+   "lift": null
+  },
+  {
+   "name": "5'7\" driver torso (cockpit.py)",
+   "group": "driver",
+   "x": [
+    808.5,
+    1173.4
+   ],
+   "y": [
+    -210,
+    210
+   ],
+   "z": [
+    246.1,
+    779.1
+   ],
+   "kg": 0.0,
+   "color": "#58d68d",
+   "lift": null
+  },
+  {
+   "name": "steering wheel 270 mm, quick release (cockpit.py)",
+   "group": "cockpit",
+   "x": [
+    650.0,
+    690.0
+   ],
+   "y": [
+    -135.0,
+    135.0
+   ],
+   "z": [
+    455.0,
+    725.0
+   ],
+   "kg": 1.5,
+   "color": "#2e86c1",
+   "lift": null
+  }
+ ]
+}
