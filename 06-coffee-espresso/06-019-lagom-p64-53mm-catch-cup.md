@@ -55,7 +55,23 @@ means the stock catch cup matches neither dosing workflow cleanly.
       STEP for Onshape + STL). Lip 52.7mm; body and flange unchanged from stock.
 - [x] ~~Test rings~~ skipped (George, 2026-12-05): order the cup directly with the lip at 52.7 (fits
       a 53.3 bore). JLC3DP quote 2026-12-05: MJF PA12-HP dyed black $19.86 + $3.30 shipping.
-- [ ] First iteration produced
+- [x] First iteration produced and fit-tested: the printed cup seats correctly and the 52.7 lip fits
+      the basket. **Retention flaw found (2026-12-22):** grounds cling to the shoulder when the cup
+      is inverted to dump. Cause is geometric, not just static — the stock-style shoulder is a
+      convex spline that flattens to ~35° from horizontal near the neck, leaving a shallow,
+      near-horizontal band that grounds rest on. (Print roughness and static add to it but aren't
+      the mechanism.)
+- [x] Shoulder redesigned to a **straight 60° cone** (2026-12-22):
+      [`_reference/catch-cup/`](_reference/catch-cup/README.md), driving parameter `SHOULDER_ANGLE`
+      (default 60° from horizontal), small 1.5mm knee fillet. Cone top anchored at the existing
+      neck, so **overall height stays 66.1mm**; the cone base lands at z≈46.5 (above the flange top
+      at z≈39.8), and an assertion fails if a steeper angle would reach the flange (max ~67°). Body,
+      flange, floor and neck unchanged. Cost: catch volume 213.7→204.3cm³ (~9cm³). Before/after
+      cross-section in [`out/cross-section.png`](_reference/catch-cup/out/cross-section.png).
+- [ ] Reprint the 60° cone and re-run the dump test (dose, invert, tap N×, weigh residue) against
+      the first cup — the open retention check. 60° is the shallow end of the mass-flow range; it
+      can be steepened (bump `SHOULDER_ANGLE`) up to ~67° before the cone base reaches the flange,
+      with no change to height or how the cup seats.
 
 ## References
 

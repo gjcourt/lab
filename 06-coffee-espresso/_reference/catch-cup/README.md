@@ -1,8 +1,10 @@
 # 53mm catch cup model (06-019)
 
 Parametric CadQuery model of the Option-O Multi-Purpose Grind Cup for the Lagom P64, with the nose
-resized from 58mm to the Mini Vivaldi II's 53mm basket. Everything except the lip matches the stock
-cup as measured on 2026-12-05, so it still sits in the P64 the same way.
+resized from 58mm to the Mini Vivaldi II's 53mm basket. The body, flange, floor and neck match the
+stock cup as measured on 2026-12-05, so it still sits in the P64 the same way. Two deliberate
+changes: the **lip** (52.7 for the 53mm basket) and the **shoulder** (a straight 60° cone instead of
+the stock convex spline — see below).
 
 ## Build
 
@@ -47,9 +49,18 @@ Outputs in `out/`:
 - **Square flange, like the stock cup.** Printed upright its underside is a flat 5.75mm overhang:
   use supports under the flange only, or set `FLANGE_CHAMFER = 4.0` for a 45° chamfer that prints
   without them (changes how the underside looks).
-- **Shoulder:** rises straight ~12mm from the flange, then a rounded knee into a cone to the lip
-  (`SHOULDER_STRAIGHT`, `SHOULDER_END`; both estimated from photos). The cone is ~35° from
-  horizontal, a bit past the usual 45° overhang rule, so slow the outer walls there.
+- **Shoulder (redesigned 2026-12-22):** a **straight cone at `SHOULDER_ANGLE` (default 60° from
+  horizontal)** from the body up to the neck, with a small `SHOULDER_FILLET` (1.5mm) at the knee.
+  The stock-style shoulder was a convex spline that flattened to ~35° near the neck; that shallow,
+  near-horizontal band is the ledge grounds sat on when the cup was inverted to dump (George's
+  2026-12-22 report). The cone top is **anchored at the existing neck** (lip base, z≈63.9), so
+  overall height stays 66.1mm; steepening `SHOULDER_ANGLE` grows the cone **downward** into the body
+  — at 60° the cone base lands at z≈46.5, still above the flange top (z≈39.8). An assertion fails if
+  the angle would drive the cone base into the flange (max ~67° for this cup). Cost of the steeper
+  wall is ~9cm³ of catch volume (cavity 213.7→204.3cm³); body, flange, floor and neck are untouched.
+  Keep the fillet small: a large one re-creates the flat band. 60° is the shallow end of the
+  mass-flow hopper range (~60–75°); steepen `SHOULDER_ANGLE` (up to ~67°, the assertion limit) if
+  the first reprint still holds grounds — height and seating don't change.
 - **Shell like the stock cup:** 2.1mm walls follow the outside (straight through the flange so
   nothing pockets under it). The floor is ~4.9mm, from the measured 60.8mm inside depth (George: the
   bottom feels thicker), with a 3mm rounded bottom edge.
