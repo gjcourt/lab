@@ -8,6 +8,8 @@ target_skills: 'Box Joints, Wooden Gears, Drilling and Tapping Steel, Table Saw 
 status: 'Not Started'
 depends_on:
   - hardware/table-saw
+  - hardware/band-saw
+  - hardware/drill-press
 ---
 
 # Screw-Advance Box Joint Jig
@@ -26,8 +28,7 @@ private woodgears library.
 
 - [ ] Measure the saw's miter slot (width, depth, any tabs) against the steel guide bar
 - [ ] Check the hardware already on hand against the private checklist
-- [ ] Confirm how the gear teeth will be cut (bandsaw, scroll saw or coping saw)
-- [ ] Confirm access to a drill press
+- [ ] Check that the bandsaw table tilts 5° both ways, for the gear teeth
 
 ## Practice sequence
 
