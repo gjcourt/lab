@@ -28,7 +28,7 @@ private woodgears library.
 
 - [ ] Measure the saw's miter slot (width, depth, any tabs) against the steel guide bar
 - [ ] Check the hardware already on hand against the private checklist
-- [ ] Check that the bandsaw table tilts 5° both ways, for the gear teeth
+- [ ] Check whether the bandsaw table tilts both ways (helpful for the gear teeth, not required)
 
 ## Practice sequence
 
