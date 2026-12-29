@@ -1,4 +1,4 @@
-# Woodworking Projects (17)
+# Woodworking Projects (18)
 
 This category focuses on functional furniture, speaker cabinets, and homelab enclosures.
 
@@ -23,3 +23,4 @@ This category focuses on functional furniture, speaker cabinets, and homelab enc
 | 02-015 | [Wall-Mounted Tool French Cleat System](02-015-wall-mounted-tool-french-cleat-system.md)           | Not Started | Medium     | 1-4 weeks       |
 | 02-016 | [Toy Car Garage](02-016-toy-car-garage.md)                                                         | In Progress | Medium     | 1-4 weeks       |
 | 02-017 | [Knife Drawer Insert](02-017-knife-drawer-insert.md)                                               | In Progress | Medium     | 1-4 weeks       |
+| 02-018 | [Screw-Advance Box Joint Jig](02-018-screw-advance-box-joint-jig.md)                               | Not Started | Medium     | 1-4 weeks       |
